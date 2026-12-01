@@ -1,0 +1,1209 @@
+{
+ "framework": "Claude Agent SDK (Python)",
+ "ui": "react",
+ "repo": "copilotkit-claude-sdk-python-react",
+ "docBase": "https://docs.copilotkit.ai/claude-sdk-python/",
+ "versions": {
+  "@copilotkit/react-core": "1.90.2",
+  "@copilotkit/runtime": "1.90.2",
+  "@ag-ui/client": "1.0.5",
+  "ag-ui-claude-sdk": "0.1.5",
+  "claude-agent-sdk": "0.2.152",
+  "next": "16.3.0",
+  "react": "19.2.8"
+ },
+ "testedContext": {
+  "os": "Microsoft Windows 11 Pro",
+  "packageManager": "npm 11 (Node 24.19.0), uv (Python 3.12.14)"
+ },
+ "pages": [
+  {
+   "id": "quickstart",
+   "label": "Getting Started - Quickstart",
+   "kind": "quickstart",
+   "group": "Getting Started",
+   "child": false,
+   "docPath": "quickstart",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-01-Quickstart",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "prebuilt-components-chat",
+   "label": "Prebuilt Components - CopilotChat",
+   "kind": "guide",
+   "group": "Prebuilt Components",
+   "child": true,
+   "docPath": "prebuilt-components/chat",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-02-CopilotChat",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "prebuilt-components-sidebar",
+   "label": "Prebuilt Components - CopilotSidebar",
+   "kind": "guide",
+   "group": "Prebuilt Components",
+   "child": true,
+   "docPath": "prebuilt-components/sidebar",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-03-CopilotSidebar",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "prebuilt-components-popup",
+   "label": "Prebuilt Components - CopilotPopup",
+   "kind": "guide",
+   "group": "Prebuilt Components",
+   "child": true,
+   "docPath": "prebuilt-components/popup",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-04-CopilotPopup",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "prebuilt-components-chat-controls",
+   "label": "Prebuilt Components - Open, close, and feedback",
+   "kind": "guide",
+   "group": "Prebuilt Components",
+   "child": true,
+   "docPath": "prebuilt-components/chat-controls",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Team doc row \"Open, close, and feedback ✅\"."
+   ],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-05-OpenCloseAndFeedback",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "custom-look-and-feel-css",
+   "label": "Custom Look and Feel - CSS Customization",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/css",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Team doc row \"Customization ✅\"."
+   ],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-06-CSSCustomization",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "custom-look-and-feel-slots",
+   "label": "Custom Look and Feel - Slots",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/slots",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-07-Slots",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "custom-look-and-feel-markdown",
+   "label": "Custom Look and Feel - Markdown Rendering",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/markdown",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "notes": [
+    "Not in the team doc; source harness status \"not-started\" (never run live) -> N/A, not filmed."
+   ],
+   "probed": false,
+   "links": []
+  },
+  {
+   "id": "custom-look-and-feel-headless-ui",
+   "label": "Custom Look and Feel - Headless UI",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/headless-ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-09-HeadlessUI",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "custom-look-and-feel-reasoning-messages",
+   "label": "Custom Look and Feel - Reasoning Messages",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/reasoning-messages",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-10-ReasoningMessages",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "multimodal-attachments",
+   "label": "Input Modalities - Multimodal Attachments",
+   "kind": "guide",
+   "group": "Input Modalities",
+   "child": true,
+   "docPath": "multimodal-attachments",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-11-MultimodalAttachments",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "voice",
+   "label": "Input Modalities - Voice",
+   "kind": "guide",
+   "group": "Input Modalities",
+   "child": true,
+   "docPath": "voice",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-12-Voice",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-reasoning",
+   "label": "Generative UI - Reasoning",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/reasoning",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Team doc row \"Reasoning ✅\"."
+   ],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-13-Reasoning",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "prebuilt-components-threads-drawer",
+   "label": "Rich Threads - Threads Drawer",
+   "kind": "guide",
+   "group": "Rich Threads",
+   "child": true,
+   "docPath": "prebuilt-components/copilot-threads-drawer",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-14-ThreadsDrawer",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "headless-threads",
+   "label": "Rich Threads - Headless Threads",
+   "kind": "guide",
+   "group": "Rich Threads",
+   "child": true,
+   "docPath": "headless-threads",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-15-HeadlessThreads",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "frontend-tools",
+   "label": "App Control - Frontend Tools",
+   "kind": "guide",
+   "group": "App Control",
+   "child": true,
+   "docPath": "frontend-tools",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-16-FrontendTools",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-tool-based",
+   "label": "Generative UI - Components as Tools",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/tool-based",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Team doc row \"Component as tool ✅\"."
+   ],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-17-ComponentsAsTools",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-tool-rendering",
+   "label": "Generative UI - Tool Call Rendering",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/tool-rendering",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Team doc ✅ (source harness \"partial\"; team doc status used)."
+   ],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-18-ToolCallRendering",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-state-rendering",
+   "label": "Generative UI - State Rendering",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/state-rendering",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "notes": [
+    "Team doc row \"State Rendering ✅\", but the source harness has no route for it; not built in this harness yet -> N/A, not filmed."
+   ],
+   "probed": false,
+   "links": []
+  },
+  {
+   "id": "generative-ui-components",
+   "label": "Generative UI - Components and surfaces",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/components",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-19-ComponentsAndSurfaces",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-components-surfaces",
+   "label": "Generative UI - Components · Surfaces",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/components/surfaces",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-20-ComponentsSurfaces",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-components-catalogs",
+   "label": "Generative UI - Components · Catalogs",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/components/catalogs",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-21-ComponentsCatalogs",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-components-standard-catalog",
+   "label": "Generative UI - Components · Standard catalog",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/components/standard-catalog",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-22-ComponentsStandardCatalog",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-components-state-and-actions",
+   "label": "Generative UI - Components · State and actions",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/components/state-and-actions",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-23-ComponentsStateAndActions",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-components-theming",
+   "label": "Generative UI - Components · Theming",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/components/theming",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-24-ComponentsTheming",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-components-transports",
+   "label": "Generative UI - Components · Transports",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/components/transports",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-25-ComponentsTransports",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-components-markdown-mode",
+   "label": "Generative UI - Components · Markdown mode",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/components/markdown-mode",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-26-ComponentsMarkdownMode",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-a2ui-dynamic-schema",
+   "label": "Generative UI - A2UI · Dynamic Schema",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/a2ui/dynamic-schema",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-27-A2UIDynamicSchema",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-a2ui-fixed-schema",
+   "label": "Generative UI - A2UI · Fixed Schema",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/a2ui/fixed-schema",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Team doc ✅ (source harness \"partial\"; team doc status used)."
+   ],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-28-A2UIFixedSchema",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-json-render",
+   "label": "Generative UI - JSON Render",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/json-render",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-29-JSONRender",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-hashbrown",
+   "label": "Generative UI - Hashbrown",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/hashbrown",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-30-Hashbrown",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "generative-ui-open-generative-ui",
+   "label": "Generative UI - Open Generative UI",
+   "kind": "guide",
+   "group": "Generative UI",
+   "child": true,
+   "docPath": "generative-ui/open-generative-ui",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "notes": [
+    "Not in the team doc; source harness status \"not-started\" (never run live) -> N/A, not filmed."
+   ],
+   "probed": false,
+   "links": []
+  },
+  {
+   "id": "shared-state",
+   "label": "Shared State - Shared State",
+   "kind": "guide",
+   "group": "Shared State",
+   "child": true,
+   "docPath": "shared-state",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Team doc row \"Shared State ✅\" (source harness had it broken; team doc status used)."
+   ],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-32-SharedState",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "shared-state-rendering-in-app",
+   "label": "Shared State - Render state in your app",
+   "kind": "guide",
+   "group": "Shared State",
+   "child": true,
+   "docPath": "shared-state/rendering-in-app",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-33-RenderStateInYourApp",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "shared-state-streaming",
+   "label": "Shared State - State Streaming",
+   "kind": "guide",
+   "group": "Shared State",
+   "child": true,
+   "docPath": "shared-state/streaming",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [],
+   "notes": [
+    "Team doc row \"State Streaming ✅\", but the source harness has no route for it; not built in this harness yet -> N/A, not filmed."
+   ],
+   "probed": false,
+   "links": []
+  },
+  {
+   "id": "shared-state-agent-readonly",
+   "label": "Shared State - Agent Read-Only Context",
+   "kind": "guide",
+   "group": "Shared State",
+   "child": true,
+   "docPath": "shared-state/agent-readonly",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-34-AgentReadOnlyContext",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "human-in-the-loop",
+   "label": "App Control - Human in the Loop",
+   "kind": "guide",
+   "group": "App Control",
+   "child": true,
+   "docPath": "human-in-the-loop",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Team doc row \"HITL ✅\"."
+   ],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-35-HumanInTheLoop",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "human-in-the-loop-use-interrupt",
+   "label": "Human in the Loop - Pausing the Agent for Input",
+   "kind": "guide",
+   "group": "Human in the Loop",
+   "child": true,
+   "docPath": "human-in-the-loop/useInterrupt",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Not in the team doc; source harness status \"working\" -> ✅."
+   ],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-36-PausingForInput",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "human-in-the-loop-headless",
+   "label": "Human in the Loop - Headless Interrupts",
+   "kind": "guide",
+   "group": "Human in the Loop",
+   "child": true,
+   "docPath": "human-in-the-loop/headless",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Not in the team doc; source harness status \"working\" -> ✅."
+   ],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-37-HeadlessInterrupts",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "human-in-the-loop-governed-actions",
+   "label": "Human in the Loop - Governed Action Approval UI",
+   "kind": "guide",
+   "group": "Human in the Loop",
+   "child": true,
+   "docPath": "human-in-the-loop/governed-actions",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [
+    "Team doc row \"Governed Action ✅\"."
+   ],
+   "probed": false,
+   "links": [
+    {
+     "clip": "CLS-react-38-GovernedApproval",
+     "loom": null
+    }
+   ]
+  },
+  {
+   "id": "multi-agent-subagents",
+   "label": "Multi-Agent - Sub-Agents",
+   "kind": "guide",
+   "group": "Multi-Agent",
+   "child": true,
+   "docPath": "multi-agent/subagents",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    1
+   ],
+   "notes": [
+    "Team doc ❌ \"Missing Implementation Details: no CopilotKit doc page shows how to attach a backend tool to ClaudeAgentAdapter\" (FINDINGS #1)."
+   ],
+   "probed": false,
+   "links": []
+  },
+  {
+   "id": "programmatic-control",
+   "label": "App Control - Programmatic Control",
+   "kind": "guide",
+   "group": "App Control",
+   "child": true,
+   "docPath": "programmatic-control",
+   "reachable": "sidebar",
+   "status": "⚠️",
+   "findings": [
+    2
+   ],
+   "notes": [
+    "Not in the team doc; source harness \"partial\": addMessage/runAgent/stopAgent work, the promise-based section is a build placeholder -> ⚠️ (FINDINGS #2)."
+   ],
+   "probed": false,
+   "links": []
+  },
+  {
+   "id": "agent-config",
+   "label": "Agent Config - Agent Config",
+   "kind": "guide",
+   "group": "Agent Config",
+   "child": true,
+   "docPath": "agent-config",
+   "reachable": "sidebar",
+   "status": "⚠️",
+   "findings": [
+    3
+   ],
+   "notes": [
+    "Not in the team doc; source harness \"partial\": frontend half works, the published backend half reads a channel the frontend never writes -> ⚠️ (FINDINGS #3)."
+   ],
+   "probed": false,
+   "links": []
+  },
+  {
+   "id": "intelligence-quickstart",
+   "label": "Quickstart",
+   "kind": "guide",
+   "group": "Intelligence Â· Get started",
+   "child": true,
+   "docPath": "intelligence/quickstart",
+   "reachable": "sidebar",
+   "excluded": "Intelligence page (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "AG-UI-Streams",
+   "label": "Overview",
+   "kind": "guide",
+   "group": "Intelligence Â· AG-UI Streams",
+   "child": true,
+   "docPath": "AG-UI-Streams",
+   "reachable": "sidebar",
+   "excluded": "Intelligence page (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "intelligence-bring-your-own-thread-system",
+   "label": "Bring your own thread system",
+   "kind": "guide",
+   "group": "Intelligence Â· AG-UI Streams",
+   "child": true,
+   "docPath": "intelligence/bring-your-own-thread-system",
+   "reachable": "sidebar",
+   "excluded": "Intelligence page (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "intelligence-server-side-runs",
+   "label": "Server-side runs",
+   "kind": "guide",
+   "group": "Intelligence Â· AG-UI Streams",
+   "child": true,
+   "docPath": "intelligence/server-side-runs",
+   "reachable": "sidebar",
+   "excluded": "Intelligence page (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "threads-lifecycle",
+   "label": "Thread & History Lifecycle",
+   "kind": "guide",
+   "group": "Intelligence Â· AG-UI Streams",
+   "child": true,
+   "docPath": "threads-lifecycle",
+   "reachable": "sidebar",
+   "excluded": "Intelligence page (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "intelligence-threads-explained",
+   "label": "Streams & Framework Threads",
+   "kind": "guide",
+   "group": "Intelligence Â· AG-UI Streams",
+   "child": true,
+   "docPath": "intelligence/threads-explained",
+   "reachable": "sidebar",
+   "excluded": "Intelligence page (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "learning",
+   "label": "Overview",
+   "kind": "guide",
+   "group": "Intelligence Â· Automatic Learning",
+   "child": true,
+   "docPath": "learning",
+   "reachable": "sidebar",
+   "excluded": "Intelligence page (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "intelligence-learned-skills",
+   "label": "Skill delivery",
+   "kind": "guide",
+   "group": "Intelligence Â· Automatic Learning",
+   "child": true,
+   "docPath": "intelligence/learned-skills",
+   "reachable": "sidebar",
+   "excluded": "Intelligence page (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "intelligence-memories",
+   "label": "User Memories",
+   "kind": "guide",
+   "group": "Intelligence Â· Automatic Learning",
+   "child": true,
+   "docPath": "intelligence/memories",
+   "reachable": "sidebar",
+   "excluded": "Intelligence page (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "intelligence-trajectories-quickstart",
+   "label": "Quickstart",
+   "kind": "guide",
+   "group": "Intelligence Â· Trajectories",
+   "child": true,
+   "docPath": "intelligence/trajectories-quickstart",
+   "reachable": "sidebar",
+   "excluded": "Intelligence page (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "intelligence-capture-interactions",
+   "label": "Capture interactions",
+   "kind": "guide",
+   "group": "Intelligence Â· Trajectories",
+   "child": true,
+   "docPath": "intelligence/capture-interactions",
+   "reachable": "sidebar",
+   "excluded": "Intelligence page (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "intelligence-standalone-collector",
+   "label": "Standalone collector",
+   "kind": "guide",
+   "group": "Intelligence Â· Trajectories",
+   "child": true,
+   "docPath": "intelligence/standalone-collector",
+   "reachable": "sidebar",
+   "excluded": "Intelligence page (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "backend-copilot-runtime",
+   "label": "Copilot Runtime",
+   "kind": "guide",
+   "group": "Backend Â· Runtime",
+   "child": true,
+   "docPath": "backend/copilot-runtime",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "backend-runtime-endpoints",
+   "label": "Runtime HTTP endpoints",
+   "kind": "guide",
+   "group": "Backend Â· Runtime",
+   "child": true,
+   "docPath": "backend/runtime-endpoints",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "backend-custom-agent",
+   "label": "Use any model router",
+   "kind": "guide",
+   "group": "Backend Â· Runtime",
+   "child": true,
+   "docPath": "backend/custom-agent",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "backend-custom-ag-ui-agent",
+   "label": "Write your own AG-UI agent",
+   "kind": "guide",
+   "group": "Backend Â· Runtime",
+   "child": true,
+   "docPath": "backend/custom-ag-ui-agent",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "backend-agent-runner",
+   "label": "AgentRunner and persistence",
+   "kind": "guide",
+   "group": "Backend Â· Runtime",
+   "child": true,
+   "docPath": "backend/agent-runner",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "backend-message-history",
+   "label": "Message history",
+   "kind": "guide",
+   "group": "Backend Â· Runtime",
+   "child": true,
+   "docPath": "backend/message-history",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "backend-self-managed-agents",
+   "label": "Self-managed agents",
+   "kind": "guide",
+   "group": "Backend Â· Runtime",
+   "child": true,
+   "docPath": "backend/self-managed-agents",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "backend-ag-ui",
+   "label": "Connect AG-UI agents",
+   "kind": "guide",
+   "group": "Backend Â· Runtime",
+   "child": true,
+   "docPath": "backend/ag-ui",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "runtime-server-adapter",
+   "label": "Deploy to any runtime",
+   "kind": "guide",
+   "group": "Backend Â· Runtime",
+   "child": true,
+   "docPath": "runtime-server-adapter",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "auth",
+   "label": "Authentication",
+   "kind": "guide",
+   "group": "Backend Â· Runtime",
+   "child": true,
+   "docPath": "auth",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "deploy-agentcore",
+   "label": "AWS AgentCore",
+   "kind": "guide",
+   "group": "Backend Â· Deployment",
+   "child": true,
+   "docPath": "deploy/agentcore",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "deploy-aws-lambda",
+   "label": "AWS Lambda",
+   "kind": "guide",
+   "group": "Backend Â· Deployment",
+   "child": true,
+   "docPath": "deploy/aws-lambda",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "inspector",
+   "label": "Inspector",
+   "kind": "guide",
+   "group": "Backend Â· Debugging",
+   "child": true,
+   "docPath": "inspector",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  },
+  {
+   "id": "vs-code-extension",
+   "label": "VS Code Extension",
+   "kind": "guide",
+   "group": "Backend Â· Debugging",
+   "child": true,
+   "docPath": "vs-code-extension",
+   "reachable": "sidebar",
+   "excluded": "Backend sidebar section (QA-RULES §9)",
+   "status": "N/A",
+   "findings": [],
+   "notes": [],
+   "links": []
+  }
+ ]
+}

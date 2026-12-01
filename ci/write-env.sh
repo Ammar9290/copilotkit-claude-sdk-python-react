@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# CI only: writes backend/.env and frontend/.env.local from the job's secrets (never logged). Called by the generated
+# .github/workflows/daily.yml; this file is the repo-specific part of that workflow.
+# The Claude agents keep the doc's own model (ANTHROPIC_MODEL unset = the Quickstart's claude-opus-4-8);
+# OPENAI_API_KEY only for Whisper on /voice.
+set -eu
+: > backend/.env
+: > frontend/.env.local
+printf 'AGENT_PORT=8560\n' >> backend/.env
+printf 'AGENT_URL=http://localhost:8560\n' >> frontend/.env.local
+if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
+  printf 'ANTHROPIC_API_KEY=%s\n' "$ANTHROPIC_API_KEY" >> backend/.env
+else
+  echo "::warning::secret ANTHROPIC_API_KEY is not set; the servers start, but every Claude agent call fails"
+fi
+if [ -n "${OPENAI_API_KEY:-}" ]; then
+  printf 'OPENAI_API_KEY=%s\n' "$OPENAI_API_KEY" >> frontend/.env.local
+else
+  echo "::warning::secret OPENAI_API_KEY is not set; Voice (Whisper) fails"
+fi
+# The source harness reads the Intelligence key as INTELLIGENCE_API_KEY (frontend/.env.example).
+if [ -n "${CPK_INTELLIGENCE_API_KEY:-}" ]; then
+  printf 'INTELLIGENCE_API_KEY=%s\n' "$CPK_INTELLIGENCE_API_KEY" >> frontend/.env.local
+else
+  echo "::warning::secret CPK_INTELLIGENCE_API_KEY is not set; the Threads pages fail"
+fi

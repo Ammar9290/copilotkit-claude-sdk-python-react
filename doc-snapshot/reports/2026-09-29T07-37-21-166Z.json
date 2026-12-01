@@ -1,0 +1,3798 @@
+{
+  "ranAt": "2026-09-29T07:37:21.166Z",
+  "baseline": false,
+  "docsRoot": "https://docs.copilotkit.ai/claude-sdk-python",
+  "pages": [
+    {
+      "docPath": "/claude-sdk-python",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python.md",
+      "routes": [
+        "/",
+        "/doc-sync"
+      ],
+      "title": "Introduction",
+      "sha256": "27882944a487e0a723a189efc5d6f401ab415561493c2ae6072b89c978cd2270",
+      "bytes": 14908,
+      "lines": 472,
+      "previousSha256": "797d1637db0efae100d40ed148d3fed3153e5e6118a3597d8865c5e62a89109c",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 3,
+          "lines": [
+            {
+              "op": "context",
+              "text": "> Run a Claude Agent SDK Python agent behind CopilotKit.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "<IntelligenceOnboardingPrompt",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  feature=\"learning\"",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  surface=\"docs_claude_sdk_python_quickstart\"",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "/>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Start with your coding agent",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Use this prompt to connect your Claude Agent SDK for Python agent to CopilotKit and verify a working conversation. Your coding agent will follow this guide in your project, or you can work through the manual steps below.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Ask your coding agent to follow the setup steps on this page for your selected framework and frontend.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "This quickstart gives you two working paths:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- **Start from scratch** to scaffold the full Claude Agent SDK Python showcase.",
+              "kind": "prose"
+            }
+          ],
+          "severity": "medium",
+          "heading": "Quickstart"
+        },
+        {
+          "startLine": 272,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "          Wrap your app with `CopilotKit` and target the agent name you registered in the runtime route.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "          ```tsx title=\"app/layout.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "          ```tsx title=\"app/providers.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "          \"use client\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          import { CopilotKit } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          export function Providers({ children }: { children: React.ReactNode }) {",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            return (",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "              <CopilotKit runtimeUrl=\"/api/copilotkit\" agent=\"claude_agent\">",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                {children}",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "              </CopilotKit>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            );",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          }",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          ```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          `app/layout.tsx` is a server component and cannot import the provider",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          directly, so it renders your client file instead:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          ```tsx title=\"app/layout.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "          import { Providers } from \"./providers\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          import \"@copilotkit/react-core/v2/styles.css\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          import \"./globals.css\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Mount CopilotKit in React",
+          "language": "tsx"
+        },
+        {
+          "startLine": 298,
+          "lines": [
+            {
+              "op": "context",
+              "text": "            return (",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "              <html lang=\"en\">",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                <body>",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "                  <CopilotKit runtimeUrl=\"/api/copilotkit\" agent=\"claude_agent\">",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                  <Providers>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                    {children}",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "                  </CopilotKit>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                  </Providers>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                </body>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "              </html>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "            );",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Mount CopilotKit in React",
+          "language": "tsx"
+        },
+        {
+          "startLine": 372,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "1. Open **Agents**, then **Agent**. Your agent is listed.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "2. Send a chat message. Open **Agents**, then **AG-UI Events**. Events are moving.",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "3. Open **Threads**. The list is unlocked (Intelligence is on), or locked with Enable Intelligence (Intelligence is off).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with Enable Intelligence (Intelligence is off).",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "More detail: [Inspector](/claude-sdk-python/inspector).",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Open Inspector and confirm setup"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/claude-sdk-python/frontend-tools",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/frontend-tools.md",
+      "routes": [
+        "/frontend-tools"
+      ],
+      "title": "Frontend Tools",
+      "sha256": "81f5ddd16df857ff5913ccb72b8acff54bf3c05baf11e266d78a82f766234d04",
+      "bytes": 5585,
+      "lines": 158,
+      "previousSha256": "f35391e64cca419cd55360efdc7e223372ec56636e4fc356d0c33b4da6d3d196",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 129,
+          "lines": [
+            {
+              "op": "context",
+              "text": "    },",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Registering a list of tools",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`useFrontendTool` registers one tool per call, so it cannot be called in a loop",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "over a list whose length changes between renders. When the set of tools comes",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "from state, from props, or from a backend response, use",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "[`useFrontendTools`](/reference/hooks/useFrontendTools) instead. It takes an",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "array and runs a single effect over it, so the array can be empty on one render",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "and hold twenty entries on the next.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```tsx",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "useFrontendTools(",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  reports.map((report) => ({",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    name: `open_${report.id}`,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    description: `Open the ${report.title} report`,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    handler: async () => navigate(`/reports/${report.id}`),",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  })),",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  [navigate],",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": ");",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Tools that leave the array are unregistered, tools that join it are registered,",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "and a re-render that produces an equal list does not re-register anything. A",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "description built from your data stays current on its own. The second argument",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "is for values a handler closes over, such as `navigate` above.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "<IntegrationGrid path=\"frontend-tools\" />",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Registering a list of tools"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/claude-sdk-python/generative-ui/tool-based",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/tool-based.md",
+      "routes": [
+        "/generative-ui/tool-based"
+      ],
+      "title": "Components as Tools",
+      "sha256": "6a33ade241288c159720ccf99259994253c2711d8548cfc2dc58d695d12a3715",
+      "bytes": 5522,
+      "lines": 150,
+      "previousSha256": "aebc059dd051e830e81ed5ae0deebf1e8b2d31da53b1dc1a47a33f7543900064",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 83,
+          "lines": [
+            {
+              "op": "context",
+              "text": "  </Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Steps>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Import the React hook and Zod in the component that registers the tool. This also",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "applies to the built-in agent, which needs no backend tool-registration step.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```tsx",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "import { useComponent } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "import { z } from \"zod\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "`useComponent` takes a name, a Zod schema for its props, and the component",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "to render. The runtime registers it as a frontend tool so the agent can",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "discover it, and Zod validates the LLM's arguments before they reach your",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "component.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "discover it, and the schema becomes that tool's parameter definition — it is",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "what tells the model which arguments to send.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  `parameters` is optional, but leaving it out advertises the tool with an",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  empty parameter schema (`{ \"type\": \"object\", \"properties\": {} }`). The model",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  then has nothing to fill in, so it calls the tool with no arguments and your",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  component renders with no props. Pass a schema for any component that needs",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  data.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```typescript",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "// src/app/demos/gen-ui-tool-based/page.tsx",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  useComponent({",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Forward browser tools to Claude"
+        },
+        {
+          "startLine": 124,
+          "lines": [
+            {
+              "op": "context",
+              "text": "  name. Make it a verb like `render_bar_chart` or `show_weather` so the LLM",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "  reliably picks it when the user asks for that visualization.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Rendering in a headless chat",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "CopilotKit's built-in chat components paint registered components for you. A",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "headless or custom chat renders the message list itself, so nothing paints a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "tool call unless you render it — the component is registered and the agent",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "calls it, but the chat stays empty.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Render the tool calls on each assistant message with",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`CopilotChatToolCallsView`:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```tsx",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "import { CopilotChatToolCallsView } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "<CopilotChatToolCallsView message={assistantMessage} messages={allMessages} />;",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "It looks up the sibling `tool`-role message for each tool call and hands both",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "to the registered renderer. For finer placement, call `useRenderToolCall()` and",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "paint each tool call yourself — see",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "[Headless UI](/claude-sdk-python/custom-look-and-feel/headless-ui).",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "<IntegrationGrid path=\"generative-ui/tool-based\" />",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Forward browser tools to Claude"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/claude-sdk-python/headless-threads",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/headless-threads.md",
+      "routes": [
+        "/headless-threads"
+      ],
+      "title": "Headless Threads",
+      "sha256": "b122c5d911298a303a8210c435e1b8de7ad1cf9ab33cfbc4b1dc4f5dd5985000",
+      "bytes": 11779,
+      "lines": 249,
+      "previousSha256": "86e0f2605fc10541208a29ebc5aa523ac3e6217d1826ca8f1c26cbcd91dc0467",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 53,
+          "lines": [
+            {
+              "op": "context",
+              "text": "      <Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        ### Configure your Runtime with CopilotKit Intelligence",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "        Your `CopilotRuntime` must be connected to CopilotKit Intelligence before the thread UI can list and resume conversations. That connection is the `intelligence` option below — a `CopilotKitIntelligence` instance. If your app came from a CLI starter, this Runtime configuration is generated for you. Otherwise, follow [Connect your runtime to Intelligence](/claude-sdk-python/intelligence/connect-your-runtime) for the full constructor, then return here to add the headless UI. Thread names are automatically generated by the LLM after the first message — you can disable this with `generateThreadNames: false`.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        Your `CopilotRuntime` must be connected to CopilotKit Intelligence before the thread UI can list and resume conversations. That connection is the `intelligence` option below — a `CopilotKitIntelligence` instance. If your app came from a CLI starter, this Runtime configuration is generated for you. Otherwise, follow [Connect your runtime to Intelligence](/claude-sdk-python/intelligence/quickstart) for the full constructor, then return here to add the headless UI. Thread names are automatically generated by the LLM after the first message — you can disable this with `generateThreadNames: false`.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        ```typescript title=\"server.ts\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "        import {",
+              "kind": "code"
+            }
+          ],
+          "severity": "low",
+          "heading": "Configure your Runtime with CopilotKit Intelligence"
+        },
+        {
+          "startLine": 97,
+          "lines": [
+            {
+              "op": "context",
+              "text": "        the Runtime to Intelligence; the telemetry ID is a non-secret analytics",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        identity.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "        Managed project setup does not issue `COPILOTKIT_LICENSE_TOKEN`. That",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        Cloud-hosted setup does not issue `COPILOTKIT_LICENSE_TOKEN`. That",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        token is only for offline or self-hosted licensing and does not replace",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "        the managed project API key.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "        the cloud-hosted project API key.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "        Existing Intelligence-enabled apps should keep their current server-side Runtime configuration.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Configure your Runtime with CopilotKit Intelligence"
+        },
+        {
+          "startLine": 213,
+          "lines": [
+            {
+              "op": "context",
+              "text": "      </Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Steps>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Driving one agent per thread",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`useThreads` lists and switches threads. To read or run an agent **scoped to a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "specific thread** — one open tab per thread, for instance — pass all three of",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`agentId`, `runtimeAgentId` and `threadId` to `useAgent`:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```tsx",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "const { agent } = useAgent({",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  agentId: `chat-${threadId}`, // local id, unique per mounted thread",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  runtimeAgentId: \"default\",   // the one runtime agent they all route to",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  threadId,                    // the thread this instance is pinned to",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "});",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "This registers a private proxied agent per hook, so several threads can be",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "mounted at once against a single runtime agent. `agent.runAgent()` then",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "addresses that thread.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  The three properties are a matched set and partial combinations do not",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  compile. In particular `useAgent({ agentId, threadId })` is a type error: a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  runtime agent is a singleton, so pinning a thread directly onto it would let",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  two hooks sharing an `agentId` overwrite each other's thread. See the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  [`useAgent` reference](/reference/hooks/useAgent) for the full rules.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Next steps",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- **Prebuilt UI:** [Threads Drawer](/claude-sdk-python/prebuilt-components/copilot-threads-drawer) — the drop-in thread switcher ([React reference](/reference/components/CopilotThreadsDrawer))",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Driving one agent per thread"
+        },
+        {
+          "startLine": 245,
+          "lines": [
+            {
+              "op": "context",
+              "text": "- **Thread architecture:** [Threads & Persistence Architecture](/claude-sdk-python/intelligence/threads-explained) — event replay model and WebSocket sync",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- **Production self-hosting:** [Self-host CopilotKit Intelligence](/claude-sdk-python/intelligence/self-hosting) — run the Threads platform inside your infrastructure with CopilotKit Engineering",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- **API reference:** [useThreads](/reference/hooks/useThreads) — parameters, return values, types",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "- **API reference:** [useAgent](/reference/hooks/useAgent) — including the thread-scoped shape above",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Next steps"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/claude-sdk-python/prebuilt-components/chat",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/prebuilt-components/chat.md",
+      "routes": [
+        "/prebuilt-components/chat"
+      ],
+      "title": "CopilotChat",
+      "sha256": "2870ca40d299d54f84886a2bf93eac08998f0b23046866132c7329df983407db",
+      "bytes": 3502,
+      "lines": 94,
+      "previousSha256": "92001aed9390d1d641b86dc322b1a3202cccce6390fce0be24689bcd96748a9b",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 33,
+          "lines": [
+            {
+              "op": "context",
+              "text": "and agent registry) and render `<CopilotChat>` inside the layout of your",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "choosing:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```tsx",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "import { CopilotKit, CopilotChat } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "import \"@copilotkit/react-core/v2/styles.css\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  `@copilotkit/react-ui` also exports a component named `CopilotChat`. That one",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  is the [deprecated v1 chat](/claude-sdk-python/migrate/v2). This page documents the v2 chat,",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  which you import from `@copilotkit/react-core/v2`.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```typescript",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "// src/app/demos/agentic-chat/page.tsx",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "    <CopilotKit runtimeUrl=\"/api/copilotkit\" agent=\"agentic_chat\">",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Basic setup",
+          "language": "tsx"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/claude-sdk-python/prebuilt-components/copilot-threads-drawer",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/prebuilt-components/copilot-threads-drawer.md",
+      "routes": [
+        "/prebuilt-components/copilot-threads-drawer"
+      ],
+      "title": "Threads Drawer",
+      "sha256": "8a800fd5717eaf387ff3ad00cce90b5419e5dffa59fa7ada2acb29aed6c284b4",
+      "bytes": 9136,
+      "lines": 210,
+      "previousSha256": "15eacefa5dc4826b2597bfd18f7f3725a7721902701c6085581c51d30db0daae",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 43,
+          "lines": [
+            {
+              "op": "context",
+              "text": "- A mobile-ready off-canvas drawer with its own launcher",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "It requires CopilotKit Intelligence (threads are stored and synced",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "server-side). <SignupLink surface=\"docs_drawer\">Get a free developer account</SignupLink> to set that up.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "server-side). <SignupLink surface=\"docs_drawer\">Start cloud-hosted setup</SignupLink> to create or select a project.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "For multi-user applications, configure the Runtime to",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "[scope Rich Threads to the signed-in user](/claude-sdk-python/threads-lifecycle#scope-rich-threads-to-the-signed-in-user).",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "When should I use this?"
+        },
+        {
+          "startLine": 51,
+          "lines": [
+            {
+              "op": "context",
+              "text": "<OpsPlatformCTA",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "  variant=\"inline\"",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "  title=\"Threads run in CopilotKit Intelligence\"",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  body=\"Get persistent threads and realtime sync on the free Developer tier.\"",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  body=\"Connect a cloud-hosted project to get persistent threads and realtime sync.\"",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "  surface=\"docs_drawer\"",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "/>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "When should I use this?"
+        },
+        {
+          "startLine": 66,
+          "lines": [
+            {
+              "op": "context",
+              "text": "example shows the essential structure to add to an existing app or preserve",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "while customizing a starter.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  **The Drawer ships only in `@copilotkit/react-core/v2`.** There is no v1",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  Drawer, so take the Drawer, the chat and the provider from that one package.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  Watch the import path: `@copilotkit/react-ui` is the [deprecated v1",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  package](/claude-sdk-python/migrate/v2) and it exports its own `CopilotChat` and",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  `CopilotSidebar` under those same names.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```tsx title=\"app/page.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "import {",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  CopilotKitProvider,",
+              "kind": "code"
+            }
+          ],
+          "severity": "medium",
+          "heading": "Set up the Threads Drawer"
+        },
+        {
+          "startLine": 85,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "export default function Page() {",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "  return (",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "    <CopilotKitProvider runtimeUrl=\"/api/copilotkit\" publicLicenseKey=\"ck_pub_...\">",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    <CopilotKitProvider runtimeUrl=\"/api/copilotkit\">",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "      <CopilotChatConfigurationProvider>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "        <div style={{ display: \"flex\", height: \"100dvh\" }}>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          <CopilotThreadsDrawer />",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Set up the Threads Drawer",
+          "language": "tsx"
+        },
+        {
+          "startLine": 103,
+          "lines": [
+            {
+              "op": "context",
+              "text": "`CopilotChatConfigurationProvider` share that state, so there is none of that",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "wiring to write.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Use the Drawer with a sidebar chat",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`<CopilotChat>` is not the only host. `<CopilotSidebar>` works the same way,",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "because it renders a `<CopilotChat>` inside itself and therefore shares the same",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "chat configuration. Keep the Drawer as a sibling of your content and put the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "sidebar alongside it:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```tsx title=\"app/page.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "import {",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  CopilotKitProvider,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  CopilotChatConfigurationProvider,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  CopilotSidebar,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  CopilotThreadsDrawer,",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "} from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "import \"@copilotkit/react-core/v2/styles.css\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "export default function Page() {",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  return (",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    <CopilotKitProvider runtimeUrl=\"/api/copilotkit\">",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "      <CopilotChatConfigurationProvider>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        <div style={{ display: \"flex\", height: \"100dvh\" }}>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          <CopilotThreadsDrawer />",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          <main style={{ flex: 1 }}>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            <YourMainContent />",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            <CopilotSidebar defaultOpen={true} />",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          </main>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "        </div>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "      </CopilotChatConfigurationProvider>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "    </CopilotKitProvider>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "  );",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "}",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`<CopilotPopup>` hosts the Drawer on the same terms, for the same reason.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"info\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  The launcher button that opens the Drawer from the chat header appears on",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  mobile viewports only. On desktop the Drawer is a persistent in-flow panel",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  that is always visible, so a launcher there would do nothing. A missing",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  desktop launcher is the design, not a broken wiring.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Configuring the drawer",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "`<CopilotThreadsDrawer>` works with zero props. The optional ones:",
+              "kind": "prose"
+            }
+          ],
+          "severity": "high",
+          "heading": "Use the Drawer with a sidebar chat"
+        },
+        {
+          "startLine": 178,
+          "lines": [
+            {
+              "op": "context",
+              "text": "- **Per-row content**: the `renderRow` prop projects custom content into each row while the element keeps selection, archived styling, and the per-row kebab menu (Archive/Delete).",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- **CSS parts + variable tokens**: restyle structural `::part()`s or override `--cpk-drawer-*` tokens. The full list is in the [reference](/reference/components/CopilotThreadsDrawer#customization).",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "## License",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "## Intelligence access",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "Threads require CopilotKit Intelligence. Without a license key, the drawer shows",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "a locked view in place of the list.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Threads require CopilotKit Intelligence. The drawer resolves its entitlement",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "through the Runtime, so the credential is server-side configuration rather than a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "prop on the provider. Which credential you set depends on how you deploy.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "**Cloud-hosted Intelligence.** The project-scoped `CPK_INTELLIGENCE_API_KEY` is the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "credential, and the Runtime resolves the drawer's entitlement from your",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "organization's subscription. Cloud-hosted setup does not issue",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`COPILOTKIT_LICENSE_TOKEN`. That token is only for offline or self-hosted",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "licensing and does not replace the cloud-hosted project API key. If the CLI created",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "your project, the key is already in `.env` and the drawer needs nothing further.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "**Self-hosted and open source.** Give the Runtime a license token, either as the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`licenseToken` option or as the `COPILOTKIT_LICENSE_TOKEN` environment variable.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The option wins when you set both. Without a token the drawer shows a locked",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "view with an Upgrade link in place of the list, and it issues no thread",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "requests.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The locked view appears whenever the Runtime reports no active entitlement: a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "self-hosted deployment whose license token is missing or expired, or a cloud-hosted",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "project whose subscription is inactive.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Related",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "medium",
+          "heading": "License"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/claude-sdk-python/prebuilt-components/popup",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/prebuilt-components/popup.md",
+      "routes": [
+        "/prebuilt-components/popup"
+      ],
+      "title": "CopilotPopup",
+      "sha256": "d6008d6791fd1cc3a8b5de3e66d72c358ec74a3afa97128e9b211df4c9d31124",
+      "bytes": 2869,
+      "lines": 81,
+      "previousSha256": "d901ad9a074c6844af0bf8e50245bcb3408f7cc92f8937801feb42e9c1cf8527",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 32,
+          "lines": [
+            {
+              "op": "context",
+              "text": "your main content. The example below opens the popup by default and",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "customizes the input placeholder via `labels`:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```tsx",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "import { CopilotKit, CopilotPopup } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "import \"@copilotkit/react-core/v2/styles.css\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  `@copilotkit/react-ui` also exports a component named `CopilotPopup`. That one",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  is the [deprecated v1 popup](/claude-sdk-python/migrate/v2). This page documents the v2 popup,",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  which you import from `@copilotkit/react-core/v2`.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```typescript",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "// src/app/demos/prebuilt-popup/page.tsx",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "    <CopilotKit runtimeUrl=\"/api/copilotkit\" agent=\"prebuilt-popup\">",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Basic setup",
+          "language": "tsx"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/claude-sdk-python/prebuilt-components/sidebar",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/prebuilt-components/sidebar.md",
+      "routes": [
+        "/prebuilt-components/sidebar"
+      ],
+      "title": "CopilotSidebar",
+      "sha256": "f68d8a89b167f0e1a454b92220d62e5f087493fe7f09371bd9e2c466837c1da4",
+      "bytes": 3083,
+      "lines": 83,
+      "previousSha256": "3da72d97b8f358ba6561399da140ee5f7a6b8cb4870fa3f863e4eaa8308ee4a1",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 21,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "For a floating bubble that overlays content, see",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "[CopilotPopup](/claude-sdk-python/prebuilt-components/popup). For a fully embedded chat pane,",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "use [`<CopilotChat>`](/claude-sdk-python/prebuilt-components/chat) directly.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "use [`<CopilotChat>`](/claude-sdk-python/prebuilt-components/chat) directly. For saved",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "conversations and switching between them, the sidebar hosts the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "[Threads Drawer](/claude-sdk-python/prebuilt-components/copilot-threads-drawer).",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Basic setup",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "When should I use this?"
+        },
+        {
+          "startLine": 31,
+          "lines": [
+            {
+              "op": "context",
+              "text": "agent registry) and drop `<CopilotSidebar>` alongside your main content.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "The sidebar renders as a sibling so it can slide out without reflowing",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "your page:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "```tsx",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "import { CopilotKit, CopilotSidebar } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "import \"@copilotkit/react-core/v2/styles.css\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  `@copilotkit/react-ui` also exports a component named `CopilotSidebar`. That",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  one is the [deprecated v1 sidebar](/claude-sdk-python/migrate/v2). This page documents the v2",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  sidebar, which you import from `@copilotkit/react-core/v2`.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```typescript",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "// src/app/demos/prebuilt-sidebar/page.tsx",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Basic setup"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/claude-sdk-python/quickstart",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/quickstart.md",
+      "routes": [
+        "/quickstart"
+      ],
+      "title": "Quickstart",
+      "sha256": "27882944a487e0a723a189efc5d6f401ab415561493c2ae6072b89c978cd2270",
+      "bytes": 14908,
+      "lines": 472,
+      "previousSha256": "797d1637db0efae100d40ed148d3fed3153e5e6118a3597d8865c5e62a89109c",
+      "outcome": "changed",
+      "severity": "high",
+      "hunks": [
+        {
+          "startLine": 3,
+          "lines": [
+            {
+              "op": "context",
+              "text": "> Run a Claude Agent SDK Python agent behind CopilotKit.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "<IntelligenceOnboardingPrompt",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  feature=\"learning\"",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  surface=\"docs_claude_sdk_python_quickstart\"",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "/>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "## Start with your coding agent",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Use this prompt to connect your Claude Agent SDK for Python agent to CopilotKit and verify a working conversation. Your coding agent will follow this guide in your project, or you can work through the manual steps below.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Ask your coding agent to follow the setup steps on this page for your selected framework and frontend.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "This quickstart gives you two working paths:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- **Start from scratch** to scaffold the full Claude Agent SDK Python showcase.",
+              "kind": "prose"
+            }
+          ],
+          "severity": "medium",
+          "heading": "Quickstart"
+        },
+        {
+          "startLine": 272,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "          Wrap your app with `CopilotKit` and target the agent name you registered in the runtime route.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "          ```tsx title=\"app/layout.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "          ```tsx title=\"app/providers.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "          \"use client\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          import { CopilotKit } from \"@copilotkit/react-core/v2\";",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          export function Providers({ children }: { children: React.ReactNode }) {",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            return (",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "              <CopilotKit runtimeUrl=\"/api/copilotkit\" agent=\"claude_agent\">",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                {children}",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "              </CopilotKit>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "            );",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          }",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "          ```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          `app/layout.tsx` is a server component and cannot import the provider",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          directly, so it renders your client file instead:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "          ```tsx title=\"app/layout.tsx\"",
+              "kind": "fence-open"
+            },
+            {
+              "op": "add",
+              "text": "          import { Providers } from \"./providers\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          import \"@copilotkit/react-core/v2/styles.css\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "          import \"./globals.css\";",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Mount CopilotKit in React",
+          "language": "tsx"
+        },
+        {
+          "startLine": 298,
+          "lines": [
+            {
+              "op": "context",
+              "text": "            return (",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "              <html lang=\"en\">",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                <body>",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "                  <CopilotKit runtimeUrl=\"/api/copilotkit\" agent=\"claude_agent\">",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                  <Providers>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                    {children}",
+              "kind": "code"
+            },
+            {
+              "op": "remove",
+              "text": "                  </CopilotKit>",
+              "kind": "code"
+            },
+            {
+              "op": "add",
+              "text": "                  </Providers>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "                </body>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "              </html>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "            );",
+              "kind": "code"
+            }
+          ],
+          "severity": "high",
+          "heading": "Mount CopilotKit in React",
+          "language": "tsx"
+        },
+        {
+          "startLine": 372,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "1. Open **Agents**, then **Agent**. Your agent is listed.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "2. Send a chat message. Open **Agents**, then **AG-UI Events**. Events are moving.",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "3. Open **Threads**. The list is unlocked (Intelligence is on), or locked with Enable Intelligence (Intelligence is off).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with Enable Intelligence (Intelligence is off).",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "More detail: [Inspector](/claude-sdk-python/inspector).",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Open Inspector and confirm setup"
+        }
+      ],
+      "fenceCountChanged": true
+    },
+    {
+      "docPath": "/claude-sdk-python/custom-look-and-feel/headless-ui",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/custom-look-and-feel/headless-ui.md",
+      "routes": [
+        "/custom-look-and-feel/headless-ui"
+      ],
+      "title": "Headless UI",
+      "sha256": "b8ec29597066ffe5e4c1ed08a44b26dfbd5a9ba7e1140f98e7a07baa2365502d",
+      "bytes": 13635,
+      "lines": 363,
+      "previousSha256": "60f8e0e3993bc8356e35640c408ad11a7deee23f01d67221b5099292b38845b0",
+      "outcome": "changed",
+      "severity": "medium",
+      "hunks": [
+        {
+          "startLine": 1,
+          "lines": [
+            {
+              "op": "remove",
+              "text": "# Fully Headless UI",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "# Headless UI",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "> Build any UI — chat or not — on top of the CopilotKit primitives with zero UI opinions.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "medium",
+          "heading": "Fully Headless UI"
+        }
+      ]
+    },
+    {
+      "docPath": "/claude-sdk-python/generative-ui/tool-rendering",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/tool-rendering.md",
+      "routes": [
+        "/generative-ui/tool-rendering"
+      ],
+      "title": "Tool Call Rendering",
+      "sha256": "47259a06ef365ea1e0a4dd1ba55c52fbca139557ee3d4a1cd0ac85581263c21c",
+      "bytes": 15790,
+      "lines": 535,
+      "previousSha256": "0d05f37bea954bf890449b207c04266b6e5b8086862a224ada78102efa335d29",
+      "outcome": "changed",
+      "severity": "medium",
+      "hunks": [
+        {
+          "startLine": 100,
+          "lines": [
+            {
+              "op": "context",
+              "text": "receives the tool's parsed arguments, a live `status`, and (once the agent",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "returns) the `result`:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "### Tool inputs and results are separate",
+              "kind": "heading"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "In `useRenderTool`, `parameters` contains the **inputs** the agent sent to the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "tool. It does not change into the tool's return value when `status` becomes",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`\"complete\"`. The completed output arrives separately as `result`, a string.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "For a tool that returns JSON, parse that string before reading its fields.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "For example, `get_weather` might receive `{ \"location\": \"Paris\" }` and return",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`{ \"temperature\": 22 }`. Read `parameters.location` for the requested city and",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "the parsed `result.temperature` for the temperature. Adding `temperature` to",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "the renderer's `parameters` schema does not copy it from the result.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "If a card says **complete** but still shows placeholder details, check whether",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "those details come from `parameters` instead of the parsed `result`. Completion",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "reports that the tool returned; it does not fill the card's props for you.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "The frontend pattern is the same for every backend. This shared, docs-only",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "example includes every component, type, and helper that its renderers use:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "medium",
+          "heading": "Tool inputs and results are separate"
+        }
+      ]
+    },
+    {
+      "docPath": "/claude-sdk-python/custom-look-and-feel/slots",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/custom-look-and-feel/slots.md",
+      "routes": [
+        "/custom-look-and-feel/slots"
+      ],
+      "title": "Slots",
+      "sha256": "65643edab21e829625455a80d6916d364df0aca0a9fd925af833be38bae4affa",
+      "bytes": 7150,
+      "lines": 242,
+      "previousSha256": "04039989f8c58ebfd95b4613a38380986fd3112039b3b520334905b9dc8b6880",
+      "outcome": "changed",
+      "severity": "low",
+      "hunks": [
+        {
+          "startLine": 201,
+          "lines": [
+            {
+              "op": "context",
+              "text": "/>",
+              "kind": "code"
+            },
+            {
+              "op": "context",
+              "text": "```",
+              "kind": "fence-close"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The `assistantMessage` slot also holds `markdownRenderer`, which controls how",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "assistant markdown is rendered. It has its own guide:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "[Markdown Rendering](/claude-sdk-python/custom-look-and-feel/markdown).",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Labels",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "Customize any text string in the UI via the `labels` prop. This is a separate convenience prop on `CopilotChat`, `CopilotSidebar`, and `CopilotPopup`, not part of the slot system.",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Three levels deep"
+        }
+      ]
+    },
+    {
+      "docPath": "/claude-sdk-python/generative-ui/a2ui/fixed-schema",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/a2ui/fixed-schema.md",
+      "routes": [
+        "/generative-ui/a2ui/fixed-schema"
+      ],
+      "title": "A2UI · Fixed Schema",
+      "sha256": "e9b64c915b91a47f1c177c8c000b7077092876e77324ee9c3f67a6fe828f8017",
+      "bytes": 19606,
+      "lines": 566,
+      "previousSha256": "a360e035c34443086ea934e7a92131de342dca3d28f38871bef0a056981d25bf",
+      "outcome": "changed",
+      "severity": "low",
+      "hunks": [
+        {
+          "startLine": 15,
+          "lines": [
+            {
+              "op": "context",
+              "text": "How the schema is *delivered* to the runtime is the only thing that",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "varies between integrations:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "- **Schema-loading** (langgraph-python, langgraph-typescript,",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  langgraph-fastapi, llamaindex, crewai-crews, pydantic-ai,",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  ms-agent-python, google-adk), the schema is saved as a `.json`",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  file next to the agent and loaded once at startup.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "- **Schema-loading** (including Strands TypeScript), the schema is saved",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  as a `.json` file next to the agent and loaded once at startup.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "- **Schema-inline** (spring-ai, ms-agent-dotnet), the schema is",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "  declared inline as a typed literal in source. The host language",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "  doesn't ship a `load_schema` JSON loader, so the structure is",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "  compiled in directly.",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "- **LLM-driven** (mastra, strands), the agent runs a secondary LLM",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  call to produce the operations container per-request. The catalog",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "- **LLM-driven** (Mastra and Strands Python), the agent runs a secondary",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  LLM call to produce the operations container per-request. The catalog",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "  is still fixed; the schema is generated on demand.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "Ask about a flight and the agent renders a fully structured card from a pre-defined schema:",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Fixed Schema A2UI"
+        },
+        {
+          "startLine": 33,
+          "lines": [
+            {
+              "op": "context",
+              "text": "  components are this page's example, not part of the API.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "  What transfers is the **shape**: a fixed catalog, a tool that returns data",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  against it, and `a2ui.render(...)` with `createSurface` + `updateComponents` +",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  `updateDataModel`. Keep your own application's domain and substitute your own",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  components and tool — a page teaching the pattern is not a brief to build a",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "  flight booker.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  against it, and an operations container with `createSurface` +",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  `updateComponents` + `updateDataModel`. Keep your own application's",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  domain and substitute your own components and tool — a page teaching",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  the pattern is not a brief to build a flight booker.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## How it works",
+              "kind": "heading"
+            }
+          ],
+          "severity": "low",
+          "heading": "Fixed Schema A2UI"
+        },
+        {
+          "startLine": 46,
+          "lines": [
+            {
+              "op": "context",
+              "text": "   depending on the integration.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "2. The agent's `display_flight` tool receives data from the primary LLM",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "   (origin / destination / airline / price).",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "3. The tool returns `a2ui.render(...)` with `createSurface` +",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "3. The tool returns an operations container with `createSurface` +",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "   `updateComponents` + `updateDataModel` operations.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "4. The A2UI middleware intercepts the tool result and the frontend",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "   renders the surface using the matching 5-component client catalog",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "How it works"
+        },
+        {
+          "startLine": 348,
+          "lines": [
+            {
+              "op": "context",
+              "text": "<Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "### Load the schema JSON at startup",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "`a2ui.load_schema(path)` (or the framework's equivalent thin `json.load`",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "wrapper) parses the schema file once at module-import time. The",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "sibling `booked_schema.json` is kept ready for the button-click",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "\"booked\" optimistic swap (see the note on action handlers below):",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The integration parses the pre-authored JSON schema once at startup.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The agent then reuses that component tree for every tool call:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```python",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "# src/agents/a2ui_fixed.py",
+              "kind": "code"
+            }
+          ],
+          "severity": "low",
+          "heading": "Load the schema JSON at startup"
+        },
+        {
+          "startLine": 368,
+          "lines": [
+            {
+              "op": "context",
+              "text": "<Step>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "### Return render operations from the tool",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "The agent tool returns `a2ui.render(operations=[…])`. The A2UI",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "middleware detects the operations container in the tool result and",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "forwards it to the frontend renderer. The LLM only generates the four",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "data fields (`origin`, `destination`, `airline`, `price`); the schema",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "does the rest:",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The agent tool returns an A2UI operations container. The A2UI middleware",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "detects it in the tool result and forwards it to the frontend renderer.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The LLM only supplies the four data fields (`origin`, `destination`,",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`airline`, `price`); the pre-authored schema defines the component tree:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "```python",
+              "kind": "fence-open"
+            },
+            {
+              "op": "context",
+              "text": "# src/agents/a2ui_fixed.py",
+              "kind": "code"
+            }
+          ],
+          "severity": "low",
+          "heading": "Return render operations from the tool"
+        }
+      ]
+    },
+    {
+      "docPath": "/claude-sdk-python/multi-agent/subagents",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/multi-agent/subagents.md",
+      "routes": [
+        "/multi-agent/subagents"
+      ],
+      "title": "Sub-Agents",
+      "sha256": "59c2a8cc8a667bcbb363749e97ecf867d63a7decac09e9d384f88978d4979fd8",
+      "bytes": 15702,
+      "lines": 438,
+      "previousSha256": "5543b7350d897ba987bce7aae706c55b120e8abc13af81d8c3ead874994c0191",
+      "outcome": "changed",
+      "severity": "low",
+      "hunks": [
+        {
+          "startLine": 274,
+          "lines": [
+            {
+              "op": "context",
+              "text": "supervisor's tool calls mutate `delegations` as they happen, and the",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "frontend renders every new entry live.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  Give every delegation a stable `id` and merge new entries by that `id`. The",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  client sends its copy of shared state back as run input on every run, so a",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  slot that blindly appends whatever it receives — a LangGraph",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  `Annotated[list, operator.add]` reducer, for example — concatenates the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  entries the client just echoed onto the ones the agent already has, and the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "  log doubles when a thread is continued.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "## Rendering a live delegation log",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "On the frontend, the delegation log is a reactive render of the",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Exposing sub-agents as tools"
+        }
+      ]
+    },
+    {
+      "docPath": "/claude-sdk-python/threads-lifecycle",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/threads-lifecycle.md",
+      "routes": [
+        "/threads-lifecycle"
+      ],
+      "title": "Thread & History Lifecycle",
+      "sha256": "666e675176ed95c61a3e1d7b4a189b75a31513642eda244297aa68e1058e8abf",
+      "bytes": 15815,
+      "lines": 257,
+      "previousSha256": "9e5242c3bff38bd2206b5331c06f1fcc2f9418a4f085317e620daeff5843645a",
+      "outcome": "changed",
+      "severity": "low",
+      "hunks": [
+        {
+          "startLine": 113,
+          "lines": [
+            {
+              "op": "context",
+              "text": "separate credential: keep it on the server and do not use the developer who",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "created that key as the application user.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "remove",
+              "text": "[Connect your runtime to Intelligence](/claude-sdk-python/intelligence/connect-your-runtime) covers the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "[Connect your runtime to Intelligence](/claude-sdk-python/intelligence/quickstart) covers the",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "`CopilotKitIntelligence` constructor in full — where the project API key comes",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "from, the self-hosted `apiUrl` / `wsUrl` override rule, and how to confirm the",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "credential is actually being read rather than silently ignored.",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Scope Rich Threads to the signed-in user"
+        }
+      ]
+    },
+    {
+      "docPath": "/claude-sdk-python/voice",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/voice.md",
+      "routes": [
+        "/voice"
+      ],
+      "title": "Voice",
+      "sha256": "79e8d46ce698f6f02407494e5128c4d10b2044b46731733e380266a5348b14a1",
+      "bytes": 10842,
+      "lines": 254,
+      "previousSha256": "ccc90b22d757adee82c4018f9ba143c5381f10acd26a71704900ce5a25e99491",
+      "outcome": "changed",
+      "severity": "low",
+      "hunks": [
+        {
+          "startLine": 162,
+          "lines": [
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "The `basePath: \"/api/copilotkit-voice\"` in `createCopilotRuntimeHandler` must match the API route's directory path. With `transcriptionService` set, the runtime advertises `audioFileTranscriptionEnabled: true` on `/info` (which is what tells the chat to render the mic button) and routes `POST /transcribe` to the service.",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"Without a service, `/transcribe` answers 503\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "A runtime with no `transcriptionService` still serves the route, and answers every request",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`503` with `{ \"error\": \"service_not_configured\" }`. The mic button never appears, so the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "symptom is a chat with no voice input rather than a visible server error — check `/info` for",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`audioFileTranscriptionEnabled` when voice silently doesn't show up.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"Calling `/transcribe` yourself\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "The chat handles this for you; these are the rules if you post to the route directly. As",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "multipart, the audio field must be named `audio` — any other name reads as absent and the",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "route answers `invalid_request`. As JSON, `mimeType` is required alongside the base64",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`audio`, and a payload without it is rejected the same way.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "### Custom transcription backends",
+              "kind": "heading"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "`TranscriptionService` from `@copilotkit/runtime/v2` is an abstract class. Subclass it to plug in any transcription provider — Whisper, AssemblyAI, Deepgram, your own model. The library ships `TranscriptionServiceOpenAI` as the canonical reference implementation.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "<Callout type=\"warn\" title=\"Return a string, and let provider errors through\">",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`transcribe` returns the transcript as a string — the handler wraps it into",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "`{ transcription }` itself, so returning a richer object is a type error.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "Let the provider's own errors propagate unchanged. The runtime classifies failures by reading",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "the error text for markers like `rate`, `429`, `auth` and `too long`, so a provider message",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "such as `OpenAI returned 429 rate limited` maps to the right error code on its own. Replacing",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "it with your own wording bypasses that and everything lands as a generic provider error.",
+              "kind": "prose"
+            },
+            {
+              "op": "add",
+              "text": "</Callout>",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "A useful pattern is wrapping your service in a guard that returns a clean 4xx when credentials aren't configured, instead of an opaque 5xx from the underlying SDK:",
+              "kind": "prose"
+            },
+            {
+              "op": "context",
+              "text": "",
+              "kind": "prose"
+            }
+          ],
+          "severity": "low",
+          "heading": "Next.js API route"
+        }
+      ]
+    },
+    {
+      "docPath": "/claude-sdk-python/agent-config",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/agent-config.md",
+      "routes": [
+        "/agent-config"
+      ],
+      "title": "Agent Config",
+      "sha256": "9e0ab3d92c846c1ac9df1a7d2e039bd705f0ceeeed42dd4726e555ffa289db11",
+      "bytes": 6461,
+      "lines": 168,
+      "previousSha256": "9e0ab3d92c846c1ac9df1a7d2e039bd705f0ceeeed42dd4726e555ffa289db11",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/custom-look-and-feel/css",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/custom-look-and-feel/css.md",
+      "routes": [
+        "/custom-look-and-feel/css"
+      ],
+      "title": "CSS Customization",
+      "sha256": "c03f2fdd55e5d2ab80e2665b4de0913e96905a1eb45ca17f91237823fa92b893",
+      "bytes": 10208,
+      "lines": 301,
+      "previousSha256": "c03f2fdd55e5d2ab80e2665b4de0913e96905a1eb45ca17f91237823fa92b893",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/custom-look-and-feel/reasoning-messages",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/custom-look-and-feel/reasoning-messages.md",
+      "routes": [
+        "/custom-look-and-feel/reasoning-messages"
+      ],
+      "title": "Reasoning Messages",
+      "sha256": "dd6ab86845cadd57cfbe7b383473badf058951fb7334bac24e8de1e2cda9b740",
+      "bytes": 7269,
+      "lines": 261,
+      "previousSha256": "dd6ab86845cadd57cfbe7b383473badf058951fb7334bac24e8de1e2cda9b740",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/generative-ui/a2ui/dynamic-schema",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/a2ui/dynamic-schema.md",
+      "routes": [
+        "/generative-ui/a2ui/dynamic-schema"
+      ],
+      "title": "A2UI · Dynamic Schema",
+      "sha256": "d5bc2703f4775becc0a5bb03d1eb514babc6062b38e6572c1ef1d3c8ae3b6578",
+      "bytes": 19667,
+      "lines": 574,
+      "previousSha256": "d5bc2703f4775becc0a5bb03d1eb514babc6062b38e6572c1ef1d3c8ae3b6578",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/generative-ui/reasoning",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/reasoning.md",
+      "routes": [
+        "/generative-ui/reasoning"
+      ],
+      "title": "Reasoning",
+      "sha256": "6717c7ea6c98144d0bfa2c033d239087b3c646844d7be06f000d8ae0817c12c8",
+      "bytes": 5668,
+      "lines": 180,
+      "previousSha256": "6717c7ea6c98144d0bfa2c033d239087b3c646844d7be06f000d8ae0817c12c8",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/generative-ui/state-rendering",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/state-rendering.md",
+      "routes": [
+        "/generative-ui/state-rendering"
+      ],
+      "title": "State Rendering",
+      "sha256": "28c733982dbfd18f27f51ea950cb746ddb2dbb2be48af4e510b8d9038733e33f",
+      "bytes": 6661,
+      "lines": 198,
+      "previousSha256": "28c733982dbfd18f27f51ea950cb746ddb2dbb2be48af4e510b8d9038733e33f",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/human-in-the-loop",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/human-in-the-loop.md",
+      "routes": [
+        "/human-in-the-loop"
+      ],
+      "title": "Human in the Loop",
+      "sha256": "ef06b90b75e9cfa506c40525be87a1a15df9ba4f1041840c4c16dbdc6abafdde",
+      "bytes": 9050,
+      "lines": 297,
+      "previousSha256": "ef06b90b75e9cfa506c40525be87a1a15df9ba4f1041840c4c16dbdc6abafdde",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/multimodal-attachments",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/multimodal-attachments.md",
+      "routes": [
+        "/multimodal-attachments"
+      ],
+      "title": "Multimodal Attachments",
+      "sha256": "0f30c04eb9353fdf6bee52d3bca85553072ce3e810debc37ce0b109e2e30d2cf",
+      "bytes": 7092,
+      "lines": 197,
+      "previousSha256": "0f30c04eb9353fdf6bee52d3bca85553072ce3e810debc37ce0b109e2e30d2cf",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/prebuilt-components/chat-controls",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/prebuilt-components/chat-controls.md",
+      "routes": [
+        "/prebuilt-components/chat-controls"
+      ],
+      "title": "Open, close, and feedback",
+      "sha256": "925fbc9a339dfd76ca02e1ce6468b88aa15f32447efb673b709f26bb3969e033",
+      "bytes": 6025,
+      "lines": 153,
+      "previousSha256": "925fbc9a339dfd76ca02e1ce6468b88aa15f32447efb673b709f26bb3969e033",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/programmatic-control",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/programmatic-control.md",
+      "routes": [
+        "/programmatic-control"
+      ],
+      "title": "Programmatic Control",
+      "sha256": "9e6a5274deaa97f22ba8f449763a74e92becddaa3d6e976b1801275d74ecb832",
+      "bytes": 5463,
+      "lines": 138,
+      "previousSha256": "9e6a5274deaa97f22ba8f449763a74e92becddaa3d6e976b1801275d74ecb832",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/shared-state",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/shared-state.md",
+      "routes": [
+        "/shared-state"
+      ],
+      "title": "Shared State",
+      "sha256": "6f378f105034632dc3a1aea102f02d0b5db60b1e4b02e3e60fe938ef0776b51f",
+      "bytes": 16861,
+      "lines": 501,
+      "previousSha256": "6f378f105034632dc3a1aea102f02d0b5db60b1e4b02e3e60fe938ef0776b51f",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/shared-state/agent-readonly",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/shared-state/agent-readonly.md",
+      "routes": [
+        "/shared-state/agent-readonly"
+      ],
+      "title": "Agent Read-Only Context",
+      "sha256": "df5a582e0d217a36ebf310f2a8243b4bb9b88c7a7d6be6f8ae9c88101a993038",
+      "bytes": 5612,
+      "lines": 165,
+      "previousSha256": "df5a582e0d217a36ebf310f2a8243b4bb9b88c7a7d6be6f8ae9c88101a993038",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/shared-state/rendering-in-app",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/shared-state/rendering-in-app.md",
+      "routes": [
+        "/shared-state/rendering-in-app"
+      ],
+      "title": "Render state in your app",
+      "sha256": "5fb5239f4edcdb00109e1e6bc5b9080afe10e0bc687dcec4b06e23be967dc74b",
+      "bytes": 5252,
+      "lines": 146,
+      "previousSha256": "5fb5239f4edcdb00109e1e6bc5b9080afe10e0bc687dcec4b06e23be967dc74b",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    },
+    {
+      "docPath": "/claude-sdk-python/shared-state/streaming",
+      "url": "https://docs.copilotkit.ai/claude-sdk-python/shared-state/streaming.md",
+      "routes": [
+        "/shared-state/streaming"
+      ],
+      "title": "State Streaming",
+      "sha256": "6dd7748e5dacf4cc916ec578183401367a41e05cd8d8f1782f59e20bdb26fd55",
+      "bytes": 7957,
+      "lines": 229,
+      "previousSha256": "6dd7748e5dacf4cc916ec578183401367a41e05cd8d8f1782f59e20bdb26fd55",
+      "outcome": "unchanged",
+      "severity": "none",
+      "hunks": []
+    }
+  ],
+  "sitemap": {
+    "newUnmapped": [
+      "https://docs.copilotkit.ai/claude-sdk-python/backend/message-history",
+      "https://docs.copilotkit.ai/claude-sdk-python/cookbook/jev-generative-ui",
+      "https://docs.copilotkit.ai/claude-sdk-python/cookbook/manufact",
+      "https://docs.copilotkit.ai/claude-sdk-python/custom-look-and-feel/markdown",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/analytics",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/channels",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/learned-skills",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/plans",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/self-hosting-ecs",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/self-hosting-observability"
+    ],
+    "confirmedRemoved": [],
+    "urlsUnderRoot": 141
+  },
+  "counts": {
+    "unchanged": 14,
+    "changed": 16,
+    "new": 0,
+    "missing": 0,
+    "unstable": 0,
+    "error": 0
+  },
+  "highest": "high",
+  "durationMs": 2307
+}

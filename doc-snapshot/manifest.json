@@ -1,0 +1,489 @@
+{
+  "schema": 1,
+  "docsRoot": "https://docs.copilotkit.ai/claude-sdk-python",
+  "syncedAt": "2026-09-09T04:53:38.786Z",
+  "pages": {
+    "/claude-sdk-python": {
+      "file": "claude-sdk-python.md",
+      "sha256": "797d1637db0efae100d40ed148d3fed3153e5e6118a3597d8865c5e62a89109c",
+      "bytes": 14158,
+      "lines": 454,
+      "routes": [
+        "/",
+        "/doc-sync"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:39 GMT"
+    },
+    "/claude-sdk-python/agent-config": {
+      "file": "claude-sdk-python__agent-config.md",
+      "sha256": "9e0ab3d92c846c1ac9df1a7d2e039bd705f0ceeeed42dd4726e555ffa289db11",
+      "bytes": 6461,
+      "lines": 168,
+      "routes": [
+        "/agent-config"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:39 GMT"
+    },
+    "/claude-sdk-python/custom-look-and-feel/css": {
+      "file": "claude-sdk-python__custom-look-and-feel__css.md",
+      "sha256": "c03f2fdd55e5d2ab80e2665b4de0913e96905a1eb45ca17f91237823fa92b893",
+      "bytes": 10208,
+      "lines": 301,
+      "routes": [
+        "/custom-look-and-feel/css"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:39 GMT"
+    },
+    "/claude-sdk-python/custom-look-and-feel/headless-ui": {
+      "file": "claude-sdk-python__custom-look-and-feel__headless-ui.md",
+      "sha256": "60f8e0e3993bc8356e35640c408ad11a7deee23f01d67221b5099292b38845b0",
+      "bytes": 13641,
+      "lines": 363,
+      "routes": [
+        "/custom-look-and-feel/headless-ui"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:39 GMT"
+    },
+    "/claude-sdk-python/custom-look-and-feel/reasoning-messages": {
+      "file": "claude-sdk-python__custom-look-and-feel__reasoning-messages.md",
+      "sha256": "dd6ab86845cadd57cfbe7b383473badf058951fb7334bac24e8de1e2cda9b740",
+      "bytes": 7269,
+      "lines": 261,
+      "routes": [
+        "/custom-look-and-feel/reasoning-messages"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:39 GMT"
+    },
+    "/claude-sdk-python/custom-look-and-feel/slots": {
+      "file": "claude-sdk-python__custom-look-and-feel__slots.md",
+      "sha256": "04039989f8c58ebfd95b4613a38380986fd3112039b3b520334905b9dc8b6880",
+      "bytes": 6945,
+      "lines": 238,
+      "routes": [
+        "/custom-look-and-feel/slots"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:39 GMT"
+    },
+    "/claude-sdk-python/frontend-tools": {
+      "file": "claude-sdk-python__frontend-tools.md",
+      "sha256": "f35391e64cca419cd55360efdc7e223372ec56636e4fc356d0c33b4da6d3d196",
+      "bytes": 4618,
+      "lines": 133,
+      "routes": [
+        "/frontend-tools"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/generative-ui/a2ui/dynamic-schema": {
+      "file": "claude-sdk-python__generative-ui__a2ui__dynamic-schema.md",
+      "sha256": "d5bc2703f4775becc0a5bb03d1eb514babc6062b38e6572c1ef1d3c8ae3b6578",
+      "bytes": 19667,
+      "lines": 574,
+      "routes": [
+        "/generative-ui/a2ui/dynamic-schema"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:39 GMT"
+    },
+    "/claude-sdk-python/generative-ui/a2ui/fixed-schema": {
+      "file": "claude-sdk-python__generative-ui__a2ui__fixed-schema.md",
+      "sha256": "a360e035c34443086ea934e7a92131de342dca3d28f38871bef0a056981d25bf",
+      "bytes": 19822,
+      "lines": 571,
+      "routes": [
+        "/generative-ui/a2ui/fixed-schema"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:39 GMT"
+    },
+    "/claude-sdk-python/generative-ui/reasoning": {
+      "file": "claude-sdk-python__generative-ui__reasoning.md",
+      "sha256": "6717c7ea6c98144d0bfa2c033d239087b3c646844d7be06f000d8ae0817c12c8",
+      "bytes": 5668,
+      "lines": 180,
+      "routes": [
+        "/generative-ui/reasoning"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/generative-ui/state-rendering": {
+      "file": "claude-sdk-python__generative-ui__state-rendering.md",
+      "sha256": "28c733982dbfd18f27f51ea950cb746ddb2dbb2be48af4e510b8d9038733e33f",
+      "bytes": 6661,
+      "lines": 198,
+      "routes": [
+        "/generative-ui/state-rendering"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/generative-ui/tool-based": {
+      "file": "claude-sdk-python__generative-ui__tool-based.md",
+      "sha256": "aebc059dd051e830e81ed5ae0deebf1e8b2d31da53b1dc1a47a33f7543900064",
+      "bytes": 4062,
+      "lines": 113,
+      "routes": [
+        "/generative-ui/tool-based"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/generative-ui/tool-rendering": {
+      "file": "claude-sdk-python__generative-ui__tool-rendering.md",
+      "sha256": "0d05f37bea954bf890449b207c04266b6e5b8086862a224ada78102efa335d29",
+      "bytes": 14901,
+      "lines": 519,
+      "routes": [
+        "/generative-ui/tool-rendering"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/headless-threads": {
+      "file": "claude-sdk-python__headless-threads.md",
+      "sha256": "86e0f2605fc10541208a29ebc5aa523ac3e6217d1826ca8f1c26cbcd91dc0467",
+      "bytes": 10591,
+      "lines": 222,
+      "routes": [
+        "/headless-threads"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/human-in-the-loop": {
+      "file": "claude-sdk-python__human-in-the-loop.md",
+      "sha256": "ef06b90b75e9cfa506c40525be87a1a15df9ba4f1041840c4c16dbdc6abafdde",
+      "bytes": 9050,
+      "lines": 297,
+      "routes": [
+        "/human-in-the-loop"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/multi-agent/subagents": {
+      "file": "claude-sdk-python__multi-agent__subagents.md",
+      "sha256": "5543b7350d897ba987bce7aae706c55b120e8abc13af81d8c3ead874994c0191",
+      "bytes": 15252,
+      "lines": 429,
+      "routes": [
+        "/multi-agent/subagents"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/multimodal-attachments": {
+      "file": "claude-sdk-python__multimodal-attachments.md",
+      "sha256": "0f30c04eb9353fdf6bee52d3bca85553072ce3e810debc37ce0b109e2e30d2cf",
+      "bytes": 7092,
+      "lines": 197,
+      "routes": [
+        "/multimodal-attachments"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/prebuilt-components/chat": {
+      "file": "claude-sdk-python__prebuilt-components__chat.md",
+      "sha256": "92001aed9390d1d641b86dc322b1a3202cccce6390fce0be24689bcd96748a9b",
+      "bytes": 3112,
+      "lines": 83,
+      "routes": [
+        "/prebuilt-components/chat"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/prebuilt-components/chat-controls": {
+      "file": "claude-sdk-python__prebuilt-components__chat-controls.md",
+      "sha256": "925fbc9a339dfd76ca02e1ce6468b88aa15f32447efb673b709f26bb3969e033",
+      "bytes": 6025,
+      "lines": 153,
+      "routes": [
+        "/prebuilt-components/chat-controls"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/prebuilt-components/copilot-threads-drawer": {
+      "file": "claude-sdk-python__prebuilt-components__copilot-threads-drawer.md",
+      "sha256": "15eacefa5dc4826b2597bfd18f7f3725a7721902701c6085581c51d30db0daae",
+      "bytes": 6277,
+      "lines": 142,
+      "routes": [
+        "/prebuilt-components/copilot-threads-drawer"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/prebuilt-components/popup": {
+      "file": "claude-sdk-python__prebuilt-components__popup.md",
+      "sha256": "d901ad9a074c6844af0bf8e50245bcb3408f7cc92f8937801feb42e9c1cf8527",
+      "bytes": 2475,
+      "lines": 70,
+      "routes": [
+        "/prebuilt-components/popup"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/prebuilt-components/sidebar": {
+      "file": "claude-sdk-python__prebuilt-components__sidebar.md",
+      "sha256": "3da72d97b8f358ba6561399da140ee5f7a6b8cb4870fa3f863e4eaa8308ee4a1",
+      "bytes": 2526,
+      "lines": 70,
+      "routes": [
+        "/prebuilt-components/sidebar"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/programmatic-control": {
+      "file": "claude-sdk-python__programmatic-control.md",
+      "sha256": "9e6a5274deaa97f22ba8f449763a74e92becddaa3d6e976b1801275d74ecb832",
+      "bytes": 5463,
+      "lines": 138,
+      "routes": [
+        "/programmatic-control"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/quickstart": {
+      "file": "claude-sdk-python__quickstart.md",
+      "sha256": "797d1637db0efae100d40ed148d3fed3153e5e6118a3597d8865c5e62a89109c",
+      "bytes": 14158,
+      "lines": 454,
+      "routes": [
+        "/quickstart"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/shared-state": {
+      "file": "claude-sdk-python__shared-state.md",
+      "sha256": "6f378f105034632dc3a1aea102f02d0b5db60b1e4b02e3e60fe938ef0776b51f",
+      "bytes": 16861,
+      "lines": 501,
+      "routes": [
+        "/shared-state"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:40 GMT"
+    },
+    "/claude-sdk-python/shared-state/agent-readonly": {
+      "file": "claude-sdk-python__shared-state__agent-readonly.md",
+      "sha256": "df5a582e0d217a36ebf310f2a8243b4bb9b88c7a7d6be6f8ae9c88101a993038",
+      "bytes": 5612,
+      "lines": 165,
+      "routes": [
+        "/shared-state/agent-readonly"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:41 GMT"
+    },
+    "/claude-sdk-python/shared-state/rendering-in-app": {
+      "file": "claude-sdk-python__shared-state__rendering-in-app.md",
+      "sha256": "5fb5239f4edcdb00109e1e6bc5b9080afe10e0bc687dcec4b06e23be967dc74b",
+      "bytes": 5252,
+      "lines": 146,
+      "routes": [
+        "/shared-state/rendering-in-app"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:41 GMT"
+    },
+    "/claude-sdk-python/shared-state/streaming": {
+      "file": "claude-sdk-python__shared-state__streaming.md",
+      "sha256": "6dd7748e5dacf4cc916ec578183401367a41e05cd8d8f1782f59e20bdb26fd55",
+      "bytes": 7957,
+      "lines": 229,
+      "routes": [
+        "/shared-state/streaming"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:41 GMT"
+    },
+    "/claude-sdk-python/threads-lifecycle": {
+      "file": "claude-sdk-python__threads-lifecycle.md",
+      "sha256": "9e5242c3bff38bd2206b5331c06f1fcc2f9418a4f085317e620daeff5843645a",
+      "bytes": 15825,
+      "lines": 257,
+      "routes": [
+        "/threads-lifecycle"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:41 GMT"
+    },
+    "/claude-sdk-python/voice": {
+      "file": "claude-sdk-python__voice.md",
+      "sha256": "ccc90b22d757adee82c4018f9ba143c5381f10acd26a71704900ce5a25e99491",
+      "bytes": 9398,
+      "lines": 230,
+      "routes": [
+        "/voice"
+      ],
+      "status": "ok",
+      "age": 0,
+      "date": "Wed, 09 Sep 2026 04:53:41 GMT"
+    }
+  },
+  "sitemap": {
+    "fetchedAt": "2026-09-09T04:53:38.786Z",
+    "urlsUnderRoot": 134,
+    "knownUnmapped": [
+      "https://docs.copilotkit.ai/claude-sdk-python/agent-spec",
+      "https://docs.copilotkit.ai/claude-sdk-python/agent-spec/human-in-the-loop",
+      "https://docs.copilotkit.ai/claude-sdk-python/agent-spec/langgraph",
+      "https://docs.copilotkit.ai/claude-sdk-python/agent-spec/quickstart",
+      "https://docs.copilotkit.ai/claude-sdk-python/agent-spec/wayflow",
+      "https://docs.copilotkit.ai/claude-sdk-python/agentic-chat-ui",
+      "https://docs.copilotkit.ai/claude-sdk-python/agentic-protocols",
+      "https://docs.copilotkit.ai/claude-sdk-python/agentic-protocols/a2a",
+      "https://docs.copilotkit.ai/claude-sdk-python/agentic-protocols/ag-ui",
+      "https://docs.copilotkit.ai/claude-sdk-python/agentic-protocols/ag-ui-middleware",
+      "https://docs.copilotkit.ai/claude-sdk-python/agentic-protocols/mcp",
+      "https://docs.copilotkit.ai/claude-sdk-python/auth",
+      "https://docs.copilotkit.ai/claude-sdk-python/backend/ag-ui",
+      "https://docs.copilotkit.ai/claude-sdk-python/backend/agent-runner",
+      "https://docs.copilotkit.ai/claude-sdk-python/backend/copilot-runtime",
+      "https://docs.copilotkit.ai/claude-sdk-python/backend/custom-agent",
+      "https://docs.copilotkit.ai/claude-sdk-python/backend/runtime-endpoints",
+      "https://docs.copilotkit.ai/claude-sdk-python/backend/self-managed-agents",
+      "https://docs.copilotkit.ai/claude-sdk-python/build-with-agents",
+      "https://docs.copilotkit.ai/claude-sdk-python/built-in-agent",
+      "https://docs.copilotkit.ai/claude-sdk-python/cli",
+      "https://docs.copilotkit.ai/claude-sdk-python/concepts/architecture",
+      "https://docs.copilotkit.ai/claude-sdk-python/concepts/generative-ui-overview",
+      "https://docs.copilotkit.ai/claude-sdk-python/concepts/oss-vs-enterprise",
+      "https://docs.copilotkit.ai/claude-sdk-python/concepts/which-hook",
+      "https://docs.copilotkit.ai/claude-sdk-python/contributing/code-contributions",
+      "https://docs.copilotkit.ai/claude-sdk-python/contributing/code-contributions/package-linking",
+      "https://docs.copilotkit.ai/claude-sdk-python/contributing/docs-contributions",
+      "https://docs.copilotkit.ai/claude-sdk-python/cookbook",
+      "https://docs.copilotkit.ai/claude-sdk-python/cookbook/angular-adk-agentic-app",
+      "https://docs.copilotkit.ai/claude-sdk-python/cookbook/arcade",
+      "https://docs.copilotkit.ai/claude-sdk-python/cookbook/claude-managed-agents",
+      "https://docs.copilotkit.ai/claude-sdk-python/cookbook/daytona",
+      "https://docs.copilotkit.ai/claude-sdk-python/cookbook/openbox-governed-copilotkit",
+      "https://docs.copilotkit.ai/claude-sdk-python/cookbook/oracle-agent-spec-memory",
+      "https://docs.copilotkit.ai/claude-sdk-python/deepagents",
+      "https://docs.copilotkit.ai/claude-sdk-python/deploy/agentcore",
+      "https://docs.copilotkit.ai/claude-sdk-python/deploy/aws-lambda",
+      "https://docs.copilotkit.ai/claude-sdk-python/deploy/langsmith",
+      "https://docs.copilotkit.ai/claude-sdk-python/examples",
+      "https://docs.copilotkit.ai/claude-sdk-python/faq",
+      "https://docs.copilotkit.ai/claude-sdk-python/generative-ui",
+      "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/a2ui",
+      "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/display",
+      "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/frontend-cards",
+      "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/hashbrown",
+      "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/interactive",
+      "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/json-render",
+      "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/mcp-apps",
+      "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/open-generative-ui",
+      "https://docs.copilotkit.ai/claude-sdk-python/generative-ui/open-json-ui",
+      "https://docs.copilotkit.ai/claude-sdk-python/headless",
+      "https://docs.copilotkit.ai/claude-sdk-python/headless-threads",
+      "https://docs.copilotkit.ai/claude-sdk-python/human-in-the-loop/governed-actions",
+      "https://docs.copilotkit.ai/claude-sdk-python/human-in-the-loop/headless",
+      "https://docs.copilotkit.ai/claude-sdk-python/human-in-the-loop/useInterrupt",
+      "https://docs.copilotkit.ai/claude-sdk-python/inspector",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/connect-your-runtime",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/headless-ui",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/intelligence-platform",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/managed-intelligence-platform",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/memories",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/overview",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/quickstart",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/self-hosting",
+      "https://docs.copilotkit.ai/claude-sdk-python/intelligence/threads-explained",
+      "https://docs.copilotkit.ai/claude-sdk-python/learning",
+      "https://docs.copilotkit.ai/claude-sdk-python/migrate/1.10.X",
+      "https://docs.copilotkit.ai/claude-sdk-python/migrate/1.8.2",
+      "https://docs.copilotkit.ai/claude-sdk-python/migrate/v2",
+      "https://docs.copilotkit.ai/claude-sdk-python/prebuilt-components",
+      "https://docs.copilotkit.ai/claude-sdk-python/prebuilt-components/copilot-threads-drawer",
+      "https://docs.copilotkit.ai/claude-sdk-python/premium/connect-your-runtime",
+      "https://docs.copilotkit.ai/claude-sdk-python/premium/headless-ui",
+      "https://docs.copilotkit.ai/claude-sdk-python/premium/intelligence-platform",
+      "https://docs.copilotkit.ai/claude-sdk-python/premium/managed-intelligence-platform",
+      "https://docs.copilotkit.ai/claude-sdk-python/premium/overview",
+      "https://docs.copilotkit.ai/claude-sdk-python/premium/self-hosting",
+      "https://docs.copilotkit.ai/claude-sdk-python/premium/threads-explained",
+      "https://docs.copilotkit.ai/claude-sdk-python/reference/v2/hooks/useCapabilities",
+      "https://docs.copilotkit.ai/claude-sdk-python/runtime-server-adapter",
+      "https://docs.copilotkit.ai/claude-sdk-python/telemetry",
+      "https://docs.copilotkit.ai/claude-sdk-python/threads",
+      "https://docs.copilotkit.ai/claude-sdk-python/threads-import",
+      "https://docs.copilotkit.ai/claude-sdk-python/threads-lifecycle",
+      "https://docs.copilotkit.ai/claude-sdk-python/threads-self-managed",
+      "https://docs.copilotkit.ai/claude-sdk-python/troubleshooting/common-issues",
+      "https://docs.copilotkit.ai/claude-sdk-python/troubleshooting/debug-mode",
+      "https://docs.copilotkit.ai/claude-sdk-python/troubleshooting/error-debugging",
+      "https://docs.copilotkit.ai/claude-sdk-python/troubleshooting/error-reference",
+      "https://docs.copilotkit.ai/claude-sdk-python/troubleshooting/event-inspector",
+      "https://docs.copilotkit.ai/claude-sdk-python/troubleshooting/hook-explorer",
+      "https://docs.copilotkit.ai/claude-sdk-python/troubleshooting/inspector-dev-console",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/ai-powered-textarea/next-steps",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/ai-powered-textarea/overview",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/ai-powered-textarea/step-1-checkout-repo",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/ai-powered-textarea/step-2-setup-copilotkit",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/ai-powered-textarea/step-3-copilot-textarea",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/ai-powered-textarea/step-4-copilot-readable-state",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/ai-todo-app/next-steps",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/ai-todo-app/overview",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/ai-todo-app/step-1-checkout-repo",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/ai-todo-app/step-2-setup-copilotkit",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/ai-todo-app/step-3-copilot-readable-state",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/ai-todo-app/step-4-frontend-tools",
+      "https://docs.copilotkit.ai/claude-sdk-python/tutorials/multi-conversation-chat",
+      "https://docs.copilotkit.ai/claude-sdk-python/vs-code-extension",
+      "https://docs.copilotkit.ai/claude-sdk-python/webmcp",
+      "https://docs.copilotkit.ai/claude-sdk-python/whats-new",
+      "https://docs.copilotkit.ai/claude-sdk-python/whats-new/a2a-mcp-handshake",
+      "https://docs.copilotkit.ai/claude-sdk-python/whats-new/a2ui-launch",
+      "https://docs.copilotkit.ai/claude-sdk-python/whats-new/generative-ui-spec-support",
+      "https://docs.copilotkit.ai/claude-sdk-python/whats-new/langgraph-deep-agents",
+      "https://docs.copilotkit.ai/claude-sdk-python/whats-new/mcp-apps-support",
+      "https://docs.copilotkit.ai/claude-sdk-python/whats-new/v1-50"
+    ]
+  }
+}
