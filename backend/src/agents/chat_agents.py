@@ -57,8 +57,11 @@ class FilePromptAdapter(ClaudeAgentAdapter):
     one file instead of writing a new one each run.
     """
 
-    def build_options(self, input_data=None, thread_id=None):
-        options = super().build_options(input_data, thread_id=thread_id)
+    # CHANGED: pass through any extra kwargs — ag-ui-claude-sdk 0.3.0 calls
+    # build_options(..., profile_options=..., resolve_frontend_result=...) on
+    # every run with frontend tools, and the old fixed signature raised TypeError.
+    def build_options(self, input_data=None, thread_id=None, **kwargs):
+        options = super().build_options(input_data, thread_id=thread_id, **kwargs)
         prompt = options.system_prompt
         if isinstance(prompt, str) and len(prompt) > PROMPT_FILE_THRESHOLD:
             _PROMPT_DIR.mkdir(parents=True, exist_ok=True)
