@@ -157,7 +157,7 @@ function fences(t) {
     const m = l.match(/^\s*(```+|~~~+)/);
     // the export moved file names from a first-line comment ("// src/x.ts") to the fence
     // ('```ts title="src/x.ts"'). Both forms become "```ts" + "FILE:src/x.ts", so a format switch is not a code change.
-    if (cur === null) { if (m) { const t = l.trim().match(/^(\S+?)(?:\s+.*?title="([^"]+)".*)?$/); cur = t[2] ? [t[1], "FILE:" + t[2]] : [t[1]]; mark = m[1][0]; } }
+    if (cur === null) { if (m) { const t = l.trim().match(/^(\S+?)(?:\s+.*?title="([^"]+)".*)?$/) || [null, l.trim().split(/\s+/)[0]]; /* CHANGED: fence line with extra words but no title crashed */ cur = t[2] ? [t[1], "FILE:" + t[2]] : [t[1]]; mark = m[1][0]; } }
     else if (cur.length === 1 && /^(\/\/|#|<!--)\s*[\w./@[\]()-]+\.\w+\s*(-->)?$/.test(l.trim())) cur.push("FILE:" + l.trim().replace(/^(\/\/|#|<!--)\s*|\s*-->$/g, ""));
     else { cur.push(l.trim()); if (m && m[1][0] === mark && l.trim().replace(/[`~]/g, "") === "") { out.push(cur.join("\n")); cur = null; } }
   }
