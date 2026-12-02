@@ -54,6 +54,7 @@ export const AGENT_IDS = [
   "programmatic-control",
   "shared-state-read-write",
   "readonly-state-agent-context",
+  "shared-state-streaming", // ADDED: State Streaming / State Rendering (own loop in agent_server.py)
   "subagents",
   "agent-config",
   "open-gen-ui",

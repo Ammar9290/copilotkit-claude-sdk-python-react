@@ -287,6 +287,17 @@ export const NAV: NavGroup[] = [
           "Works because useComponent registers a *frontend* tool, which the adapter forwards to Claude on its own.",
       },
       {
+        path: "/generative-ui/state-rendering",
+        hasDemo: true,
+        agentId: "shared-state-streaming",
+        title: "State Rendering",
+        docPath: "/claude-sdk-python/generative-ui/state-rendering",
+        summary:
+          "useAgent subscribed to the State Streaming agent, rendering agent.state.document outside the chat, plus the in-chat messageView children sample.",
+        status: "not-started",
+        statusNote: "Built 2026-12-02 from the page code. Status is the team QA doc's; it is not recorded here yet.",
+      },
+      {
         path: "/generative-ui/tool-rendering",
         hasDemo: true,
         agentId: "tool-rendering",
@@ -522,6 +533,17 @@ export const NAV: NavGroup[] = [
         status: "working",
         statusNote:
           "The doc page is framework-neutral and ships a generic Canvas, so this route follows the google-adk layout: canvas as primary content, chat docked beside it.",
+      },
+      {
+        path: "/shared-state/streaming",
+        hasDemo: true,
+        agentId: "shared-state-streaming",
+        title: "State Streaming",
+        docPath: "/claude-sdk-python/shared-state/streaming",
+        summary:
+          "The page's stream_document_state loop copies write_document.document into state.document per token; useAgent re-renders a live document panel.",
+        status: "not-started",
+        statusNote: "Built 2026-12-02 from the page code. Status is the team QA doc's; it is not recorded here yet.",
       },
       {
         path: "/shared-state/agent-readonly",

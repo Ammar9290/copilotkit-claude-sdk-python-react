@@ -90,13 +90,40 @@ for _agent_id, _registered in REGISTRY.items():
 #endregion
 
 
+# ADDED: the State Streaming page's own loop (Messages API, not ClaudeAgentAdapter),
+# shared by /shared-state/streaming and /generative-ui/state-rendering.
+STATE_STREAMING_AGENT_ID = "shared-state-streaming"
+
+
+@app.post(f"/{STATE_STREAMING_AGENT_ID}", name="run_shared_state_streaming")
+async def shared_state_streaming_endpoint(request: Request) -> StreamingResponse:
+    from agents.state_streaming_runner import run_state_streaming_agent
+
+    encoder = EventEncoder()
+    input_data = RunAgentInput(**(await request.json()))
+
+    async def event_stream() -> AsyncIterator[str]:
+        try:
+            async for chunk in run_state_streaming_agent(input_data):
+                yield chunk
+        except Exception as error:
+            logger.exception("Claude agent run failed: %s", STATE_STREAMING_AGENT_ID)
+            yield encoder.encode(RunErrorEvent(type=EventType.RUN_ERROR, message=str(error)))
+
+    return StreamingResponse(
+        event_stream(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
 @app.get("/health")
 async def health() -> dict:
     """Lets the README's smoke test confirm every agent mounted."""
     return {
         "status": "ok",
-        "agents": sorted(REGISTRY),
-        "count": len(REGISTRY),
+        "agents": sorted([*REGISTRY, STATE_STREAMING_AGENT_ID]),  # CHANGED: + streaming loop
+        "count": len(REGISTRY) + 1,
     }
 
 
