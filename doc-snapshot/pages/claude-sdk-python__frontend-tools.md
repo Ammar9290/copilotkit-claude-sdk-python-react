@@ -2,26 +2,22 @@
 
 > Let your agent interact with and update your application's UI.
 
-
-
 <!-- interactive demo: frontend-tools -->
 
-
 <Callout type="info" title="See this in Inspector">
-  Open Inspector on localhost. Go to **Agents**, then **Frontend Tools**.
+  Open Inspector on localhost. Go to **Inspect**, then **Frontend Tools**.
   Your tool and its schema are listed.
 
   More detail: [Inspector](/claude-sdk-python/inspector).
 </Callout>
 
+## What is this? [#what-is-this]
 
-## What is this?
+A frontend tool is a function that you register in the browser. Your agent can call it, and the function runs in the user's browser. Because the handler runs in the browser, it has direct access to component state, browser APIs, and any third-party UI library the page already uses. That's how an agent can "reach into" the app: update React state, trigger animations, read `localStorage`, pop a toast, or steer the user's view.
 
-Frontend tools let your agent define and invoke client-side functions that run entirely in the user's browser. Because the handler executes on the frontend, it has direct access to component state, browser APIs, and any third-party UI library the page already uses. That's how an agent can "reach into" the app: update React state, trigger animations, read `localStorage`, pop a toast, or steer the user's view.
+This page covers the "agent drives the UI" shape of frontend tools. To render a component for a tool call, see [Generative UI](/claude-sdk-python/generative-ui). To ask the user before a tool runs, see [Human-in-the-loop](/claude-sdk-python/human-in-the-loop).
 
-This page covers the "agent drives the UI" shape of frontend tools. The same primitive also powers Generative UI and Human-in-the-loop; see those pages for interaction patterns.
-
-## When should I use this?
+## When should I use this? [#when-should-i-use-this]
 
 Use frontend tools when your agent needs to:
 
@@ -30,20 +26,24 @@ Use frontend tools when your agent needs to:
 - Trigger UI updates, animations, or transitions
 - Show alerts, toasts, or notifications
 - Interact with third-party frontend libraries
-- Perform anything that requires the user's immediate browser context
 
-## How it works in code
+## How it works in code [#how-it-works-in-code]
 
 <Steps>
   <Step>
     ### Forward browser tools to Claude
 
     Frontend tools registered with `useFrontendTool` arrive in the AG-UI run
-    input. Convert each AG-UI tool definition into an Anthropic Messages API
-    tool schema before calling the model. Runs that carry frontend tools use
-    the direct Messages API path rather than the Claude Agent SDK.
+    input. This demo's server calls the Anthropic Messages API directly for
+    runs that carry frontend tools, so it converts each AG-UI tool definition
+    into a Messages API tool schema first.
 
-    
+    The published `ClaudeAgentAdapter` from `ag_ui_claude_sdk` needs no such
+    conversion. It registers each frontend tool on its own in-process MCP tool
+    server as `mcp__ag_ui__<name>`, allows it, and ends the run when Claude
+    calls it so the browser can execute the tool. Pass the run input to the
+    adapter and frontend tools work with no extra wiring.
+
 ~~~~python title="agent.py"
 def _build_frontend_tools(input_data: RunAgentInput) -> list[dict[str, Any]]:
     """Extract frontend-defined tools from the AG-UI request.
@@ -85,8 +85,7 @@ def _build_frontend_tools(input_data: RunAgentInput) -> list[dict[str, Any]]:
 
 Register a frontend tool with `useFrontendTool`. Give it a name, a Zod schema for parameters, and a handler. The agent can then call it like any other tool and your frontend runs it in the browser.
 
-```typescript
-// src/app/demos/frontend-tools/page.tsx
+```typescript title="src/app/demos/frontend-tools/page.tsx"
 import React, { useState } from "react";
 import {
   CopilotKit,
@@ -121,12 +120,42 @@ the browser can: update state, call an API, touch the DOM. Its return value
 is sent back to the agent as the tool result so the model can reason about
 what happened.
 
-```typescript
-// src/app/demos/frontend-tools/page.tsx
+```typescript title="src/app/demos/frontend-tools/page.tsx"
     handler: async ({ background }) => {
       setBackground(background);
       return { status: "success" };
     },
 ```
+
+Ask the agent to change the background to a blue gradient. The page background changes, and the agent gets `{ status: "success" }` as the tool result.
+
+## Registering a list of tools [#registering-a-list-of-tools]
+
+`useFrontendTool` registers one tool per call, so it cannot be called in a loop
+over a list whose length changes between renders. When the set of tools comes
+from state, from props, or from a backend response, use
+[`useFrontendTools`](/reference/hooks/useFrontendTools) instead. It takes an
+array and runs a single effect over it, so the array can be empty on one render
+and hold twenty entries on the next.
+
+```tsx
+useFrontendTools(
+  reports.map((report) => ({
+    name: `open_${report.id}`,
+    description: `Open the ${report.title} report`,
+    handler: async () => navigate(`/reports/${report.id}`),
+  })),
+  [navigate],
+);
+```
+
+On each render:
+
+- A tool that leaves the array is unregistered.
+- A tool that joins the array is registered.
+- A re-render that produces an equal list does not re-register anything.
+
+A description built from your data stays current on its own. The second argument
+is for values a handler closes over, such as `navigate` above.
 
 <IntegrationGrid path="frontend-tools" />

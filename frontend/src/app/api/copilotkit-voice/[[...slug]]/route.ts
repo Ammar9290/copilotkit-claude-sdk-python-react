@@ -1,13 +1,11 @@
 import type { NextRequest } from "next/server";
 import {
   CopilotRuntime,
-  TranscriptionService,
   createCopilotRuntimeHandler,
 } from "@copilotkit/runtime/v2";
-import type { TranscribeFileOptions } from "@copilotkit/runtime/v2";
 import { HttpAgent } from "@ag-ui/client";
-import { TranscriptionServiceOpenAI } from "@copilotkit/voice";
-import OpenAI from "openai";
+
+import { createTranscriptionService } from "@/lib/transcription-service";
 
 import { AGENT_URL } from "@/lib/agents";
 
@@ -31,38 +29,11 @@ import { AGENT_URL } from "@/lib/agents";
 
 const voiceDemoAgent = new HttpAgent({ url: `${AGENT_URL}/voice` });
 
-/**
- * Transcription is the one thing in this repo that is not Anthropic.
- *
- * Claude answers the chat, but the mic round-trip goes through OpenAI Whisper,
- * so `ANTHROPIC_API_KEY` alone will not make it work. Rather than let the OpenAI
- * SDK fail deep inside a request with an opaque 500, this guard checks for the
- * key up front and throws something a developer can act on. Everything else on
- * the route — including the doc's sample-audio button, which injects text
- * directly — works without it.
- */
-class GuardedOpenAITranscriptionService extends TranscriptionService {
-  private delegate: TranscriptionServiceOpenAI | null;
-
-  constructor() {
-    super();
-    const apiKey = process.env.OPENAI_API_KEY;
-    this.delegate = apiKey
-      ? new TranscriptionServiceOpenAI({ openai: new OpenAI({ apiKey }) })
-      : null;
-  }
-
-  async transcribeFile(options: TranscribeFileOptions): Promise<string> {
-    if (!this.delegate) {
-      throw new Error(
-        "OPENAI_API_KEY is not set, so speech cannot be transcribed. " +
-          "Set it in frontend/.env.local and restart, or use the " +
-          "'Try a sample audio' button, which bypasses transcription.",
-      );
-    }
-    return this.delegate.transcribeFile(options);
-  }
-}
+// CHANGED: the live doc replaced the inline GuardedOpenAITranscriptionService
+// with `createTranscriptionService()` from `@/lib/transcription-service`, which
+// returns undefined when no key is set (runtime then hides the mic and
+// /transcribe answers 503). Agent wiring stays on this repo's HttpAgent; the
+// doc's `createClaudeHttpAgent` is a demo helper not shipped here.
 
 let cachedHandler: ((req: Request) => Promise<Response>) | null = null;
 
@@ -74,7 +45,7 @@ function getHandler(): (req: Request) => Promise<Response> {
       "voice-demo": voiceDemoAgent,
       default: voiceDemoAgent,
     },
-    transcriptionService: new GuardedOpenAITranscriptionService(),
+    transcriptionService: createTranscriptionService(),
   });
 
   cachedHandler = createCopilotRuntimeHandler({

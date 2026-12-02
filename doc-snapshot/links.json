@@ -1,0 +1,346 @@
+{
+ "root": "claude-sdk-python",
+ "savedAt": "2026-12-02",
+ "pages": {
+  "/claude-sdk-python/build-with-agents": [],
+  "/claude-sdk-python/quickstart": [
+   "/claude-sdk-python/inspector"
+  ],
+  "/claude-sdk-python/frontend-tools": [
+   "/claude-sdk-python/generative-ui",
+   "/claude-sdk-python/human-in-the-loop",
+   "/claude-sdk-python/inspector"
+  ],
+  "/claude-sdk-python/telemetry": [],
+  "/claude-sdk-python/webmcp": [
+   "/claude-sdk-python/frontend-tools"
+  ],
+  "/claude-sdk-python/multi-agent/subagents": [
+   "/claude-sdk-python/shared-state",
+   "/claude-sdk-python/shared-state/streaming"
+  ],
+  "/claude-sdk-python/prebuilt-components/sidebar": [
+   "/claude-sdk-python/custom-look-and-feel/slots",
+   "/claude-sdk-python/migrate/v2",
+   "/claude-sdk-python/prebuilt-components/chat",
+   "/claude-sdk-python/prebuilt-components/chat-controls",
+   "/claude-sdk-python/prebuilt-components/copilot-threads-drawer",
+   "/claude-sdk-python/prebuilt-components/popup"
+  ],
+  "/claude-sdk-python/prebuilt-components/chat": [
+   "/claude-sdk-python/custom-look-and-feel/css",
+   "/claude-sdk-python/custom-look-and-feel/headless-ui",
+   "/claude-sdk-python/custom-look-and-feel/slots",
+   "/claude-sdk-python/headless-threads",
+   "/claude-sdk-python/migrate/v2",
+   "/claude-sdk-python/prebuilt-components/copilot-threads-drawer",
+   "/claude-sdk-python/prebuilt-components/popup",
+   "/claude-sdk-python/prebuilt-components/sidebar"
+  ],
+  "/claude-sdk-python/multimodal-attachments": [],
+  "/claude-sdk-python/prebuilt-components/popup": [
+   "/claude-sdk-python/custom-look-and-feel/slots",
+   "/claude-sdk-python/migrate/v2",
+   "/claude-sdk-python/prebuilt-components/chat",
+   "/claude-sdk-python/prebuilt-components/chat-controls",
+   "/claude-sdk-python/prebuilt-components/sidebar"
+  ],
+  "/claude-sdk-python/prebuilt-components/chat-controls": [
+   "/claude-sdk-python/intelligence/capture-interactions"
+  ],
+  "/claude-sdk-python/voice": [
+   "/claude-sdk-python/multimodal-attachments"
+  ],
+  "/claude-sdk-python/generative-ui/reasoning": [
+   "/claude-sdk-python/custom-look-and-feel/reasoning-messages"
+  ],
+  "/claude-sdk-python/custom-look-and-feel/css": [
+   "/claude-sdk-python/custom-look-and-feel/headless-ui",
+   "/claude-sdk-python/custom-look-and-feel/slots"
+  ],
+  "/claude-sdk-python/community-frameworks": [],
+  "/claude-sdk-python/custom-look-and-feel/markdown": [
+   "/claude-sdk-python/custom-look-and-feel/slots",
+   "/claude-sdk-python/generative-ui/tool-rendering"
+  ],
+  "/claude-sdk-python/custom-look-and-feel/slots": [
+   "/claude-sdk-python/custom-look-and-feel/markdown",
+   "/claude-sdk-python/generative-ui/tool-rendering"
+  ],
+  "/claude-sdk-python/custom-look-and-feel/headless-ui": [
+   "/claude-sdk-python/custom-look-and-feel/slots",
+   "/claude-sdk-python/programmatic-control"
+  ],
+  "/claude-sdk-python/custom-look-and-feel/reasoning-messages": [],
+  "/claude-sdk-python/generative-ui/tool-rendering": [],
+  "/claude-sdk-python/generative-ui/tool-based": [
+   "/claude-sdk-python/custom-look-and-feel/headless-ui",
+   "/claude-sdk-python/generative-ui/tool-rendering",
+   "/claude-sdk-python/human-in-the-loop"
+  ],
+  "/claude-sdk-python/headless-threads": [
+   "/claude-sdk-python/intelligence/quickstart",
+   "/claude-sdk-python/intelligence/self-hosting",
+   "/claude-sdk-python/intelligence/threads-explained",
+   "/claude-sdk-python/prebuilt-components/copilot-threads-drawer",
+   "/claude-sdk-python/threads-import",
+   "/claude-sdk-python/threads-lifecycle"
+  ],
+  "/claude-sdk-python/prebuilt-components/copilot-threads-drawer": [
+   "/claude-sdk-python/AG-UI-Streams",
+   "/claude-sdk-python/headless-threads",
+   "/claude-sdk-python/prebuilt-components/chat",
+   "/claude-sdk-python/threads-lifecycle"
+  ],
+  "/claude-sdk-python/generative-ui/state-rendering": [
+   "/claude-sdk-python/shared-state",
+   "/claude-sdk-python/shared-state/streaming"
+  ],
+  "/claude-sdk-python/generative-ui/components": [
+   "/claude-sdk-python/generative-ui/components/catalogs",
+   "/claude-sdk-python/generative-ui/components/from-a2ui",
+   "/claude-sdk-python/generative-ui/components/markdown-mode",
+   "/claude-sdk-python/generative-ui/components/standard-catalog",
+   "/claude-sdk-python/generative-ui/components/state-and-actions",
+   "/claude-sdk-python/generative-ui/components/surfaces",
+   "/claude-sdk-python/generative-ui/components/theming",
+   "/claude-sdk-python/generative-ui/components/transports",
+   "/claude-sdk-python/inspector"
+  ],
+  "/claude-sdk-python/generative-ui/components/surfaces": [
+   "/claude-sdk-python/generative-ui/components",
+   "/claude-sdk-python/generative-ui/components/catalogs"
+  ],
+  "/claude-sdk-python/generative-ui/components/catalogs": [
+   "/claude-sdk-python/generative-ui/components",
+   "/claude-sdk-python/generative-ui/components/standard-catalog",
+   "/claude-sdk-python/generative-ui/components/state-and-actions"
+  ],
+  "/claude-sdk-python/generative-ui/components/standard-catalog": [
+   "/claude-sdk-python/generative-ui/components/catalogs",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/audio-player",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/badge",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/blockquote",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/bold",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/box",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/button",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/caption",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/card",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/carousel",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/chart",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/check-box",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/choice-picker",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/citation",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/code",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/column",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/date-time-input",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/divider",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/entity-card",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/favicon",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/flashcard-flip",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/flow",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/follow-up",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/form",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/grid",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/html-view",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/icon",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/image",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/image-grid",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/italic",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/label",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/link",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/link-card",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/list",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/map",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/markdown",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/math",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/modal",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/popover",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/pressable",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/pulse-indicator",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/radio",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/radio-group",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/row",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/segmented-control",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/select",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/shimmer-text",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/slider",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/spacer",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/strikethrough",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/svg",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/table",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/tabs",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/text",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/text-area",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/text-field",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/title",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/tooltip",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/underline",
+   "/claude-sdk-python/generative-ui/components/standard-catalog/video",
+   "/claude-sdk-python/generative-ui/components/theming"
+  ],
+  "/claude-sdk-python/generative-ui/components/state-and-actions": [
+   "/claude-sdk-python/generative-ui/components/catalogs"
+  ],
+  "/claude-sdk-python/generative-ui/components/theming": [],
+  "/claude-sdk-python/generative-ui/components/transports": [
+   "/claude-sdk-python/generative-ui/components/markdown-mode",
+   "/claude-sdk-python/generative-ui/components/standard-catalog"
+  ],
+  "/claude-sdk-python/generative-ui/components/markdown-mode": [
+   "/claude-sdk-python/generative-ui/components/state-and-actions",
+   "/claude-sdk-python/generative-ui/components/surfaces",
+   "/claude-sdk-python/generative-ui/components/transports"
+  ],
+  "/claude-sdk-python/generative-ui/json-render": [
+   "/claude-sdk-python/generative-ui/hashbrown"
+  ],
+  "/claude-sdk-python/generative-ui/a2ui": [
+   "/claude-sdk-python/generative-ui/a2ui/dynamic-schema",
+   "/claude-sdk-python/generative-ui/a2ui/fixed-schema",
+   "/claude-sdk-python/generative-ui/a2ui/styling",
+   "/claude-sdk-python/generative-ui/components"
+  ],
+  "/claude-sdk-python/generative-ui/components/from-a2ui": [
+   "/claude-sdk-python/generative-ui/components/catalogs",
+   "/claude-sdk-python/generative-ui/components/markdown-mode",
+   "/claude-sdk-python/generative-ui/components/standard-catalog",
+   "/claude-sdk-python/generative-ui/components/state-and-actions",
+   "/claude-sdk-python/generative-ui/components/surfaces"
+  ],
+  "/claude-sdk-python/generative-ui/a2ui/dynamic-schema": [
+   "/claude-sdk-python/generative-ui/a2ui/fixed-schema"
+  ],
+  "/claude-sdk-python/generative-ui/hashbrown": [
+   "/claude-sdk-python/generative-ui/json-render"
+  ],
+  "/claude-sdk-python/generative-ui/open-generative-ui": [
+   "/claude-sdk-python/frontend-tools"
+  ],
+  "/claude-sdk-python/generative-ui/mcp-apps": [
+   "/claude-sdk-python/intelligence/quickstart"
+  ],
+  "/claude-sdk-python/generative-ui/a2ui/fixed-schema": [
+   "/claude-sdk-python/generative-ui/a2ui/advanced",
+   "/claude-sdk-python/generative-ui/a2ui/dynamic-schema"
+  ],
+  "/claude-sdk-python/shared-state": [
+   "/claude-sdk-python/inspector",
+   "/claude-sdk-python/programmatic-control",
+   "/claude-sdk-python/shared-state/agent-readonly",
+   "/claude-sdk-python/shared-state/rendering-in-app",
+   "/claude-sdk-python/shared-state/streaming"
+  ],
+  "/claude-sdk-python/shared-state/streaming": [
+   "/claude-sdk-python/shared-state"
+  ],
+  "/claude-sdk-python/human-in-the-loop/headless": [
+   "/claude-sdk-python/human-in-the-loop",
+   "/claude-sdk-python/human-in-the-loop/useInterrupt"
+  ],
+  "/claude-sdk-python/human-in-the-loop/useInterrupt": [
+   "/claude-sdk-python/human-in-the-loop"
+  ],
+  "/claude-sdk-python/shared-state/rendering-in-app": [
+   "/claude-sdk-python/shared-state",
+   "/claude-sdk-python/shared-state/agent-readonly",
+   "/claude-sdk-python/shared-state/streaming"
+  ],
+  "/claude-sdk-python/human-in-the-loop": [
+   "/claude-sdk-python/human-in-the-loop/headless",
+   "/claude-sdk-python/human-in-the-loop/useInterrupt",
+   "/claude-sdk-python/inspector"
+  ],
+  "/claude-sdk-python/shared-state/agent-readonly": [
+   "/claude-sdk-python/inspector",
+   "/claude-sdk-python/shared-state",
+   "/claude-sdk-python/shared-state/streaming"
+  ],
+  "/claude-sdk-python/human-in-the-loop/governed-actions": [
+   "/claude-sdk-python/frontend-tools",
+   "/claude-sdk-python/human-in-the-loop",
+   "/claude-sdk-python/human-in-the-loop/useInterrupt"
+  ],
+  "/claude-sdk-python/threads-import": [
+   "/claude-sdk-python/headless-threads",
+   "/claude-sdk-python/intelligence/bring-your-own-thread-system",
+   "/claude-sdk-python/intelligence/managed-intelligence-platform",
+   "/claude-sdk-python/intelligence/quickstart",
+   "/claude-sdk-python/intelligence/self-hosting",
+   "/claude-sdk-python/intelligence/threads-explained",
+   "/claude-sdk-python/prebuilt-components/copilot-threads-drawer"
+  ],
+  "/claude-sdk-python/AG-UI-Streams": [
+   "/claude-sdk-python/headless-threads",
+   "/claude-sdk-python/inspector",
+   "/claude-sdk-python/intelligence/bring-your-own-thread-system",
+   "/claude-sdk-python/intelligence/managed-intelligence-platform",
+   "/claude-sdk-python/intelligence/quickstart",
+   "/claude-sdk-python/intelligence/self-hosting",
+   "/claude-sdk-python/intelligence/threads-explained",
+   "/claude-sdk-python/prebuilt-components/copilot-threads-drawer",
+   "/claude-sdk-python/threads-import",
+   "/claude-sdk-python/threads-lifecycle"
+  ],
+  "/claude-sdk-python/threads-lifecycle": [
+   "/claude-sdk-python/auth",
+   "/claude-sdk-python/headless-threads",
+   "/claude-sdk-python/intelligence/bring-your-own-thread-system",
+   "/claude-sdk-python/intelligence/quickstart",
+   "/claude-sdk-python/intelligence/threads-explained",
+   "/claude-sdk-python/threads-import"
+  ],
+  "/claude-sdk-python/runtime-server-adapter": [
+   "/claude-sdk-python/backend/runtime-endpoints",
+   "/claude-sdk-python/intelligence/quickstart"
+  ],
+  "/claude-sdk-python/inspector": [
+   "/claude-sdk-python/AG-UI-Streams",
+   "/claude-sdk-python/agent-config",
+   "/claude-sdk-python/agentic-protocols/ag-ui",
+   "/claude-sdk-python/backend/copilot-runtime",
+   "/claude-sdk-python/backend/runtime-endpoints",
+   "/claude-sdk-python/frontend-tools",
+   "/claude-sdk-python/generative-ui/components",
+   "/claude-sdk-python/headless-threads",
+   "/claude-sdk-python/intelligence/overview",
+   "/claude-sdk-python/intelligence/quickstart",
+   "/claude-sdk-python/learning",
+   "/claude-sdk-python/quickstart",
+   "/claude-sdk-python/shared-state",
+   "/claude-sdk-python/shared-state/agent-readonly",
+   "/claude-sdk-python/troubleshooting/debug-mode",
+   "/claude-sdk-python/troubleshooting/error-debugging",
+   "/claude-sdk-python/vs-code-extension"
+  ],
+  "/claude-sdk-python/vs-code-extension": [
+   "/claude-sdk-python/troubleshooting/event-inspector",
+   "/claude-sdk-python/troubleshooting/hook-explorer"
+  ],
+  "/claude-sdk-python/auth": [
+   "/claude-sdk-python/backend/runtime-endpoints",
+   "/claude-sdk-python/human-in-the-loop",
+   "/claude-sdk-python/intelligence/quickstart",
+   "/claude-sdk-python/migrate/v2",
+   "/claude-sdk-python/threads-lifecycle"
+  ],
+  "/claude-sdk-python/agent-config": [
+   "/claude-sdk-python/shared-state"
+  ],
+  "/claude-sdk-python/programmatic-control": [
+   "/claude-sdk-python/headless",
+   "/claude-sdk-python/human-in-the-loop"
+  ],
+  "/claude-sdk-python/learning": [
+   "/claude-sdk-python/AG-UI-Streams",
+   "/claude-sdk-python/cli",
+   "/claude-sdk-python/inspector",
+   "/claude-sdk-python/intelligence/capture-interactions",
+   "/claude-sdk-python/intelligence/learned-skills",
+   "/claude-sdk-python/intelligence/memories",
+   "/claude-sdk-python/intelligence/overview",
+   "/claude-sdk-python/intelligence/quickstart",
+   "/claude-sdk-python/intelligence/threads-explained"
+  ]
+ }
+}

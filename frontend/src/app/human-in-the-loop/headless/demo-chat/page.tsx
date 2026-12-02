@@ -71,7 +71,11 @@ export default function Page() {
                 topic={pending.topic}
                 attendee={pending.attendee}
                 slots={slots}
-                onSubmit={(iso) => pending.resolve(iso)}
+                // CHANGED: card now submits the doc's result object; this
+                // route's resolver still takes the chosen ISO string.
+                onSubmit={(result) =>
+                  pending.resolve("cancelled" in result ? "cancelled" : result.chosen_time)
+                }
               />
             ) : (
               <p className="text-sm text-slate-400 dark:text-slate-500">

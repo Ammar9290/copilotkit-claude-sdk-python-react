@@ -1,26 +1,18 @@
 "use client";
 
-/**
- * React implementations for every key in `myDefinitions`.
- *
- * `CatalogRenderers<MyDefinitions>` makes this exhaustive: adding a definition
- * without a renderer is a compile error, and props are typed from the Zod
- * schema, so a schema edit shows up here immediately.
- *
- * `CardShell`, `Badge`, `Button` and `CHART_COLORS` are self-defined — see
- * `../../_components/primitives.tsx` and the warning on the route page.
- */
+// CHANGED: body below is the updated doc's renderers.tsx, copied verbatim.
+// ADDED: the imports — the page does not show them. `Card*`, `Badge`,
+// `Button`, `CHART_COLORS`, `CHART_TOOLTIP_STYLE`, `DonutChart`,
+// `AnimatedBar` and `useSeenIndices` are self-defined in
+// `../../_components/primitives.tsx`.
 
 import type { CatalogRenderers } from "@copilotkit/a2ui-renderer";
-import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import React from "react";
 import {
   Bar,
   BarChart as RechartsBarChart,
   CartesianGrid,
   Cell,
-  Pie,
-  PieChart as RechartsPieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -28,199 +20,90 @@ import {
 } from "recharts";
 
 import {
+  AnimatedBar,
   Badge,
   Button,
   CHART_COLORS,
-  CardShell,
+  CHART_TOOLTIP_STYLE,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  DonutChart,
+  useSeenIndices,
 } from "../../_components/primitives";
 import type { MyDefinitions } from "./definitions";
 
-const c = {
-  cardFg: "#0f172a",
-  muted: "#64748b",
-  divider: "#e2e8f0",
-};
-
-/**
- * The LLM sometimes emits chart values as strings, which Recharts treats as
- * categorical (unordered axis ticks). Coerce, but warn rather than silently
- * collapsing to 0 — a silent 0 hides schema drift.
- */
-function coerceChartData(
-  raw: unknown,
-  component: string,
-): { label: string; value: number }[] {
-  return (Array.isArray(raw) ? raw : []).map((d) => {
-    const value = (d as { value?: unknown }).value;
-    const n = typeof value === "number" ? value : parseFloat(value as string);
-    if (Number.isFinite(n)) {
-      return { ...(d as object), value: n } as { label: string; value: number };
-    }
-    console.warn("Invalid chart value", { component, key: "value", raw: value });
-    return { ...(d as object), value: 0 } as { label: string; value: number };
-  });
-}
-
 export const myRenderers: CatalogRenderers<MyDefinitions> = {
-  Row: ({ props, children }) => {
-    const justifyMap: Record<string, string> = {
-      start: "flex-start",
-      center: "center",
-      end: "flex-end",
-      spaceBetween: "space-between",
-    };
-    const items = Array.isArray(props.children) ? props.children : [];
-    return (
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "row",
-          gap: `${props.gap ?? 16}px`,
-          alignItems: props.align ?? "stretch",
-          justifyContent: justifyMap[props.justify ?? "start"] ?? "flex-start",
-          flexWrap: "wrap",
-          width: "100%",
-        }}
-      >
-        {items.map((id, i) => (
-          <div key={`${id}-${i}`} style={{ flex: "1 1 0", minWidth: 0 }}>
-            {children(id)}
-          </div>
-        ))}
-      </div>
-    );
-  },
-
-  Column: ({ props, children }) => {
-    const items = Array.isArray(props.children) ? props.children : [];
-    return (
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: `${props.gap ?? 12}px`,
-          width: "100%",
-        }}
-      >
-        {items.map((id, i) => (
-          <React.Fragment key={`${id}-${i}`}>{children(id)}</React.Fragment>
-        ))}
-      </div>
-    );
-  },
-
-  Text: ({ props }) => (
-    <span style={{ fontSize: "0.85rem", color: c.cardFg, lineHeight: 1.5 }}>
-      {props.text}
-    </span>
-  ),
-
   Card: ({ props, children }) => (
-    // `data-testid` stays shared so selectors find every card;
-    // `data-card-id` disambiguates siblings by title.
-    <CardShell
-      title={props.title}
-      subtitle={props.subtitle}
-      testid="declarative-card"
-      cardId={props.title}
+    <Card
+      className="w-full min-w-0 overflow-hidden"
+      data-testid="declarative-card"
     >
-      {props.child && children(props.child)}
-    </CardShell>
+      <CardHeader>
+        <CardTitle>{props.title}</CardTitle>
+        {props.subtitle && <CardDescription>{props.subtitle}</CardDescription>}
+      </CardHeader>
+      {props.child && (
+        <CardContent className="flex flex-col gap-4">
+          {children(props.child)}
+        </CardContent>
+      )}
+    </Card>
   ),
 
-  StatusBadge: ({ props }) => {
-    const variant = props.variant ?? "info";
-    const Icon = {
-      error: TriangleAlert,
-      warning: CircleAlert,
-      success: CircleCheck,
-      info: Info,
-    }[variant];
-    return (
-      // `alignSelf: flex-start` keeps the pill content-sized — flex parents
-      // (our Column override) default to stretch, which would inflate it
-      // into a full-width banner.
-      <span style={{ alignSelf: "flex-start" }} data-testid="declarative-status-badge">
-        <Badge variant={variant}>
-          <Icon size={12} strokeWidth={2.5} style={{ marginRight: 4 }} />
-          {props.text}
-        </Badge>
-      </span>
-    );
-  },
+  StatusBadge: ({ props }) => (
+    <Badge
+      variant={props.variant ?? "info"}
+      data-testid="declarative-status-badge"
+    >
+      {props.text}
+    </Badge>
+  ),
 
   Metric: ({ props }) => {
-    const trendColors: Record<string, string> = {
-      up: "#059669",
-      down: "#dc2626",
-      neutral: c.muted,
-    };
-    const trendIcons: Record<string, string> = {
-      up: "↑",
-      down: "↓",
-      neutral: "→",
-    };
+    const trend = props.trend ?? "neutral";
+    const arrow = trend === "up" ? "↑" : trend === "down" ? "↓" : "";
+    const trendClass =
+      trend === "up"
+        ? "text-emerald-600 dark:text-emerald-400"
+        : trend === "down"
+          ? "text-rose-600 dark:text-rose-400"
+          : "text-[var(--foreground)]";
     return (
+      // `flex-1 min-w-[120px]` lets a row of Metrics distribute evenly
+      // inside the basic catalog's gap-less Row — 3 metrics in a 600px
+      // card column get ~200px each instead of squishing to content width.
       <div
         data-testid="declarative-metric"
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "4px",
-          minWidth: "120px",
-        }}
+        className="flex flex-1 min-w-[120px] flex-col gap-1"
       >
-        <span
-          style={{
-            fontSize: "0.75rem",
-            color: c.muted,
-            fontWeight: 500,
-            textTransform: "uppercase",
-            letterSpacing: "0.05em",
-          }}
-        >
+        <div className="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">
           {props.label}
-        </span>
-        <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
-          <span
-            style={{
-              fontSize: "1.5rem",
-              fontWeight: 700,
-              color: c.cardFg,
-              letterSpacing: "-0.02em",
-            }}
-          >
-            {props.value}
-          </span>
-          {props.trend && (
-            <span
-              style={{
-                fontSize: "0.8rem",
-                fontWeight: 500,
-                color: trendColors[props.trend] ?? c.muted,
-              }}
-            >
-              {trendIcons[props.trend]}
-              {props.trendValue ? ` ${props.trendValue}` : ""}
-            </span>
-          )}
+        </div>
+        <div
+          className={`flex items-baseline gap-1.5 text-2xl font-semibold tabular-nums ${trendClass}`}
+        >
+          <span>{props.value}</span>
+          {arrow && <span className="text-base">{arrow}</span>}
         </div>
       </div>
     );
   },
 
   InfoRow: ({ props }) => (
-    // `last:border-b-0` so the final row does not dangle a trailing line,
-    // regardless of whether the agent wrapped these in a Column or dropped
-    // them straight into a Card's child slot.
+    // Divider via `border-b last:border-b-0` so the final row doesn't dangle
+    // a trailing line, regardless of whether the agent wraps these in a
+    // Column or drops them directly into a Card's child slot.
     <div
       data-testid="declarative-info-row"
-      className="flex items-baseline justify-between gap-4 border-b border-neutral-200 py-2 first:pt-0 last:border-b-0 last:pb-0 dark:border-slate-700"
+      className="flex items-baseline justify-between gap-4 py-2 border-b border-[var(--border)] last:border-b-0 last:pb-0 first:pt-0"
     >
-      <span className="text-sm text-neutral-500 dark:text-slate-400">
+      <span className="text-sm text-[var(--muted-foreground)]">
         {props.label}
       </span>
-      <span className="text-right text-sm font-medium tabular-nums text-neutral-900 dark:text-slate-100">
+      <span className="text-sm font-medium text-[var(--foreground)] text-right tabular-nums">
         {props.value}
       </span>
     </div>
@@ -230,14 +113,17 @@ export const myRenderers: CatalogRenderers<MyDefinitions> = {
     const cols = Array.isArray(props.columns) ? props.columns : [];
     const rows = Array.isArray(props.rows) ? props.rows : [];
     return (
-      <div data-testid="declarative-data-table" className="w-full overflow-x-auto">
+      <div
+        data-testid="declarative-data-table"
+        className="w-full overflow-x-auto"
+      >
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr>
               {cols.map((col) => (
                 <th
                   key={col.key}
-                  className="border-b-2 border-neutral-200 px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-neutral-500 dark:border-slate-700 dark:text-slate-400"
+                  className="border-b-2 border-[var(--border)] px-3 py-2 text-left text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]"
                 >
                   {col.label}
                 </th>
@@ -246,21 +132,23 @@ export const myRenderers: CatalogRenderers<MyDefinitions> = {
           </thead>
           <tbody>
             {rows.map((row, i) => {
-              // Stable key: prefer the first column's value (primary-key-ish),
-              // suffixed with the index in case values repeat. Stable keys stop
-              // React re-mounting every row when the agent re-emits a slightly
-              // different table.
+              // Stable row key: prefer the first column's value (primary-key-ish),
+              // suffix with index in case values repeat, fall back to a JSON
+              // stringify of the row when columns is empty. Stable keys prevent
+              // React from re-mounting every row when the agent re-emits a
+              // slightly different table.
               const pk = cols.length > 0 ? row[cols[0].key] : undefined;
-              const rowKey = pk !== undefined ? `${pk}-${i}` : JSON.stringify(row);
+              const rowKey =
+                pk !== undefined ? `${pk}-${i}` : JSON.stringify(row);
               return (
                 <tr
                   key={rowKey}
-                  className="border-b border-neutral-200 last:border-b-0 dark:border-slate-700"
+                  className="border-b border-[var(--border)] last:border-b-0"
                 >
                   {cols.map((col) => (
                     <td
                       key={col.key}
-                      className="px-3 py-2 tabular-nums text-neutral-900 dark:text-slate-100"
+                      className="px-3 py-2 tabular-nums text-[var(--foreground)]"
                     >
                       {String(row[col.key] ?? "")}
                     </td>
@@ -285,70 +173,150 @@ export const myRenderers: CatalogRenderers<MyDefinitions> = {
   ),
 
   PieChart: ({ props }) => {
-    const data = coerceChartData(props.data, "PieChart");
+    const data = props.data ?? [];
+    const safeData = Array.isArray(data) ? data : [];
+    const total = safeData.reduce((sum, d) => sum + (Number(d.value) || 0), 0);
+
     return (
-      <CardShell
-        title={props.title}
-        subtitle={props.description}
-        testid="declarative-pie-chart"
+      // `flex-1 min-w-0` so multiple charts in a basic-catalog Row
+      // distribute the available width evenly instead of each insisting
+      // on its content size and overflowing.
+      <Card
+        className="w-full flex-1 min-w-0 overflow-hidden"
+        data-testid="declarative-pie-chart"
       >
-        {data.length === 0 ? (
-          <div className="py-8 text-center text-sm text-neutral-500">
-            No data available
-          </div>
-        ) : (
-          <div style={{ width: "100%", height: 200 }}>
-            <ResponsiveContainer>
-              <RechartsPieChart>
-                <Pie
-                  data={data}
-                  dataKey="value"
-                  nameKey="label"
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={40}
-                  outerRadius={80}
-                  paddingAngle={2}
-                >
-                  {data.map((_, i) => (
-                    <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </RechartsPieChart>
-            </ResponsiveContainer>
-          </div>
-        )}
-      </CardShell>
+        <CardHeader>
+          <CardTitle>{props.title}</CardTitle>
+          <CardDescription>{props.description}</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          {safeData.length === 0 ? (
+            <div className="py-8 text-center text-sm text-[var(--muted-foreground)]">
+              No data available
+            </div>
+          ) : (
+            <>
+              <DonutChart data={safeData} />
+              <div className="flex flex-col gap-2 pt-2">
+                {safeData.map((item, index) => {
+                  const val = Number(item.value) || 0;
+                  const pct =
+                    total > 0 ? ((val / total) * 100).toFixed(0) : "0";
+                  return (
+                    <div
+                      key={index}
+                      className="flex items-center gap-3 text-sm"
+                    >
+                      <span
+                        className="inline-block h-2.5 w-2.5 shrink-0 rounded-sm"
+                        style={{
+                          backgroundColor:
+                            CHART_COLORS[index % CHART_COLORS.length],
+                        }}
+                      />
+                      <span className="flex-1 truncate text-[var(--foreground)]">
+                        {item.label}
+                      </span>
+                      <span className="tabular-nums text-[var(--muted-foreground)]">
+                        {val.toLocaleString()}
+                      </span>
+                      <span className="w-10 text-right tabular-nums text-[var(--muted-foreground)]">
+                        {pct}%
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </CardContent>
+      </Card>
     );
   },
 
   BarChart: ({ props }) => {
-    const data = coerceChartData(props.data, "BarChart");
+    const { isNew } = useSeenIndices();
+    const data = props.data ?? [];
+    const safeData = Array.isArray(data) ? data : [];
+
     return (
-      <CardShell
-        title={props.title}
-        subtitle={props.description}
-        testid="declarative-bar-chart"
+      <Card
+        className="w-full flex-1 min-w-0 overflow-hidden"
+        data-testid="declarative-bar-chart"
       >
-        {data.length === 0 ? (
-          <div className="py-8 text-center text-sm text-neutral-500">
-            No data available
-          </div>
-        ) : (
-          <div style={{ width: "100%", height: 200 }}>
-            <ResponsiveContainer>
-              <RechartsBarChart data={data}>
-                <CartesianGrid strokeDasharray="3 3" stroke={c.divider} />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: c.muted }} />
-                <YAxis tick={{ fontSize: 11, fill: c.muted }} />
-                <Tooltip />
-                <Bar dataKey="value" fill="#4285f4" radius={[4, 4, 0, 0]} />
+        {/* Scoped keyframe — no globals.css needed */}
+        <style>{`
+          @keyframes barSlideIn {
+            from { transform: translateY(40px); opacity: 0; }
+            20% { opacity: 1; }
+            to { transform: translateY(0); opacity: 1; }
+          }
+        `}</style>
+        <CardHeader>
+          <CardTitle>{props.title}</CardTitle>
+          <CardDescription>{props.description}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          {safeData.length === 0 ? (
+            <div className="py-8 text-center text-sm text-[var(--muted-foreground)]">
+              No data available
+            </div>
+          ) : (
+            <ResponsiveContainer width="100%" height={260}>
+              <RechartsBarChart
+                data={safeData}
+                margin={{ top: 12, right: 12, bottom: 4, left: -8 }}
+              >
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  stroke="var(--border)"
+                  vertical={false}
+                />
+                <XAxis
+                  dataKey="label"
+                  tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
+                  stroke="var(--border)"
+                  tickLine={false}
+                  axisLine={false}
+                />
+                <YAxis
+                  tick={{ fontSize: 12, fill: "var(--muted-foreground)" }}
+                  stroke="var(--border)"
+                  tickLine={false}
+                  axisLine={false}
+                />
+                <Tooltip
+                  contentStyle={CHART_TOOLTIP_STYLE}
+                  cursor={{ fill: "var(--muted)", opacity: 0.5 }}
+                />
+                <Bar
+                  isAnimationActive={false}
+                  dataKey="value"
+                  radius={[6, 6, 0, 0]}
+                  maxBarSize={48}
+                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                  shape={
+                    ((barProps: any) => (
+                      <AnimatedBar
+                        {...barProps}
+                        isNew={isNew(barProps.index as number)}
+                      />
+                      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+                    )) as any
+                  }
+                >
+                  {safeData.map((_, index) => (
+                    <Cell
+                      key={index}
+                      fill={CHART_COLORS[index % CHART_COLORS.length]}
+                    />
+                  ))}
+                </Bar>
               </RechartsBarChart>
             </ResponsiveContainer>
-          </div>
-        )}
-      </CardShell>
+          )}
+        </CardContent>
+      </Card>
     );
   },
 };

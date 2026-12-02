@@ -812,13 +812,14 @@
    "group": "App Control",
    "child": true,
    "docPath": "programmatic-control",
-   "reachable": "sidebar",
+   "reachable": "in-content",
    "status": "⚠️",
    "findings": [
     2
    ],
    "notes": [
-    "Not in the team doc; source harness \"partial\": addMessage/runAgent/stopAgent work, the promise-based section is a build placeholder -> ⚠️ (FINDINGS #2)."
+    "Not in the team doc; source harness \"partial\": addMessage/runAgent/stopAgent work, the promise-based section is a build placeholder -> ⚠️ (FINDINGS #2).",
+    "2026-12-02: reachable sidebar -> in-content (live doc)"
    ],
    "probed": false,
    "links": []
@@ -830,13 +831,14 @@
    "group": "Agent Config",
    "child": true,
    "docPath": "agent-config",
-   "reachable": "sidebar",
+   "reachable": "in-content",
    "status": "⚠️",
    "findings": [
     3
    ],
    "notes": [
-    "Not in the team doc; source harness \"partial\": frontend half works, the published backend half reads a channel the frontend never writes -> ⚠️ (FINDINGS #3)."
+    "Not in the team doc; source harness \"partial\": frontend half works, the published backend half reads a channel the frontend never writes -> ⚠️ (FINDINGS #3).",
+    "2026-12-02: reachable sidebar -> in-content (live doc)"
    ],
    "probed": false,
    "links": []

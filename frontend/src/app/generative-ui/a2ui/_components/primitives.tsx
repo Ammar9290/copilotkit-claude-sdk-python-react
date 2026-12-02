@@ -13,7 +13,7 @@
  * documented API. Everything else in the A2UI catalogs is the docs'.
  */
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 
 export function Card({
   className = "",
@@ -37,11 +37,12 @@ export function Badge({
   variant = "default",
   className = "",
   children,
+  ...rest // CHANGED: spread rest so the doc's `data-testid` reaches the DOM
 }: {
   variant?: "default" | "secondary" | "outline" | "success" | "warning" | "error" | "info";
   className?: string;
   children?: ReactNode;
-}) {
+} & React.HTMLAttributes<HTMLSpanElement>) {
   const variants: Record<string, string> = {
     default: "border-transparent bg-neutral-900 text-white dark:bg-slate-100 dark:text-slate-900",
     secondary: "border-transparent bg-neutral-100 text-neutral-900 dark:bg-slate-800 dark:text-slate-100",
@@ -55,6 +56,7 @@ export function Badge({
   return (
     <span
       className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold ${variants[variant] ?? variants.default} ${className}`}
+      {...rest}
     >
       {children}
     </span>
@@ -129,3 +131,109 @@ export const CHART_COLORS = [
   "#a142f4",
   "#00acc1",
 ];
+
+// ADDED: more self-defined helpers the updated dynamic-schema renderers.tsx
+// imports but the page never shows (shadcn Card parts, the donut, the
+// animated bar shape, the tooltip style and the "seen bars" hook).
+
+export function CardHeader({ className = "", ...rest }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={`flex flex-col gap-1 p-4 pb-2 ${className}`} {...rest} />;
+}
+
+export function CardTitle({ className = "", ...rest }: React.HTMLAttributes<HTMLHeadingElement>) {
+  return (
+    <h3
+      className={`text-sm font-semibold leading-none tracking-tight text-neutral-900 dark:text-slate-100 ${className}`}
+      {...rest}
+    />
+  );
+}
+
+export function CardDescription({ className = "", ...rest }: React.HTMLAttributes<HTMLParagraphElement>) {
+  return <p className={`text-xs text-neutral-500 dark:text-slate-400 ${className}`} {...rest} />;
+}
+
+export function CardContent({ className = "", ...rest }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={`p-4 pt-2 ${className}`} {...rest} />;
+}
+
+export const CHART_TOOLTIP_STYLE: React.CSSProperties = {
+  borderRadius: 8,
+  border: "1px solid var(--border)",
+  background: "var(--background)",
+  color: "var(--foreground)",
+  fontSize: 12,
+};
+
+/** Plain-SVG donut so the legend below it can stay the doc's own markup. */
+export function DonutChart({ data }: { data: { label: string; value: number | string }[] }) {
+  const values = data.map((d) => Number(d.value) || 0);
+  const total = values.reduce((a, b) => a + b, 0) || 1;
+  const r = 60;
+  const circ = 2 * Math.PI * r;
+  let offset = 0;
+  return (
+    <svg viewBox="0 0 160 160" className="mx-auto h-40 w-40">
+      {values.map((v, i) => {
+        const len = (v / total) * circ;
+        const el = (
+          <circle
+            key={i}
+            cx="80"
+            cy="80"
+            r={r}
+            fill="none"
+            stroke={CHART_COLORS[i % CHART_COLORS.length]}
+            strokeWidth="24"
+            strokeDasharray={`${len} ${circ - len}`}
+            strokeDashoffset={-offset}
+            transform="rotate(-90 80 80)"
+          />
+        );
+        offset += len;
+        return el;
+      })}
+    </svg>
+  );
+}
+
+/** Tracks which bar indices have been painted, so only new bars animate in. */
+export function useSeenIndices() {
+  const seen = useRef(new Set<number>());
+  const isNew = (index: number) => {
+    if (seen.current.has(index)) return false;
+    seen.current.add(index);
+    return true;
+  };
+  return { isNew };
+}
+
+export function AnimatedBar({
+  x,
+  y,
+  width,
+  height,
+  fill,
+  isNew,
+}: {
+  x?: number;
+  y?: number;
+  width?: number;
+  height?: number;
+  fill?: string;
+  isNew?: boolean;
+}) {
+  if (!width || !height || height <= 0) return null;
+  const rx = Math.min(6, width / 2);
+  return (
+    <rect
+      x={x}
+      y={y}
+      width={width}
+      height={height}
+      rx={rx}
+      fill={fill}
+      style={isNew ? { animation: "barSlideIn 0.5s ease-out" } : undefined}
+    />
+  );
+}

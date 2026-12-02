@@ -2,19 +2,13 @@
 
 > Render your agent's state with custom UI components in real-time.
 
-
 <!-- interactive demo: shared-state-streaming -->
 
-
-## What is this?
+## What is this? [#what-is-this]
 
 State rendering lets you build UI that reflects your agent's state in real-time. As your agent progresses through nodes and emits state updates, your frontend renders those changes, showing progress, drafts, or intermediate results.
 
-<Callout type="info">
-  **Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/) — a free DeepLearning.AI short course taught by CopilotKit's CEO covering the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
-</Callout>
-
-## When should I use this?
+## When should I use this? [#when-should-i-use-this]
 
 Use state rendering when you want to:
 
@@ -23,173 +17,258 @@ Use state rendering when you want to:
 - Build dashboards that reflect agent state
 - Render structured output outside of the chat
 
-## How it works in code
-
-On the frontend, subscribe to the agent's state. Each time the backend
-forwards a fresh value, your component re-renders with the latest partial
-output.
-
-```typescript
-// src/app/demos/shared-state-streaming/page.tsx
-  // Subscribe to BOTH state changes and run-status changes. The former
-  // drives the per-token document rerender; the latter toggles the
-  // "LIVE" badge when the agent starts / stops.
-  const { agent } = useAgent({
-    agentId: "shared-state-streaming",
-    updates: [UseAgentUpdate.OnStateChanged, UseAgentUpdate.OnRunStatusChanged],
-  });
-```
-
-On the backend, a state-streaming mapping forwards a specific tool argument
-straight into a state key *as it's being generated*. Some frameworks provide
-that as middleware; direct SDK adapters can emit `STATE_SNAPSHOT` events from
-their streaming loop. Either way, the UI can watch the answer assemble
-token-by-token rather than appearing in one burst between checkpoints.
+## How it works in code [#how-it-works-in-code]
 
 <Steps>
   <Step>
-    ### Stream partial state updates while Claude responds
+    ### Put shared state in the system prompt and tools
 
-    For streaming state, parse the agent's structured deltas as they arrive and
-    emit CopilotKit state updates before the final message is complete. This
-    branch runs inside the streamed tool-argument handler.
+    The demo exposes frontend preferences to Claude and gives the agent a tool
+    for writing notes back into CopilotKit state. Keep the state contract small,
+    typed, and mirrored by the UI components that read the same values.
 
-    
-~~~~python title="agent.py"
-                            if current_tool_name == "write_document":
-                                streamed_document = _partial_json_string_property(
-                                    current_tool_args,
-                                    "document",
-                                )
-                                if (
-                                    streamed_document is not None
-                                    and streamed_document != last_streamed_document
-                                ):
-                                    state.document = streamed_document
-                                    last_streamed_document = streamed_document
-                                    yield encoder.encode(
-                                        StateSnapshotEvent(
-                                            type=EventType.STATE_SNAPSHOT,
-                                            snapshot=state.model_dump(),
-                                        )
-                                    )
+~~~~python title="shared_state_read_write_agent.py"
+SYSTEM_PROMPT = dedent("""
+    You are a helpful, concise assistant.
+
+    The user's preferences are supplied via shared state and added at the
+    start of every turn — always respect them. Address the user by name
+    when known, match the requested tone, and respond in the requested
+    language.
+
+    When the user asks you to "remember" something, or you observe
+    something worth surfacing in the UI's notes panel, call the
+    ``set_notes`` tool with the FULL updated list of short notes
+    (existing notes + new ones, not a diff). Keep each note short
+    (< 120 characters). After updating notes, briefly acknowledge what
+    you remembered.
+""").strip()
+
+
+SET_NOTES_TOOL: dict[str, Any] = {
+    "name": "set_notes",
+    "description": (
+        "Replace the notes array in shared state with the FULL updated "
+        "list. Always include every existing note plus any new ones, "
+        "not a diff. Keep each note short (< 120 chars)."
+    ),
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "notes": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Full list of short note strings to persist.",
+            },
+        },
+        "required": ["notes"],
+    },
+}
+
+
+def build_preferences_block(prefs: dict[str, Any] | None) -> str | None:
+    """Render the user-supplied preferences as an injectable prompt block.
+
+    Returns ``None`` when no recognised keys are present so the system
+    prompt is left untouched.
+    """
+    if not isinstance(prefs, dict) or not prefs:
+        return None
+    lines = ["The user has shared these preferences with you:"]
+    if prefs.get("name"):
+        lines.append(f"- Name: {prefs['name']}")
+    if prefs.get("tone"):
+        lines.append(f"- Preferred tone: {prefs['tone']}")
+    if prefs.get("language"):
+        lines.append(f"- Preferred language: {prefs['language']}")
+    interests = prefs.get("interests") or []
+    if isinstance(interests, list) and interests:
+        lines.append(f"- Interests: {', '.join(str(i) for i in interests)}")
+    if len(lines) == 1:
+        # No recognised fields — don't emit a header with no content.
+        return None
+    lines.append(
+        "Tailor every response to these preferences. Address the user "
+        "by name when appropriate."
+    )
+    return "\n".join(lines)
+
+
+def _state_dict(state: dict[str, Any]) -> dict[str, Any]:
+    """Coerce the AG-UI raw state envelope into the slots we care about."""
+    return {
+        "preferences": state.get("preferences") or {},
+        "notes": list(state.get("notes") or []),
+    }
+
+
+~~~~
+
+  </Step>
+
+  <Step>
+    ### Register `set_notes` with Claude
+
+    This dedicated demo uses the Anthropic Messages API directly. Pass the
+    schema to `client.messages.stream` so Claude can call `set_notes`.
+
+~~~~python title="shared_state_read_write_agent.py"
+        stream_request = client.messages.stream(
+            model=normalize_claude_model(
+                os.getenv("ANTHROPIC_MODEL", DEFAULT_ANTHROPIC_MODEL)
+            ),
+            max_tokens=2048,
+            system=system,
+            messages=messages,
+            tools=[SET_NOTES_TOOL],
+        )
+~~~~
+
+  </Step>
+
+  <Step>
+    ### Write the tool result back to shared state
+
+    When Claude calls `set_notes`, replace the notes array, emit a
+    `StateSnapshotEvent` for the UI, and return a `ToolCallResultEvent` to
+    Claude before the loop continues.
+
+~~~~python title="shared_state_read_write_agent.py"
+        # Execute set_notes by mutating shared state and emitting a
+        # StateSnapshotEvent so the UI re-renders the agent-authored
+        # notes. This is the agent-side half of the WRITE direction.
+        tool_results: list[dict[str, Any]] = []
+        for tc in tool_calls:
+            if tc["name"] == "set_notes":
+                notes = tc["input"].get("notes") or []
+                if isinstance(notes, list):
+                    state["notes"] = [str(n) for n in notes]
+                result_text = json.dumps({"status": "ok", "count": len(state["notes"])})
+                yield encoder.encode(
+                    StateSnapshotEvent(type=EventType.STATE_SNAPSHOT, snapshot=state)
+                )
+            else:
+                result_text = json.dumps({"error": f"unknown tool {tc['name']}"})
+
+            yield encoder.encode(
+                ToolCallResultEvent(
+                    type=EventType.TOOL_CALL_RESULT,
+                    tool_call_id=tc["id"],
+                    message_id=f"{msg_id}-tool-result-{tc['id']}",
+                    content=result_text,
+                )
+            )
+            tool_results.append(
+                {
+                    "type": "tool_result",
+                    "tool_use_id": tc["id"],
+                    "content": result_text,
+                }
+            )
+        messages.append({"role": "user", "content": tool_results})
+~~~~
+
+  </Step>
+
+  <Step>
+    ### Serve the shared-state loop
+
+    Mount the dedicated runner on `/shared-state-read-write` and return its
+    AG-UI events as a streaming response.
+
+~~~~python title="agent_server.py"
+@app.post("/shared-state-read-write")
+async def shared_state_read_write_endpoint(request: Request) -> StreamingResponse:
+    """Bidirectional shared state demo — UI writes preferences, agent writes notes.
+
+    Uses its own streaming loop (not the shared sales-assistant
+    ``run_agent``) because the state schema, tools, and prompt-injection
+    middleware are all demo-specific.
+    """
+    body = await request.json()
+    input_data = RunAgentInput(**body)
+
+    async def event_stream() -> AsyncIterator[str]:
+        async for chunk in run_shared_state_read_write_agent(input_data):
+            yield chunk
+
+    return StreamingResponse(
+        event_stream(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+        },
+    )
+
+
 ~~~~
 
   </Step>
 </Steps>
 
-```python
-# src/app/demos/shared-state-streaming/state_streaming_backend.snippet.py
-import json
-from collections.abc import AsyncIterator
-from typing import Any
+<Callout type="info">
+  This Python route intentionally uses its own Messages API loop. It does not
+  use `ClaudeAgentAdapter` or an MCP server.
+</Callout>
 
-from ag_ui.core import EventType, StateSnapshotEvent
-from ag_ui.encoder import EventEncoder
-from pydantic import BaseModel
+1. On the backend, write the value to a key in the
+   [agent state](/claude-sdk-python/shared-state). To stream a tool argument into a state key
+   token by token, see [State Streaming](/claude-sdk-python/shared-state/streaming).
+2. On the frontend, import `useAgent` from `@copilotkit/react-core/v2`:
 
+   ```tsx
+   import { useAgent, UseAgentUpdate } from "@copilotkit/react-core/v2";
+   ```
 
-class AgentState(BaseModel):
-    document: str = ""
+3. Subscribe to the agent state. Each time the state changes, your component
+   renders again with the latest value:
 
+   ```typescript title="src/app/demos/shared-state-streaming/page.tsx"
+     // Subscribe to BOTH state changes and run-status changes. The former
+     // drives the per-token document rerender; the latter toggles the
+     // "LIVE" badge when the agent starts / stops.
+     const { agent } = useAgent({
+       agentId: "shared-state-streaming",
+       updates: [UseAgentUpdate.OnStateChanged, UseAgentUpdate.OnRunStatusChanged],
+     });
+   ```
 
-WRITE_DOCUMENT_TOOL_SCHEMA: dict[str, Any] = {
-    "name": "write_document",
-    "description": "Write a document into shared agent state.",
-    "input_schema": {
-        "type": "object",
-        "properties": {
-            "document": {
-                "type": "string",
-                "description": "The full document text to render in shared state.",
-            },
-        },
-        "required": ["document"],
-    },
-}
+4. Read the key from `agent.state` and render it:
 
+   ```tsx
+   const document = (agent.state as { document?: string }).document ?? "";
+   ```
 
-def _partial_json_string_property(source: str, key: str) -> str | None:
-    """Return the current value of a streamed JSON string property."""
-    marker = json.dumps(key)
-    key_pos = source.find(marker)
-    if key_pos < 0:
-        return None
-    colon_pos = source.find(":", key_pos)
-    if colon_pos < 0:
-        # The colon hasn't streamed yet (e.g. source is `{"document`); bail out
-        # rather than letting find(":") return -1 and matching the key's own
-        # opening quote, which would report the key name as the value.
-        return None
-    value_start = source.find('"', colon_pos + 1)
-    if value_start < 0:
-        return None
+To check it, ask the agent to write a short poem. Your component renders the
+poem each time the agent updates `document` in its state.
 
-    raw_chars: list[str] = []
-    escaped = False
-    for char in source[value_start + 1 :]:
-        if escaped:
-            raw_chars.append("\\" + char)
-            escaped = False
-        elif char == "\\":
-            escaped = True
-        elif char == '"':
-            break
-        else:
-            raw_chars.append(char)
+To render the state inside the chat instead, pass a `children` function to
+the chat's `messageView` slot and add your UI next to the messages. For
+example, to list the searches an agent keeps in a `searches` key:
 
-    try:
-        return json.loads(f'"{"".join(raw_chars)}"')
-    except json.JSONDecodeError:
-        return None
-
-
-async def stream_document_state(
-    anthropic_stream: AsyncIterator[Any],
-    state: AgentState,
-) -> AsyncIterator[str]:
-    encoder = EventEncoder()
-    current_tool_name: str | None = None
-    current_tool_args = ""
-    last_streamed_document = state.document
-
-    async for event in anthropic_stream:
-        if (
-            event.type == "content_block_start"
-            and event.content_block.type == "tool_use"
-        ):
-            current_tool_name = event.content_block.name
-            current_tool_args = ""
-            continue
-
-        if (
-            event.type != "content_block_delta"
-            or event.delta.type != "input_json_delta"
-        ):
-            continue
-
-        current_tool_args += event.delta.partial_json
-        if current_tool_name != "write_document":
-            continue
-
-        streamed_document = _partial_json_string_property(
-            current_tool_args,
-            "document",
-        )
-        if streamed_document is None or streamed_document == last_streamed_document:
-            continue
-
-        state.document = streamed_document
-        last_streamed_document = streamed_document
-        yield encoder.encode(
-            StateSnapshotEvent(
-                type=EventType.STATE_SNAPSHOT,
-                snapshot=state.model_dump(),
-            )
-        )
-
-
+```tsx
+<CopilotChat
+  agentId="sample_agent"
+  messageView={{
+    children: ({ messageElements, interruptElement }) => (
+      <div>
+        {messageElements}
+        {state.searches?.map((search, index) => (
+          <div key={index}>{search.done ? "✅" : "❌"} {search.query}</div>
+        ))}
+        {interruptElement}
+      </div>
+    ),
+  }}
+/>
 ```
+
+Here `state` is `agent.state` from `useAgent`.
+
+<Callout type="info">
+  **Free course:** See this pattern built end-to-end in [Build Interactive Agents with Generative UI](https://www.deeplearning.ai/short-courses/build-interactive-agents-with-generative-ui/). This free DeepLearning.AI short course is taught by CopilotKit's CEO. It covers the full Generative UI spectrum (Controlled, Declarative, and Open-Ended).
+</Callout>
 
 <IntegrationGrid
   path="generative-ui/state-rendering"

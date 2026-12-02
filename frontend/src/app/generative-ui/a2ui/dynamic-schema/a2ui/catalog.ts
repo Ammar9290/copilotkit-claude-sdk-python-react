@@ -5,9 +5,9 @@
  *
  * `includeBasicCatalog: true` merges CopilotKit's built-ins (Column, Row,
  * Text, Image, Card, Button, List, Tabs, …) so the LLM can compose custom and
- * basic components interchangeably. Where a name collides — Row, Column, Text,
- * Card — the definitions in this catalog win, which is exactly why they are
- * declared: the built-in Row and Column ignore `gap`.
+ * basic components interchangeably. Where a name collides (Card) the
+ * definition in this catalog wins.
+ * CHANGED: the doc no longer overrides Row/Column/Text, so neither do we.
  */
 import { createCatalog } from "@copilotkit/a2ui-renderer";
 

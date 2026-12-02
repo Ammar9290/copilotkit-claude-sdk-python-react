@@ -2,10 +2,9 @@
 
 > Create a two-way connection between your UI and agent state.
 
+## What is shared state? [#what-is-shared-state]
 
-## What is shared state?
-
-Agentic Copilots maintain a shared state that seamlessly connects your UI with the agent's execution. This shared state system allows you to:
+Agentic Copilots maintain a shared state that connects your UI with the agent's execution. This shared state lets you:
 
 - Display the agent's current progress and intermediate results
 - Update the agent's state through UI interactions
@@ -20,18 +19,19 @@ Agentic Copilots maintain a shared state that seamlessly connects your UI with t
 />
 
 <Callout type="info" title="See this in Inspector">
-  Open Inspector on localhost. Open a thread, then click **State**.
-  Agent state updates here as the run proceeds.
+  Open Inspector on localhost. Go to **Inspect**, then **Agent**.
+  The **Current State** section shows the agent state as the run proceeds.
+  With Intelligence on, you can also open a thread in **Rich Threads** and
+  click **State** to see its saved state.
 
   More detail: [Inspector](/claude-sdk-python/inspector).
 </Callout>
 
-
-## When should I use this?
+## When should I use this? [#when-should-i-use-this]
 
 Use shared state when you want the agent and the user to collaborate through the
-same application state. The agent's outputs are reflected in the UI, and user
-updates in the UI are reflected in the agent's execution.
+same application state. The UI shows what the agent writes. The agent reads what
+the user changes in the UI.
 
 <OpsPlatformCTA
   variant="inline"
@@ -40,7 +40,7 @@ updates in the UI are reflected in the agent's execution.
   surface="docs_shared_state"
 />
 
-## Reading agent state
+## Reading agent state [#reading-agent-state]
 
 <Steps>
   <Step>
@@ -50,7 +50,6 @@ updates in the UI are reflected in the agent's execution.
     for writing notes back into CopilotKit state. Keep the state contract small,
     typed, and mirrored by the UI components that read the same values.
 
-    
 ~~~~python title="shared_state_read_write_agent.py"
 SYSTEM_PROMPT = dedent("""
     You are a helpful, concise assistant.
@@ -136,7 +135,6 @@ def _state_dict(state: dict[str, Any]) -> dict[str, Any]:
     This dedicated demo uses the Anthropic Messages API directly. Pass the
     schema to `client.messages.stream` so Claude can call `set_notes`.
 
-    
 ~~~~python title="shared_state_read_write_agent.py"
         stream_request = client.messages.stream(
             model=normalize_claude_model(
@@ -158,7 +156,6 @@ def _state_dict(state: dict[str, Any]) -> dict[str, Any]:
     `StateSnapshotEvent` for the UI, and return a `ToolCallResultEvent` to
     Claude before the loop continues.
 
-    
 ~~~~python title="shared_state_read_write_agent.py"
         # Execute set_notes by mutating shared state and emitting a
         # StateSnapshotEvent so the UI re-renders the agent-authored
@@ -202,7 +199,6 @@ def _state_dict(state: dict[str, Any]) -> dict[str, Any]:
     Mount the dedicated runner on `/shared-state-read-write` and return its
     AG-UI events as a streaming response.
 
-    
 ~~~~python title="agent_server.py"
 @app.post("/shared-state-read-write")
 async def shared_state_read_write_endpoint(request: Request) -> StreamingResponse:
@@ -243,8 +239,7 @@ Subscribe a component to the agent's state with `useAgent`. Any time the agent
 mutates its state, for example via a tool call, the hook fires and your UI
 re-renders with the new values.
 
-```typescript
-// src/app/demos/shared-state-read-write/page.tsx
+```typescript title="src/app/demos/shared-state-read-write/page.tsx"
   // Subscribe the component to agent state changes. Any time the agent
   // mutates its state (e.g. via its `set_notes` tool) this hook fires,
   // we re-render, and the sidebar panels reflect the new values.
@@ -259,14 +254,13 @@ piece of React state and render the parts you care about: agent-written
 notes, structured outputs, progress indicators, anything the agent has put
 there.
 
-## Writing agent state
+## Writing agent state [#writing-agent-state]
 
 The same `agent` object exposes a `setState` setter. Calling it from a UI
 event handler pushes the new value into shared state, and the agent reads it
 back on its next turn. The UI's writes visibly steer the model.
 
-```typescript
-// src/app/demos/shared-state-read-write/page.tsx
+```typescript title="src/app/demos/shared-state-read-write/page.tsx"
   // WRITE: every edit in the sidebar goes straight into agent state.
   // On the agent's next turn, `PreferencesInjectorMiddleware` reads this
   // back out of state and adds it to the system prompt — so the UI's
@@ -279,18 +273,37 @@ back on its next turn. The UI's writes visibly steer the model.
   };
 ```
 
-This is what makes the channel two-way: the UI doesn't just observe the
-agent, it can hand the agent fresh inputs (preferences, selections, partial
-work) without going through the chat thread.
+This makes shared state two-way. The UI can also send the agent new inputs,
+such as preferences, selections, or partial work. These inputs do not go
+through the chat.
 
-## Rendering shared state in the UI
+The agent reads the new state on its next run. To run it right away, call
+`copilotkit.runAgent({ agent })` (from `useCopilotKit`) after `setState`.
+Running through `copilotkit` also sends your frontend tools and context with
+the run. To tell the model what changed, add a hint message first:
+
+```tsx
+const { copilotkit } = useCopilotKit();
+
+agent.setState({ language: newLanguage });
+agent.addMessage({
+  id: crypto.randomUUID(),
+  role: "user",
+  content: `the language has been updated to ${newLanguage}`,
+});
+await copilotkit.runAgent({ agent });
+```
+
+See [Programmatic control](/claude-sdk-python/programmatic-control) for more ways to run the
+agent from code.
+
+## Rendering shared state in the UI [#rendering-shared-state-in-the-ui]
 
 Because `agent.state` is plain React data, the UI layer is whatever you'd
 normally build. The demo on this page wires the agent's outputs into a
 small card component and feeds user edits back through `setState`.
 
-```typescript
-// src/app/demos/shared-state-read-write/notes-card.tsx
+```typescript title="src/app/demos/shared-state-read-write/notes-card.tsx"
 // Read-side render: this card reflects the agent-authored `notes` slice
 // of shared state. The parent page passes `state.notes` in; we never
 // touch agent state ourselves — we just render it. The Clear button is
@@ -304,7 +317,7 @@ export function NotesCard({ notes, onClear }: NotesCardProps) {
             <CardTitle>Agent Scratch pad</CardTitle>
             <CardDescription>
               The agent writes here via its{" "}
-              <code className="font-mono text-[11px] text-[#010507]">
+              <code className="font-mono text-[11px] text-[#010507] dark:text-foreground">
                 set_notes
               </code>{" "}
               tool. The UI re-renders from shared state.
@@ -329,22 +342,22 @@ export function NotesCard({ notes, onClear }: NotesCardProps) {
         {notes.length === 0 ? (
           <div
             data-testid="notes-empty"
-            className="text-sm text-[#838389] italic min-h-[160px] flex items-center justify-center text-center px-4 border border-dashed border-[#E9E9EF] rounded-xl bg-[#FAFAFC]"
+            className="text-sm text-[#838389] italic min-h-[160px] flex items-center justify-center text-center px-4 border border-dashed border-[#E9E9EF] rounded-xl bg-[#FAFAFC] dark:text-muted-foreground dark:border-border dark:bg-muted"
           >
             the agent will make observations about you and note them here!
           </div>
         ) : (
           <ul
             data-testid="notes-list"
-            className="space-y-2 text-sm text-[#010507]"
+            className="space-y-2 text-sm text-[#010507] dark:text-foreground"
           >
             {notes.map((note, i) => (
               <li
                 key={i}
                 data-testid="note-item"
-                className="flex gap-2 rounded-lg border border-[#E9E9EF] bg-[#FAFAFC] px-3 py-2"
+                className="flex gap-2 rounded-lg border border-[#E9E9EF] bg-[#FAFAFC] px-3 py-2 dark:border-border dark:bg-muted"
               >
-                <span className="text-[#838389] font-mono text-xs leading-5 select-none">
+                <span className="text-[#838389] font-mono text-xs leading-5 select-none dark:text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="flex-1">{note}</span>
@@ -364,15 +377,16 @@ not just inside the chat panel. See
 **[Render agent state in your app](/claude-sdk-python/shared-state/rendering-in-app)** for the
 full main-view pattern.
 
-## Streaming partial state updates
+## Streaming partial state updates [#streaming-partial-state-updates]
 
 By default, agent state only updates *between* backend checkpoints, so a
 long-running tool call appears as one big burst at the end. State streaming
-forwards a specific tool argument straight into a state key *as it's being
-generated*, so the UI can watch the answer assemble token-by-token.
+copies one tool argument into a state key while the model writes it. The UI
+shows the answer token by token.
 
-```python
-# src/app/demos/shared-state-streaming/state_streaming_backend.snippet.py
+<WhenFrameworkSupports feature="shared-state-streaming">
+
+```python title="src/app/demos/shared-state-streaming/state_streaming_backend.py"
 import json
 from collections.abc import AsyncIterator
 from typing import Any
@@ -481,13 +495,21 @@ async def stream_document_state(
             )
         )
 
-
 ```
 
 See **[State streaming](/claude-sdk-python/shared-state/streaming)** for the full walkthrough,
 including the corresponding `useAgent` subscription on the frontend.
 
-## Read-only context
+</WhenFrameworkSupports>
+
+<WhenFrameworkSupports feature="shared-state-streaming" not>
+
+State streaming isn't available on this framework yet. The UI gets the
+agent's state between checkpoints.
+
+</WhenFrameworkSupports>
+
+## Read-only context [#read-only-context]
 
 When the value is **UI-owned** and the agent should read it but never write
 it back, such as current user, selected record, or scroll position, reach for

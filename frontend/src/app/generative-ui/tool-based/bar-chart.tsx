@@ -23,21 +23,21 @@ import { z } from "zod";
  * arrive already parsed and validated by the Zod schema.
  */
 
+// CHANGED: schema now published on the page (bar-chart.tsx block); copied verbatim.
 export const barChartPropsSchema = z.object({
-  title: z.string().describe("Heading for the chart."),
-  data: z
-    .array(
-      z.object({
-        label: z.string(),
-        value: z.number(),
-      }),
-    )
-    .describe("The bars, in display order."),
+  title: z.string().describe("Chart title"),
+  description: z.string().describe("Brief description or subtitle"),
+  data: z.array(
+    z.object({
+      label: z.string(),
+      value: z.number(),
+    }),
+  ),
 });
 
 export type BarChartProps = z.infer<typeof barChartPropsSchema>;
 
-export function BarChart({ title, data }: BarChartProps) {
+export function BarChart({ title, description, data }: BarChartProps) {
   const safeData = Array.isArray(data) ? data : [];
 
   return (
@@ -45,6 +45,10 @@ export function BarChart({ title, data }: BarChartProps) {
       <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
         {title}
       </p>
+      {/* ADDED: render the doc schema's `description` field */}
+      {description && (
+        <p className="text-xs text-slate-500 dark:text-slate-400">{description}</p>
+      )}
       {safeData.length === 0 ? (
         <p className="py-8 text-center text-sm text-slate-500">No data yet…</p>
       ) : (

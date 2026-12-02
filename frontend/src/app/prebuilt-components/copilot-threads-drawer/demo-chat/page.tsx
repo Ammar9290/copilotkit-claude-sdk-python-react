@@ -5,6 +5,7 @@ import {
   CopilotChat,
   CopilotChatConfigurationProvider,
   CopilotThreadsDrawer,
+  useCopilotChatConfiguration, // ADDED: doc's "Add your own New conversation button" section
 } from "@copilotkit/react-core/v2";
 
 import { DemoFrame } from "@/components/demo-frame";
@@ -64,13 +65,32 @@ export default function Page() {
           <AutoThreadName />
           <div style={{ display: "flex", height: "100%" }}>
             <CopilotThreadsDrawer />
-            <div style={{ flex: 1, minWidth: 0 }}>
+            {/* CHANGED: doc's new-conversation example wraps the chat in a <main>
+                column with a <header> holding <NewConversationButton />. */}
+            <main style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column" }}>
+              <header>
+                <NewConversationButton />
+              </header>
               <CopilotChat />
-            </div>
+            </main>
           </div>
         </CopilotChatConfigurationProvider>
       </CopilotKit>
     </DemoFrame>
+  );
+}
+
+// ADDED: verbatim from the doc's "Add your own New conversation button" section.
+function NewConversationButton() {
+  const configuration = useCopilotChatConfiguration();
+
+  return (
+    <button
+      type="button"
+      onClick={() => configuration?.startNewThread()}
+    >
+      New conversation
+    </button>
   );
 }
 

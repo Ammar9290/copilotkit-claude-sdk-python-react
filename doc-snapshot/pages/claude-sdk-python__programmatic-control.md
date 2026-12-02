@@ -1,33 +1,29 @@
 # Programmatic Control
 
-> Drive agent runs directly from code — no chat UI required.
+> Drive agent runs directly from code, with no chat UI required.
 
-## What is this?
+## What is this? [#what-is-this]
 
 Programmatic control is what you reach for when you want to drive an
 agent run from code rather than from a chat composer: a button, a
 form, a cron job, a keyboard shortcut, a graph callback. CopilotKit
 exposes three primitives that cover every triggering pattern:
 
-- `agent.addMessage(...)` — append a message to the conversation without running the agent. Pair with `copilotkit.runAgent({ agent })` when you want the appended message to kick off a turn.
-- `copilotkit.runAgent({ agent })` — the same entry point `<CopilotChat />` calls under the hood. Orchestrates frontend tools, follow-up runs, and the subscriber lifecycle.
-- `agent.subscribe(subscriber)` — low-level AG-UI event subscription (`onCustomEvent`, `onRunStartedEvent`, `onRunFinalized`, `onRunFailed`, …). Pairs with `copilotkit.runAgent({ agent, forwardedProps: { command: { resume, interruptEvent } } })` to drive interrupt resolution from arbitrary UI.
+- `agent.addMessage(...)`: append a message to the conversation without running the agent. Pair with `copilotkit.runAgent({ agent })` when you want the appended message to kick off a turn.
+- `copilotkit.runAgent({ agent })`: the same entry point `<CopilotChat />` calls internally. Orchestrates frontend tools, follow-up runs, and the subscriber lifecycle.
+- `agent.subscribe(subscriber)`: low-level AG-UI event subscription (`onCustomEvent`, `onRunStartedEvent`, `onRunFinalized`, `onRunFailed`, …). Pairs with `copilotkit.runAgent({ agent, resume })` for standard AG-UI interrupts, or `copilotkit.runAgent({ agent, forwardedProps: { command: { resume, interruptEvent } } })` for the `on_interrupt` custom events that the LangGraph adapter emits, to drive interrupt resolution from arbitrary UI.
 
-The send-and-stop example below is intentionally self-contained. The
-later subscription and interrupt examples are pulled from the live
-`interrupt-headless` cell.
-
-## When should I use this?
+## When should I use this? [#when-should-i-use-this]
 
 Use programmatic control when you want to:
 
 - Trigger agent runs from buttons, forms, or other UI elements
 - Execute specific tools directly from UI interactions (without an LLM turn)
-- Build agent features without a chat window
+- Build agent features without a chat window (to build your own chat UI, see [Headless UI](./headless))
 - Access agent state and results programmatically
 - Create fully custom agent-driven workflows
 
-## Sending a message from code
+## Sending a message from code [#sending-a-message-from-code]
 
 <Steps>
   <Step>
@@ -85,14 +81,16 @@ export function AgentTrigger({ agentId }: { agentId: string }) {
 }
 ```
 
-### `copilotkit.runAgent()` vs `agent.runAgent()`
+Click **Run agent**. The agent's reply arrives in `agent.messages`. To see it, render the last message, for example `agent.messages.at(-1)?.content`.
+
+### `copilotkit.runAgent()` vs `agent.runAgent()` [#copilotkitrunagent-vs-agentrunagent]
 
 Both methods trigger the agent, but they operate at different levels:
 
-- **`copilotkit.runAgent({ agent })`** — the recommended default. Orchestrates the full lifecycle: executes frontend tools, handles follow-up runs, and routes errors through the subscriber system.
-- **`agent.runAgent(options)`** — low-level method on the agent instance. Sends the request to the runtime but does **not** execute frontend tools or chain follow-ups. Reach for this only when you need direct control. (For the interrupt-resume case, use `copilotkit.runAgent({ agent, forwardedProps: { command: { resume, interruptEvent } } })` — see the snippet below — so the subscriber lifecycle still wraps the resumed run.)
+- **`copilotkit.runAgent({ agent })`**: the recommended default. Orchestrates the full lifecycle: executes frontend tools, handles follow-up runs, and routes errors through the subscriber system.
+- **`agent.runAgent(options)`**: low-level method on the agent instance. Sends the request to the runtime but does **not** execute frontend tools or chain follow-ups. Reach for this only when you need direct control.
 
-## Subscribing to agent events
+## Subscribing to agent events [#subscribing-to-agent-events]
 
 `agent.subscribe(subscriber)` returns `{ unsubscribe }`. The subscriber
 object accepts every AG-UI lifecycle callback: `onCustomEvent`,
@@ -101,37 +99,21 @@ deltas. Use it to drive custom progress UI, forward events to
 analytics, or catch framework pause/resume events and resolve them with
 a payload (the pattern below).
 
+## Resolving a frontend tool call from a button [#resolving-a-frontend-tool-call-from-a-button]
 
-
-
-
-## Resolving a frontend tool call from a button
-
-For promise-based integrations there is no native interrupt primitive —
-the demo uses `useFrontendTool` with a Promise-based handler instead.
+For promise-based integrations there is no native interrupt primitive.
+The demo uses `useFrontendTool` with a Promise-based handler instead.
 The handler stages its `resolve` callback and pending payload via React
 state, the app surface renders the picker outside the chat, and the
 user's pick resolves the Promise that the agent's tool call is awaiting.
-Same UX, different mechanism — the agent never knows it's talking to a
-button grid instead of a chat picker:
+The user sees the same flow. Only the mechanism is different. The agent
+does not know that a button grid answers in place of a chat picker:
 
 <!-- snippet skipped: region 'headless-promise-primitives' missing in claude-sdk-python::interrupt-headless -->
 
-The resulting `{ pending, resolveActive }` pair is pure data; any UI
-can drive it. The cell itself renders a simple button grid, but the
+The handler stores `pending` in state and a resolver in a ref. Any UI
+can call the resolver. The demo itself renders a simple button grid, but the
 same pattern would power a modal, a toast, a sidebar form, or a voice
-UI.
-
-
-
-
-
-## See also
-
-- [Headless UI](./headless) — the full `useRenderedMessages` composition
-  that mirrors `<CopilotChatMessageView>` line-for-line.
-- [Human-in-the-Loop](./human-in-the-loop) — the `useHumanInTheLoop` and
-  `useInterrupt` hooks with their render-prop contracts, for the
-  "paused mid-chat" pattern this page's headless variant replaces.
+UI. To pause inside the chat instead, see [Human-in-the-Loop](./human-in-the-loop).
 
 <IntegrationGrid path="programmatic-control" />

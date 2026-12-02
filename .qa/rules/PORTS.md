@@ -171,3 +171,11 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8570 | Copilot Runtime (frontend/server.ts): /api/copilotkit, default Claude agent plus every section's agents (frontend/runtime/agents/*.ts) |
 |  | 8571 | Claude Agent SDK Python agent (backend/main.py, FastAPI/uvicorn, AG-UI over SSE; backend/agents/*.py auto-mounted) |
 |  | 8572 | SQLite AgentRunner runtime (frontend/runtime/agents/backend.ts, BACKEND_SQLITE_PORT; Backend pages only) |
+| copilotkit-deepagents-js-vue (`deepagents-js/vue`) | 5210 | frontend (Vite; doc: 5173, via --port); proxies /api to 8611 |
+|  | 8611 | Copilot Runtime (frontend/server.ts; doc: 8200, via RUNTIME_PORT): /api/copilotkit and one runtime per page under /api/pages/<page> |
+|  | 8612 | Deep Agents (LangGraph JS dev server, backend/langgraph.json; doc: 8123, via --port / LANGGRAPH_DEPLOYMENT_URL), one graph per agent |
+| copilotkit-deepagents-js-react (`deepagents-js/react`) | 3390 | frontend (Next.js dev; every Copilot Runtime route at /api/copilotkit*; source 3001, doc 3000) |
+|  | 8590 | LangGraph JS dev server (backend/langgraph.json, langgraphjs dev --port; source 8125, doc 8123) |
+| copilotkit-deepagents-js-angular (`deepagents-js/angular`) | 4380 | frontend (ng serve) |
+|  | 8600 | Copilot Runtime (frontend/server.ts): /api/copilotkit (Deep Agents graph via LangGraphAgent) and /api/copilotkit-builtin (Advanced Configuration page) |
+|  | 8602 | LangGraph dev server (backend/agent.ts, createDeepAgent graph sample_agent) |

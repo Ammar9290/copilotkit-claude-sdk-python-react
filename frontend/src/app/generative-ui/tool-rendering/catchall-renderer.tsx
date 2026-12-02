@@ -1,59 +1,163 @@
+// CHANGED: the page now publishes custom-catchall-renderer.tsx; copied verbatim below.
+// ADDED: ./_components/card and ./_components/badge are not published; minimal shadcn-style stand-ins.
 "use client";
 
-/**
- * The wildcard renderer, for every tool without a named one.
- *
- * The page passes `name`, `parameters`, `status` and `result` to a
- * `CustomCatchallRenderer` it never publishes, and imports a
- * `CatchallToolStatus` type it never declares. Both are written here from those
- * call sites.
- */
+import React from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "./_components/card";
+import { Badge } from "./_components/badge";
+
+// ShadCN-styled catch-all renderer for the tool-rendering-custom-catchall
+// cell. A single wildcard renderer handles every tool call — name,
+// status, arguments, and result rendered inside a shadcn <Card />.
 
 export type CatchallToolStatus = "inProgress" | "executing" | "complete";
 
+export interface CustomCatchallRendererProps {
+  name: string;
+  status: CatchallToolStatus;
+  parameters: unknown;
+  result: string | undefined;
+}
+
 export function CustomCatchallRenderer({
   name,
-  parameters,
   status,
+  parameters,
   result,
-}: {
-  name: string;
-  parameters?: unknown;
-  status: CatchallToolStatus;
-  result?: unknown;
-}) {
+}: CustomCatchallRendererProps) {
+  const parsedResult = parseResult(result);
   const done = status === "complete";
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-3 font-mono text-xs dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex items-center justify-between">
-        <span className="font-semibold text-slate-900 dark:text-slate-100">
-          {name}
-        </span>
-        <span
-          className={`rounded-full px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] ${
-            done
-              ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
-              : "animate-pulse bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200"
-          }`}
-        >
-          {done ? "Done" : "Running"}
-        </span>
+    <Card
+      data-testid="custom-wildcard-card"
+      data-tool-name={name}
+      data-status={status}
+      className="my-3 overflow-hidden"
+    >
+      <CardHeader className="flex flex-row items-center justify-between space-y-0 border-b border-neutral-200 dark:border-border bg-neutral-50/60 dark:bg-muted/60 py-3">
+        <div className="flex items-center gap-2">
+          <CardTitle
+            data-testid="custom-wildcard-tool-name"
+            className="font-mono text-sm text-neutral-900 dark:text-foreground"
+          >
+            {name}
+          </CardTitle>
+          <CardDescription className="text-[10px] uppercase tracking-wider text-neutral-500 dark:text-muted-foreground">
+            tool call
+          </CardDescription>
+        </div>
+        <StatusBadge status={status} />
+      </CardHeader>
+
+      <CardContent className="grid gap-3 p-4 text-sm">
+        <Section label="Arguments">
+          <pre
+            data-testid="custom-wildcard-args"
+            className="overflow-x-auto rounded-md border border-neutral-200 dark:border-border bg-neutral-50 dark:bg-muted p-2.5 font-mono text-xs text-neutral-900 dark:text-foreground"
+          >
+            {safeStringify(parameters)}
+          </pre>
+        </Section>
+
+        <Section label="Result">
+          {done ? (
+            <pre
+              data-testid="custom-wildcard-result"
+              className="overflow-x-auto rounded-md border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-2.5 font-mono text-xs text-neutral-900 dark:text-foreground"
+            >
+              {parsedResult !== undefined
+                ? safeStringify(parsedResult)
+                : "(empty)"}
+            </pre>
+          ) : (
+            <p className="text-xs italic text-neutral-500 dark:text-muted-foreground">
+              waiting for tool to finish…
+            </p>
+          )}
+        </Section>
+      </CardContent>
+    </Card>
+  );
+}
+
+function Section({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <div className="mb-1.5 text-[10px] font-medium uppercase tracking-wider text-neutral-500 dark:text-muted-foreground">
+        {label}
       </div>
-      <Block label="args" value={parameters} />
-      {done && <Block label="result" value={result} />}
+      {children}
     </div>
   );
 }
 
-function Block({ label, value }: { label: string; value: unknown }) {
-  if (value === undefined || value === null) return null;
+function StatusBadge({ status }: { status: CatchallToolStatus }) {
+  const { label, variant, dot } = describeStatus(status);
   return (
-    <details className="mt-2">
-      <summary className="cursor-pointer text-slate-500">{label}</summary>
-      <pre className="mt-1 overflow-x-auto rounded bg-slate-50 p-2 text-[11px] text-slate-700 dark:bg-slate-950 dark:text-slate-300">
-        {typeof value === "string" ? value : JSON.stringify(value, null, 2)}
-      </pre>
-    </details>
+    <Badge data-testid="custom-wildcard-status" variant={variant}>
+      <span
+        className={`inline-block h-1.5 w-1.5 rounded-full ${dot}`}
+        aria-hidden
+      />
+      {label}
+    </Badge>
   );
+}
+
+function describeStatus(status: CatchallToolStatus): {
+  label: string;
+  variant: "warning" | "secondary" | "success";
+  dot: string;
+} {
+  switch (status) {
+    case "inProgress":
+      return {
+        label: "streaming",
+        variant: "warning",
+        dot: "bg-amber-500 animate-pulse",
+      };
+    case "executing":
+      return {
+        label: "running",
+        variant: "secondary",
+        dot: "bg-neutral-500 animate-pulse",
+      };
+    case "complete":
+      return {
+        label: "done",
+        variant: "success",
+        dot: "bg-emerald-500",
+      };
+  }
+}
+
+function parseResult(result: string | undefined): unknown {
+  if (result === undefined || result === null) return undefined;
+  if (typeof result !== "string") return result;
+  try {
+    return JSON.parse(result);
+  } catch {
+    return result;
+  }
+}
+
+function safeStringify(value: unknown): string {
+  try {
+    return JSON.stringify(value, null, 2);
+  } catch {
+    return String(value);
+  }
 }

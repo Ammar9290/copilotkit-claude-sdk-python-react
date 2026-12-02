@@ -19,24 +19,42 @@ export interface TimeSlot {
   iso: string;
 }
 
+// CHANGED: the live doc now publishes the card's props interface. `status` is
+// kept optional (doc: required `TimePickerStatus`) because the headless and
+// useInterrupt routes have no tool-call status to pass.
+export type TimePickerStatus = string;
+
+export interface TimePickerCardProps {
+  topic: string;
+  attendee?: string;
+  slots: TimeSlot[];
+  status?: TimePickerStatus;
+  onSubmit: (
+    result: { chosen_time: string; chosen_label: string } | { cancelled: true },
+  ) => void;
+}
+
 export function TimePickerCard({
   topic,
   attendee,
   slots,
   onSubmit,
-}: {
-  topic: string;
-  attendee?: string;
-  slots: TimeSlot[];
-  status?: string;
-  onSubmit: (result: string) => void;
-}) {
+}: TimePickerCardProps) {
   const [picked, setPicked] = useState<string | null>(null);
 
-  const choose = (slot: TimeSlot) => {
+  // CHANGED: per the doc, each slot calls
+  // onSubmit({ chosen_time: s.iso, chosen_label: s.label }).
+  const choose = (s: TimeSlot) => {
     if (picked) return;
-    setPicked(slot.label);
-    onSubmit(slot.iso);
+    setPicked(s.label);
+    onSubmit({ chosen_time: s.iso, chosen_label: s.label });
+  };
+
+  // ADDED: the doc's "None of these work" button calls onSubmit({ cancelled: true }).
+  const cancel = () => {
+    if (picked) return;
+    setPicked("none");
+    onSubmit({ cancelled: true });
   };
 
   return (
@@ -48,7 +66,11 @@ export function TimePickerCard({
         <p className="mt-0.5 text-xs text-slate-500">with {attendee}</p>
       )}
 
-      {picked ? (
+      {picked === "none" ? (
+        <p className="mt-3 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          No time chosen. The agent has the answer.
+        </p>
+      ) : picked ? (
         <p className="mt-3 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-sm text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200">
           Booked for {picked}. The agent has the answer.
         </p>
@@ -64,6 +86,13 @@ export function TimePickerCard({
               {slot.label}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={cancel}
+            className="col-span-2 rounded-lg border border-dashed border-slate-300 px-3 py-2 text-sm text-slate-600 dark:border-slate-700 dark:text-slate-300"
+          >
+            None of these work
+          </button>
         </div>
       )}
     </div>

@@ -4,6 +4,7 @@ import type { ToolMessage } from "@ag-ui/core";
 import {
   useAgent,
   useCopilotKit,
+  useRenderActivityMessage, // ADDED: live doc's complete example
   useRenderToolCall,
 } from "@copilotkit/react-core/v2";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -42,6 +43,8 @@ function Chat() {
   const { agent } = useAgent({ agentId: AGENT_ID });
   const { copilotkit } = useCopilotKit();
   const renderToolCall = useRenderToolCall();
+  // ADDED: live doc's MessageList also calls useRenderActivityMessage.
+  const { renderActivityMessage } = useRenderActivityMessage();
   const [input, setInput] = useState("");
 
   const messages = agent.messages;
@@ -120,6 +123,12 @@ function Chat() {
                 })}
               </AssistantBubble>
             );
+          }
+          // ADDED: live doc routes activity messages through renderActivityMessage.
+          if (m.role === "activity") {
+            const node = renderActivityMessage(m);
+            if (!node) return null;
+            return <div key={m.id}>{node}</div>;
           }
           return null;
         })}

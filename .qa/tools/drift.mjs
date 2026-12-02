@@ -42,10 +42,13 @@ const norm = (s) => s.replace(/^﻿/, "").replace(/\r\n?/g, "\n").split("\n").ma
 const baseDoc = (p) => (p || "").split("?")[0].replace(/^\/|\/$/g, "");
 // A docPath may be a full URL (a page outside ROOT that a reachable page links to, e.g. AG2 Angular -> /ag2/...).
 const abs = (doc) => /^https?:\/\//.test(doc || "");
-const urlOf = (doc) => abs(doc) ? new URL(doc).pathname.replace(/\/$/, "") : `/${ROOT}${doc ? "/" + doc : ""}`;
+const RP = ROOT ? `/${ROOT}` : ""; // CHANGED: root docBase (React, "/") made every URL "//page"
+const urlOf = (doc) => abs(doc) ? new URL(doc).pathname.replace(/\/$/, "") : (RP + (doc ? "/" + doc : "")) || "/";
 const cleanUrl = (u) => u.replace(/\.md$/, "").replace(/\/index$/, "").replace(/\/$/, "");
-const docOf = (u) => { u = cleanUrl(u); return u === `/${ROOT}` ? "" : u.startsWith(`/${ROOT}/`) ? u.slice(ROOT.length + 2) : null; };
-const fileOf = (doc) => abs(doc) ? `${urlOf(doc).slice(1).replace(/\//g, "_")}.md` : `${(ROOT + (doc ? "/" + doc : "")).replace(/\//g, "_")}.md`;
+const docOf = (u) => { u = cleanUrl(u) || "/"; return u === (RP || "/") ? "" : u.startsWith(`${RP}/`) ? u.slice(RP.length + 1) : null; };
+const fileOf0 = (doc) => abs(doc) ? `${urlOf(doc).slice(1).replace(/\//g, "_")}.md` : `${([ROOT, doc].filter(Boolean).join("/") || "index").replace(/\//g, "_")}.md`;
+// CHANGED: some snapshots were saved with "__" between path parts; use that file when it is the one on disk.
+const fileOf = (doc) => { const a = fileOf0(doc), b = a.replace(/_/g, "__"); return !fs.existsSync(path.join("doc-snapshot", "pages", a)) && fs.existsSync(path.join("doc-snapshot", "pages", b)) ? b : a; };
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
 
 // ---------- fetching ----------
@@ -122,7 +125,7 @@ async function liveSidebar(root = ROOT) {
     const first = htmlSidebar(r.text);
     if (first.error) return first;
     const byUrl = new Map(first.pages.map((p) => [p.url, p]));
-    const urls = [...new Set([...tracked.keys()].filter((d) => !abs(d)).map(urlOf))].filter((u) => u.startsWith(`/${root}/`));
+    const urls = [...new Set([...tracked.keys()].filter((d) => !abs(d)).map(urlOf))].filter((u) => u.startsWith(root ? `/${root}/` : "/")); // CHANGED: root docBase
     const res = await pool(urls, 6, (u) => get(`${ORIGIN}${u}`, "text/html"));
     for (const [u, x] of res) {
       if (x.status !== 200) continue;
@@ -269,7 +272,8 @@ async function sync() {
   console.log(entry);
 }
 function docFromFile(f) {
-  const p = f.replace(/\.md$/, "").replace(/_/g, "/");
+  const p = f.replace(/\.md$/, "").replace(/_+/g, "/"); // CHANGED: "__" separators too
+  if (!ROOT) return p === "index" ? "" : p;
   return p === ROOT ? "" : p.startsWith(ROOT + "/") ? p.slice(ROOT.length + 1) : null;
 }
 

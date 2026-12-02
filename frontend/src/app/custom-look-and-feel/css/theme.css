@@ -54,6 +54,37 @@
   --border: oklch(0.269 0 0);
 }
 
+/* ADDED: the demo's own token block, published verbatim in the live doc's
+   "CSS Variables" section. Placed after the generic shadcn example so the
+   demo's halcyon mapping is what renders (same specificity, later wins). */
+
+/* CopilotKit v2 reads these on the [data-copilotkit] root inside the chat.
+ * Re-pointing them under our scope retints every Tailwind utility the
+ * runtime renders (user message bubble, prose, borders, focus rings, …)
+ * without us having to touch any individual class. */
+.chat-css-demo-scope [data-copilotkit] {
+  --background: var(--halcyon-paper);
+  --foreground: var(--halcyon-ink);
+  --card: var(--halcyon-card);
+  --card-foreground: var(--halcyon-ink);
+  --popover: var(--halcyon-paper-elevated);
+  --popover-foreground: var(--halcyon-ink);
+  --primary: var(--halcyon-ember);
+  --primary-foreground: var(--halcyon-paper-elevated);
+  --secondary: var(--halcyon-paper-soft);
+  --secondary-foreground: var(--halcyon-ink);
+  --muted: var(--halcyon-paper-soft);
+  --muted-foreground: var(--halcyon-ink-mute);
+  --accent: var(--halcyon-ember-soft);
+  --accent-foreground: var(--halcyon-ember);
+  --destructive: #b3361b;
+  --destructive-foreground: var(--halcyon-paper-elevated);
+  --border: var(--halcyon-rule);
+  --input: var(--halcyon-rule);
+  --ring: var(--halcyon-ember);
+  --radius: 0px;
+}
+
 /* ── Level 2: the .copilotKit* class hooks ─────────────────────────────────── */
 /* Published globally; scoped here. */
 

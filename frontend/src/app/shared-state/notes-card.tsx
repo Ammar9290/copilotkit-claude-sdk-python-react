@@ -9,6 +9,8 @@
  * component is otherwise unchanged, `data-testid`s included.
  *
  * The comment is the doc's.
+ *
+ * CHANGED: list/empty-state classNames synced verbatim to the updated doc.
  */
 
 // Read-side render: this card reflects the agent-authored `notes` slice
@@ -55,22 +57,22 @@ export function NotesCard({ notes, onClear }: NotesCardProps) {
         {notes.length === 0 ? (
           <div
             data-testid="notes-empty"
-            className="flex min-h-[160px] items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50 px-4 text-center text-sm italic text-slate-500 dark:border-slate-700 dark:bg-slate-950"
+            className="text-sm text-[#838389] italic min-h-[160px] flex items-center justify-center text-center px-4 border border-dashed border-[#E9E9EF] rounded-xl bg-[#FAFAFC] dark:text-muted-foreground dark:border-border dark:bg-muted"
           >
             the agent will make observations about you and note them here!
           </div>
         ) : (
           <ul
             data-testid="notes-list"
-            className="space-y-2 text-sm text-slate-900 dark:text-slate-100"
+            className="space-y-2 text-sm text-[#010507] dark:text-foreground"
           >
             {notes.map((note, i) => (
               <li
                 key={i}
                 data-testid="note-item"
-                className="flex gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 dark:border-slate-800 dark:bg-slate-950"
+                className="flex gap-2 rounded-lg border border-[#E9E9EF] bg-[#FAFAFC] px-3 py-2 dark:border-border dark:bg-muted"
               >
-                <span className="select-none font-mono text-xs leading-5 text-slate-400">
+                <span className="text-[#838389] font-mono text-xs leading-5 select-none dark:text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="flex-1">{note}</span>

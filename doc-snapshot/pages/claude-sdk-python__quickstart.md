@@ -2,32 +2,32 @@
 
 > Run a Claude Agent SDK Python agent behind CopilotKit.
 
+## Start with your coding agent [#start-with-your-coding-agent]
 
-<IntelligenceOnboardingPrompt
-  feature="learning"
-  surface="docs_claude_sdk_python_quickstart"
-/>
+Use this prompt to connect your Claude Agent SDK for Python agent to CopilotKit and verify a working conversation. Your coding agent will follow this guide in your project, or you can work through the manual steps below.
+
+<PageAgentPrompt />
 
 This quickstart gives you two working paths:
 
-- **Start from scratch** to scaffold the full Claude Agent SDK Python showcase.
+- **Start from scratch** to scaffold the Claude Agent SDK Python starter app.
 - **Use an existing agent** to expose your own Claude Agent SDK process over AG-UI and connect it to a React app.
 
-## Prerequisites
+## Prerequisites [#prerequisites]
 
 Before you begin, you'll need the following:
 
 - An Anthropic API key
-- Python 3.11+
-- Node.js 20+
+- Python 3.12 or 3.13
+- Node.js 20.9+
 - `uv` for Python dependency management
 - Your favorite JavaScript package manager
 
-## Getting started
+## Getting started [#getting-started]
 
 <Steps>
   <Step>
-    ### Choose your starting point
+    ### Choose your starting point [#choose-your-starting-point]
 
     <TailoredContent className="step" id="agent">
       <TailoredContentOption
@@ -36,7 +36,7 @@ Before you begin, you'll need the following:
         description="Scaffold the canonical Claude Agent SDK Python starter."
       >
         <Step>
-          ### Run the CLI
+          ### Run the CLI [#run-the-cli]
 
           ```bash
           npx copilotkit@latest init --framework claude-sdk-python
@@ -44,13 +44,13 @@ Before you begin, you'll need the following:
 
           The starter contains three pieces:
 
-          - `src/agent_server.py` - the FastAPI Claude Agent SDK backend process
-          - `src/agents/claude_agent_sdk_adapter.py` - the Claude SDK to AG-UI adapter bridge
-          - `src/app/api/copilotkit/route.ts` - the CopilotKit runtime route that proxies to the agent
+          - `agent/main.py` - the FastAPI server that serves the agent over AG-UI
+          - `agent/src/agent.py` - the agent: its backend tools and the `ClaudeAgentAdapter`
+          - `src/app/api/copilotkit/[[...slug]]/route.ts` - the CopilotKit runtime route that proxies to the agent
         </Step>
 
         <Step>
-          ### Configure your environment
+          ### Configure your environment [#configure-your-environment]
 
           Create a `.env` file in the generated project root:
 
@@ -63,7 +63,7 @@ Before you begin, you'll need the following:
         </Step>
 
         <Step>
-          ### Install dependencies
+          ### Install dependencies [#install-dependencies]
 
           <Tabs groupId="package-manager" items={['npm', 'pnpm', 'yarn', 'bun']}>
             <Tab value="npm">
@@ -90,7 +90,7 @@ Before you begin, you'll need the following:
         </Step>
 
         <Step>
-          ### Start the development server
+          ### Start the development server [#start-the-development-server]
 
           <Tabs groupId="package-manager" items={['npm', 'pnpm', 'yarn', 'bun']}>
             <Tab value="npm">
@@ -125,7 +125,7 @@ Before you begin, you'll need the following:
         description="I already have a Claude Agent SDK Python agent and want to add CopilotKit."
       >
         <Step>
-          ### Install the required Python packages
+          ### Install the required Python packages [#install-the-required-python-packages]
 
           From your agent project, install the Claude Agent SDK adapter, AG-UI protocol packages, and FastAPI:
 
@@ -135,7 +135,7 @@ Before you begin, you'll need the following:
         </Step>
 
         <Step>
-          ### Configure your agent environment
+          ### Configure your agent environment [#configure-your-agent-environment]
 
           Create a `.env` file for the process that runs your Claude agent:
 
@@ -146,7 +146,7 @@ Before you begin, you'll need the following:
         </Step>
 
         <Step>
-          ### Expose Claude Agent SDK over AG-UI
+          ### Expose Claude Agent SDK over AG-UI [#expose-claude-agent-sdk-over-ag-ui]
 
           CopilotKit talks to agents over AG-UI. The small FastAPI server below receives AG-UI run input, passes it to `ClaudeAgentAdapter`, and streams AG-UI events back to the runtime.
 
@@ -224,19 +224,19 @@ Before you begin, you'll need the following:
         </Step>
 
         <Step>
-          ### Create your frontend
+          ### Create your frontend [#create-your-frontend]
 
           CopilotKit works with any React app. This example uses Next.js App Router:
 
           ```bash
           npx create-next-app@latest frontend
           cd frontend
-          npm install @copilotkit/runtime @copilotkit/react-core @ag-ui/client
+          npm install @copilotkit/runtime @copilotkit/react-core @ag-ui/client@1.0.2
           ```
         </Step>
 
         <Step>
-          ### Add the CopilotKit runtime route
+          ### Add the CopilotKit runtime route [#add-the-copilotkit-runtime-route]
 
           Create `app/api/copilotkit/route.ts` in your Next.js app. It registers the Python agent server as an AG-UI `HttpAgent`.
 
@@ -267,12 +267,28 @@ Before you begin, you'll need the following:
         </Step>
 
         <Step>
-          ### Mount CopilotKit in React
+          ### Mount CopilotKit in React [#mount-copilotkit-in-react]
 
           Wrap your app with `CopilotKit` and target the agent name you registered in the runtime route.
 
-          ```tsx title="app/layout.tsx"
+          ```tsx title="app/providers.tsx"
+          "use client";
+
           import { CopilotKit } from "@copilotkit/react-core/v2";
+
+          export function Providers({ children }: { children: React.ReactNode }) {
+            return (
+              <CopilotKit runtimeUrl="/api/copilotkit" agent="claude_agent">
+                {children}
+              </CopilotKit>
+            );
+          }
+          ```
+
+          Render the provider from `app/layout.tsx`:
+
+          ```tsx title="app/layout.tsx"
+          import { Providers } from "./providers";
           import "@copilotkit/react-core/v2/styles.css";
           import "./globals.css";
 
@@ -280,9 +296,9 @@ Before you begin, you'll need the following:
             return (
               <html lang="en">
                 <body>
-                  <CopilotKit runtimeUrl="/api/copilotkit" agent="claude_agent">
+                  <Providers>
                     {children}
-                  </CopilotKit>
+                  </Providers>
                 </body>
               </html>
             );
@@ -315,7 +331,7 @@ Before you begin, you'll need the following:
         </Step>
 
         <Step>
-          ### Start the UI
+          ### Start the UI [#start-the-ui]
 
           Keep the FastAPI agent server running, then start the frontend in a second terminal:
 
@@ -328,7 +344,7 @@ Before you begin, you'll need the following:
   </Step>
 
   <Step>
-    ### Verify the integration
+    ### Verify the integration [#verify-the-integration]
 
     Open `http://localhost:3000` and ask:
 
@@ -348,21 +364,20 @@ Before you begin, you'll need the following:
   </Step>
 
     <Step>
-        ### Open Inspector and confirm setup
+        ### Open Inspector and confirm setup [#open-inspector-and-confirm-setup]
 
-On localhost, click the Inspector button in the corner of the app.
+        On localhost, click the Inspector button in the corner of the app.
 
-1. Open **Agents**, then **Agent**. Your agent is listed.
-2. Send a chat message. Open **Agents**, then **AG-UI Events**. Events are moving.
-3. Open **Threads**. The list is unlocked (Intelligence is on), or locked with Enable Intelligence (Intelligence is off).
+        1. Open **Inspect**, then **Agent**. Your agent is listed.
+        2. Send a chat message. Open **Inspect**, then **AG-UI Events**. Events are moving.
+        3. Open **Rich Threads**. The list is unlocked (Intelligence is on), or locked with **Copy setup prompt** (Intelligence is off).
 
-More detail: [Inspector](/claude-sdk-python/inspector).
-
+        More detail: [Inspector](/claude-sdk-python/inspector).
     </Step>
 
 </Steps>
 
-## Backend tools and state
+## Backend tools and state [#backend-tools-and-state]
 
 The minimal server above is enough for text chat. To support backend tools, shared state snapshots, and richer demos, expose your tool schemas through the Claude SDK MCP bridge and emit AG-UI state events:
 
@@ -382,7 +397,6 @@ The minimal server above is enough for text chat. To support backend tools, shar
     AG-UI run input, emits AG-UI events back to CopilotKit, and can expose
     backend tools through an in-process Claude SDK MCP server.
 
-    
 ~~~~python title="claude_agent_sdk_adapter.py"
 async def run_with_claude_agent_sdk(
     input_data: RunAgentInput,
