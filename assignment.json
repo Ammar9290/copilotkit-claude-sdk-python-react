@@ -295,16 +295,16 @@
       "child": true,
       "docPath": "headless-threads",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
-      "notes": [],
+      "status": "❌",
+      "findings": [
+        5
+      ],
+      "notes": [
+        "Issue: The agent answers, but the new thread never appears in the headless thread list. CI probe failed 2/2 and the recording failed (2026-12-07; ANTHROPIC key with credit). FINDINGS.md #5."
+      ],
       "probed": false,
-      "links": [
-        {
-          "clip": "CLS-react-15-HeadlessThreads",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "frontend-tools",
@@ -354,18 +354,17 @@
       "child": true,
       "docPath": "generative-ui/tool-rendering",
       "reachable": "sidebar",
-      "status": "✅",
-      "findings": [],
+      "status": "❌",
+      "findings": [
+        4
+      ],
       "notes": [
-        "Team doc ✅ (source harness \"partial\"; team doc status used)."
+        "Team doc ✅ (source harness \"partial\"; team doc status used).",
+        "Issue: The agent replies but no WeatherCard renders, so the `get_weather` render never fires. CI probe failed 2/2 and the recording failed (2026-12-07; ANTHROPIC key with credit). FINDINGS.md #4."
       ],
       "probed": false,
-      "links": [
-        {
-          "clip": "CLS-react-18-ToolCallRendering",
-          "loom": null
-        }
-      ]
+      "links": [],
+      "clip": null
     },
     {
       "id": "generative-ui-state-rendering",
