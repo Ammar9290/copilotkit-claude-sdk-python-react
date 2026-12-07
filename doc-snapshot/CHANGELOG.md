@@ -250,6 +250,22 @@ weeks between changes does not expire anything.
 
 ## 2026-12-02
 
+## 2026-12-07
+
+- prebuilt-components/copilot-threads-drawer: LOW prose (+1 / -1)
+- multimodal-attachments: LOW prose (+1 / -1)
+- generative-ui/components: LOW prose (+1 / -1)
+- generative-ui/components/transports: LOW prose (+1 / -1)
+- generative-ui/a2ui/dynamic-schema: LOW prose (+1 / -1)
+- generative-ui/components/markdown-mode: LOW prose (+2 / -2)
+- generative-ui/open-generative-ui: LOW prose (+1 / -1)
+- shared-state/agent-readonly: LOW prose (+1 / -1)
+- human-in-the-loop/governed-actions: LOW prose (+1 / -1)
+- shared-state/streaming: LOW prose (+2 / -2)
+- AG-UI-Streams: LOW prose (+1 / -1)
+- threads-lifecycle: LOW prose (+2 / -2)
+- learning: LOW prose (+1 / -1)
+
 - prebuilt-components/chat: HIGH code, banner (+13 / -10)
 - quickstart: HIGH code, install, structure (+32 / -18)
 - prebuilt-components/chat-controls: MEDIUM structure (+28 / -23)

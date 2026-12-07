@@ -1,6 +1,6 @@
 {
  "root": "claude-sdk-python",
- "savedAt": "2026-12-02",
+ "savedAt": "2026-12-07",
  "pages": [
   {
    "url": "/claude-sdk-python/quickstart",
@@ -113,21 +113,6 @@
    "group": "Basics > Threads"
   },
   {
-   "url": "/claude-sdk-python/generative-ui/tool-based",
-   "name": "Components as Tools",
-   "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/claude-sdk-python/generative-ui/tool-rendering",
-   "name": "Tool Call Rendering",
-   "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/claude-sdk-python/generative-ui/state-rendering",
-   "name": "State Rendering",
-   "group": "Generative UI > Controlled"
-  },
-  {
    "url": "/claude-sdk-python/generative-ui/components",
    "name": "Components and surfaces",
    "group": "Generative UI > Declarative"
@@ -188,6 +173,21 @@
    "group": "Generative UI > Declarative"
   },
   {
+   "url": "/claude-sdk-python/generative-ui/tool-based",
+   "name": "Components as Tools",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/claude-sdk-python/generative-ui/tool-rendering",
+   "name": "Tool Call Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/claude-sdk-python/generative-ui/state-rendering",
+   "name": "State Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
    "url": "/claude-sdk-python/generative-ui/a2ui/dynamic-schema",
    "name": "Dynamic Schema A2UI",
    "group": "Generative UI > Declarative"
@@ -196,6 +196,16 @@
    "url": "/claude-sdk-python/generative-ui/a2ui/fixed-schema",
    "name": "Fixed Schema A2UI",
    "group": "Generative UI > Declarative"
+  },
+  {
+   "url": "/claude-sdk-python/generative-ui/mcp-apps",
+   "name": "MCP Apps",
+   "group": "Generative UI > Open-ended"
+  },
+  {
+   "url": "/claude-sdk-python/generative-ui/open-generative-ui",
+   "name": "Open Generative UI",
+   "group": "Generative UI > Open-ended"
   },
   {
    "url": "/claude-sdk-python/shared-state",
@@ -216,16 +226,6 @@
    "url": "/claude-sdk-python/shared-state/agent-readonly",
    "name": "Agent Read-Only Context",
    "group": "Interactivity > Shared state"
-  },
-  {
-   "url": "/claude-sdk-python/generative-ui/mcp-apps",
-   "name": "MCP Apps",
-   "group": "Generative UI > Open-ended"
-  },
-  {
-   "url": "/claude-sdk-python/generative-ui/open-generative-ui",
-   "name": "Open Generative UI",
-   "group": "Generative UI > Open-ended"
   },
   {
    "url": "/claude-sdk-python/human-in-the-loop",
@@ -296,21 +296,6 @@
    "url": "/claude-sdk-python/intelligence/channels",
    "name": "Channels",
    "group": "Intelligence > Trajectories"
-  },
-  {
-   "url": "/claude-sdk-python/intelligence/quickstart",
-   "name": "Quickstart",
-   "group": "Intelligence > Get started"
-  },
-  {
-   "url": "/claude-sdk-python/intelligence/intelligence-platform",
-   "name": "Architecture",
-   "group": "Intelligence > Get started"
-  },
-  {
-   "url": "/claude-sdk-python/intelligence/plans",
-   "name": "Plans",
-   "group": "Intelligence > Get started"
   },
   {
    "url": "/claude-sdk-python/learning",
@@ -398,6 +383,21 @@
    "group": "Backend > Runtime"
   },
   {
+   "url": "/claude-sdk-python/intelligence/quickstart",
+   "name": "Quickstart",
+   "group": "Intelligence > Get started"
+  },
+  {
+   "url": "/claude-sdk-python/intelligence/intelligence-platform",
+   "name": "Architecture",
+   "group": "Intelligence > Get started"
+  },
+  {
+   "url": "/claude-sdk-python/intelligence/plans",
+   "name": "Plans",
+   "group": "Intelligence > Get started"
+  },
+  {
    "url": "/claude-sdk-python/deploy/agentcore",
    "name": "AWS AgentCore",
    "group": "Backend > Deployment"
@@ -409,7 +409,7 @@
   },
   {
    "url": "/claude-sdk-python/deploy/langsmith",
-   "name": "LangSmith Platform",
+   "name": "LangSmith Deployment",
    "group": "Backend > Deployment"
   },
   {

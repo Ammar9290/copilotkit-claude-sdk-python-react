@@ -46,7 +46,7 @@ The learning loop has two connections. Run ingestion collects evidence in a Lear
 
 When an agent must learn from its own workflow, use the same project and Learning Space for both connections. The SDK adapters also work with native agents outside a CopilotKit frontend, but they do not collect those agents' runs automatically.
 
-For agent setup, use the [Mastra](/claude-sdk-python/intelligence/learned-skills#mastra), [LangGraph TypeScript](/claude-sdk-python/intelligence/learned-skills#langgraph-typescript), or [LangGraph Python](/claude-sdk-python/intelligence/learned-skills#langgraph-python) example. The delivery guide also covers [Google ADK](/claude-sdk-python/intelligence/learned-skills#google-adk), [BuiltInAgent](/claude-sdk-python/intelligence/learned-skills#builtinagent), and [Microsoft Agent Framework](/claude-sdk-python/intelligence/learned-skills#microsoft-agent-framework).
+For agent setup, use the [Mastra](/claude-sdk-python/intelligence/learned-skills#mastra), [LangChain (JavaScript)](/claude-sdk-python/intelligence/learned-skills#langchain-javascript), or [LangChain (Python)](/claude-sdk-python/intelligence/learned-skills#langchain-python) example. The delivery guide also covers [Google ADK](/claude-sdk-python/intelligence/learned-skills#google-adk), [BuiltInAgent](/claude-sdk-python/intelligence/learned-skills#builtinagent), and [Microsoft Agent Framework](/claude-sdk-python/intelligence/learned-skills#microsoft-agent-framework).
 
 ## Assign browser activity to a Learning Space [#assign-browser-activity-to-a-learning-space]
 
