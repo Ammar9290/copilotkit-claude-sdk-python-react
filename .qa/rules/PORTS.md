@@ -128,6 +128,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8459 | snippet runtime: AgentRunner — MyRunner |
 |  | 8460 | MCP server (mcp-server/server.ts), stand-in for the MCP Servers page's hosts |
 |  | 8461 | Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI |
+|  | 8462 | Components and surfaces sub-pages runtime (frontend-genui/harness-runtime.ts; the quickstart's BuiltInAgent) |
 | copilotkit-antigravity-react-native (`antigravity/react-native`) | 8330 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300 |
 |  | 8331 | quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent) |
 |  | 8332 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
