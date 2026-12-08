@@ -115,6 +115,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8431 | agent server (backend/agent_server.py, create_antigravity_app): /default, /interrupt, /subagents, /health |
 | copilotkit-built-in-agent-angular (`built-in-agent/angular`) | 4350 | frontend (ng serve) |
 |  | 4351 | ng serve for frontend-headless/ (Headless UI page only) |
+|  | 4352 | ng serve for frontend-genui/ (Components and surfaces page only (React-sidebar page, Angular tab, own app); provideGenerativeUI is root-only) |
 |  | 8450 | Copilot Runtime (frontend/server.ts): /api/copilotkit (Intelligence) and /api/copilotkit-builtin |
 |  | 8451 | Express single-route sample runtime |
 |  | 8452 | snippet runtime: Copilot Runtime — Setting up the runtime |
@@ -126,6 +127,7 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8458 | snippet runtime: AgentRunner — onConcurrentRun: supersede |
 |  | 8459 | snippet runtime: AgentRunner — MyRunner |
 |  | 8460 | MCP server (mcp-server/server.ts), stand-in for the MCP Servers page's hosts |
+|  | 8461 | Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI |
 | copilotkit-antigravity-react-native (`antigravity/react-native`) | 8330 | Metro (React Native dev server); the debug app reaches it at 10.0.2.2:8300 |
 |  | 8331 | quickstart Copilot Runtime (MyCopilotApp/server.ts, built-in agent) |
 |  | 8332 | page runtimes (MyCopilotApp/runtime/pages-server.ts), one per guide page with a Python agent |
@@ -151,31 +153,44 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8472 | MCP reference server, SSE (server-everything; doc/source 3002) |
 |  | 8473 | MCP Apps reference server (npm run mcp:apps; not used by the current doc, not started) |
 | copilotkit-built-in-agent-vue (`built-in-agent/vue`) | 5180 | frontend (Vite; doc: 5173, via --port) |
+|  | 5181 | Vite for frontend-genui/ (Components and surfaces page only (React-sidebar page, Vue tab, own app)) |
 |  | 8480 | Copilot Runtime (backend/server.ts; doc: 8200, via PORT): /api/copilotkit, -single, -supersede, -sqlite, local MCP stand-ins |
 |  | 8481 | stand-in remote AG-UI agent (backend/harness/remote-agui-server.ts; doc: 8000), HttpAgent target |
+|  | 8482 | Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI |
 | copilotkit-claude-sdk-typescript-vue (`claude-sdk-typescript/vue`) | 5190 | frontend (Vite; doc: 5173, via --port / VITE_PORT); proxies /api and /harness to 8550, /agent to 8551 |
+|  | 5191 | Vite for frontend-genui/ (Components and surfaces page only (React-sidebar page, Vue tab, own app); doc: 5173) |
 |  | 8550 | Copilot Runtime (backend/src/runtime-server.ts; doc: 8200, via PORT): /api/copilotkit and the per-page runtimes |
 |  | 8551 | Claude Agent SDK agent server (backend/src/agent-server.ts; doc: 8000, via AGENT_PORT / AGENT_URL), one ClaudeAgentAdapter per agent id |
+|  | 8552 | Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI |
 | copilotkit-claude-sdk-typescript-react (`claude-sdk-typescript/react`) | 3370 | frontend (Next.js dev; every Copilot Runtime route at /api/copilotkit*) |
 |  | 8490 | Claude Agent SDK agent server (backend/src/agent-server.ts, Express; doc 8000, AGENT_PORT) |
 | copilotkit-claude-sdk-typescript-angular (`claude-sdk-typescript/angular`) | 4360 | frontend (ng serve) |
+|  | 4361 | ng serve for frontend-genui/ (Components and surfaces page only (React-sidebar page, Angular tab, own app); provideGenerativeUI is root-only) |
 |  | 8540 | Copilot Runtime (frontend/server.ts): /api/copilotkit (Claude agent, Intelligence) and /api/copilotkit-builtin (Built-in Agent pages) |
 |  | 8541 | Claude Agent SDK agent (backend/main.ts, Express, AG-UI over SSE) |
+|  | 8542 | Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI |
 | copilotkit-claude-sdk-python-vue (`claude-sdk-python/vue`) | 5200 | frontend (Vite; source: 5273, via VITE_PORT / --port); proxies /api and /harness to 8580, /agent to 8581 |
 |  | 8580 | Copilot Runtime (frontend/server.ts; source: 8300, via PORT): /api/copilotkit and the per-page runtimes |
 |  | 8581 | Claude Agent SDK (Python) agent server (backend/src/agent_server.py; source: 8100, via AGENT_PORT / AGENT_URL), one ClaudeAgentAdapter per agent id |
+|  | 8582 | Components and surfaces: the doc's own server.ts (frontend/genui-components/server.ts; doc: 8200), BuiltInAgent + TanStack AI |
 | copilotkit-claude-sdk-python-react (`claude-sdk-python/react`) | 3380 | frontend (Next.js dev; doc: 3000; every Copilot Runtime route at /api/copilotkit*) |
 |  | 8560 | Claude Agent SDK agent server (backend/src/agent_server.py, FastAPI; doc: 8000, via AGENT_PORT / AGENT_URL) |
 |  | 8561 | reserved: the doc's MCP server example (doc: 3101); no page runs it |
 | copilotkit-claude-sdk-python-angular (`claude-sdk-python/angular`) | 4370 | frontend (ng serve) |
+|  | 4371 | ng serve for frontend-genui/ (Components and surfaces page only (React-sidebar page, Angular tab, own app); provideGenerativeUI is root-only) |
 |  | 8570 | Copilot Runtime (frontend/server.ts): /api/copilotkit, default Claude agent plus every section's agents (frontend/runtime/agents/*.ts) |
 |  | 8571 | Claude Agent SDK Python agent (backend/main.py, FastAPI/uvicorn, AG-UI over SSE; backend/agents/*.py auto-mounted) |
 |  | 8572 | SQLite AgentRunner runtime (frontend/runtime/agents/backend.ts, BACKEND_SQLITE_PORT; Backend pages only) |
+|  | 8573 | Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI |
 | copilotkit-deepagents-js-vue (`deepagents-js/vue`) | 5210 | frontend (Vite; doc: 5173, via --port); proxies /api to 8611 |
+|  | 5211 | Vite for frontend/genui-components/ (Components and surfaces page only (React-sidebar page, Vue tab, own app); shares frontend/node_modules) |
 |  | 8611 | Copilot Runtime (frontend/server.ts; doc: 8200, via RUNTIME_PORT): /api/copilotkit and one runtime per page under /api/pages/<page> |
 |  | 8612 | Deep Agents (LangGraph JS dev server, backend/langgraph.json; doc: 8123, via --port / LANGGRAPH_DEPLOYMENT_URL), one graph per agent |
+|  | 8613 | Components and surfaces: the doc's own server.ts (frontend/genui-components/server.ts; doc: 8200), BuiltInAgent + TanStack AI |
 | copilotkit-deepagents-js-react (`deepagents-js/react`) | 3390 | frontend (Next.js dev; every Copilot Runtime route at /api/copilotkit*; source 3001, doc 3000) |
 |  | 8590 | LangGraph JS dev server (backend/langgraph.json, langgraphjs dev --port; source 8125, doc 8123) |
 | copilotkit-deepagents-js-angular (`deepagents-js/angular`) | 4380 | frontend (ng serve) |
+|  | 4381 | ng serve for frontend-genui/ (Components and surfaces page only (React-sidebar page, Angular tab, own app); provideGenerativeUI is root-only) |
 |  | 8600 | Copilot Runtime (frontend/server.ts): /api/copilotkit (Deep Agents graph via LangGraphAgent) and /api/copilotkit-builtin (Advanced Configuration page) |
 |  | 8602 | LangGraph dev server (backend/agent.ts, createDeepAgent graph sample_agent) |
+|  | 8603 | Components and surfaces: the doc's own server.ts (frontend-genui/server.ts; doc: 8200), BuiltInAgent + TanStack AI |
