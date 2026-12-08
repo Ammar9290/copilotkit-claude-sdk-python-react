@@ -2,7 +2,7 @@
 
 Open doc defects for https://docs.copilotkit.ai/claude-sdk-python (React / Next.js frontend, Claude Agent SDK agent server in Python / FastAPI), found by following each page verbatim in this harness. Numbers are stable IDs (code cites `FINDINGS.md #N`); gaps are removed findings.
 
-Stack: `@copilotkit/react-core` / `@copilotkit/runtime` 1.90.2, `@ag-ui/client` 1.0.5, `next` 16.3.0, `react` 19.2.8 · `ag-ui-claude-sdk` 0.1.5, `claude-agent-sdk` 0.2.152 (Python 3.12.14 via uv) · agent model `claude-opus-4-8` (the Quickstart's) · Node 24.19, npm 11 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
+Stack: `@copilotkit/react-core` / `@copilotkit/runtime` 1.91.0, `@ag-ui/client` 1.0.5, `next` 16.4.6, `react` 19.3.1 · `ag-ui-claude-sdk` 0.1.5, `claude-agent-sdk` 0.2.152 (Python 3.12.14 via uv) · agent model `claude-opus-4-8` (the Quickstart's) · Node 24.19, npm 11 · Microsoft Windows 11 Pro · docs snapshot in `doc-snapshot/`. CI installs npm `latest` CopilotKit / AG-UI each run.
 
 ## Dev blockers (seen with `npm run dev` and normal use of the page)
 
