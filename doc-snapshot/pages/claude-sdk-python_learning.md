@@ -2,6 +2,10 @@
 
 > Turn real use of your app into skills you can review and publish.
 
+<Callout type="warn" title="Not offered on current plans">
+  Automatic Learning is not offered on current CopilotKit Intelligence plans, cloud-hosted or self-hosted. Skills you already published keep reaching your agent. See [Skill delivery](/claude-sdk-python/intelligence/learned-skills).
+</Callout>
+
 ## Overview [#overview]
 
 Automatic Learning turns patterns from real agent runs into skills you can publish. It reads completed conversations in [AG-UI Streams](/claude-sdk-python/AG-UI-Streams), writes insights, and proposes instructions you review before you publish them.
@@ -20,7 +24,7 @@ The video also shows [User Memory](/claude-sdk-python/intelligence/memories), th
 
 ## Start with your coding agent [#start-with-your-coding-agent]
 
-Copy this prompt into your coding agent to inspect your existing app and configure Automatic Learning for one focused workflow. Prefer to work through the setup yourself? Follow the manual steps below.
+The setup prompt reports that Automatic Learning is not offered right now. It changes nothing in your project.
 
 <LearningSetupPrompt />
 
@@ -85,7 +89,7 @@ When you are done, your Runtime will send selected Threads to a Learning Space, 
 
     1. Complete the [Intelligence quickstart](/claude-sdk-python/intelligence/quickstart). That page signs you in with the CLI and selects the project.
     2. Send a message and make sure that it appears in [AG-UI Streams](/claude-sdk-python/AG-UI-Streams).
-    3. Open your project in [CopilotKit Intelligence](https://dashboard.operations.copilotkit.ai/) and make sure that Learning is available.
+    3. Open your project in [CopilotKit Intelligence](https://dashboard.operations.copilotkit.ai/) and make sure that **Automatic Learning** is available. Current plans do not include it.
 
   </Step>
 
@@ -191,8 +195,9 @@ When you are done, your Runtime will send selected Threads to a Learning Space, 
 </Callout>
 
 <Callout type="info" title="See this in Inspector">
-  Open Inspector on localhost. Go to **Automatic Learning**.
-  Review published Skills, their supporting Insights, and the Thread evidence
+  Open Inspector on localhost. Go to **Automatic Learning**. On current plans,
+  the pane shows that Automatic Learning is not offered. With Automatic Learning,
+  review published Skills, their supporting Insights, and the Thread evidence
   behind each pattern. Inspector also shows when new Threads are ready for a
   Learning run; start runs and review Skill candidates in the Intelligence web
   app.

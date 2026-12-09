@@ -250,6 +250,11 @@ weeks between changes does not expire anything.
 
 ## 2026-12-02
 
+## 2026-12-09 (inspector, learning)
+
+- inspector: LOW prose (+11 / -6)
+- learning: MEDIUM structure (+9 / -4)
+
 ## 2026-12-07
 
 - prebuilt-components/copilot-threads-drawer: LOW prose (+1 / -1)

@@ -1,6 +1,6 @@
 {
  "root": "claude-sdk-python",
- "savedAt": "2026-12-07",
+ "savedAt": "2026-12-09",
  "pages": {
   "/claude-sdk-python/build-with-agents": [],
   "/claude-sdk-python/quickstart": [
@@ -303,6 +303,7 @@
    "/claude-sdk-python/frontend-tools",
    "/claude-sdk-python/generative-ui/components",
    "/claude-sdk-python/headless-threads",
+   "/claude-sdk-python/intelligence/learned-skills",
    "/claude-sdk-python/intelligence/overview",
    "/claude-sdk-python/intelligence/quickstart",
    "/claude-sdk-python/learning",

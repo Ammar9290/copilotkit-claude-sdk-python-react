@@ -4,8 +4,8 @@
   "repo": "copilotkit-claude-sdk-python-react",
   "docBase": "https://docs.copilotkit.ai/claude-sdk-python/",
   "versions": {
-    "@copilotkit/react-core": "1.91.0",
-    "@copilotkit/runtime": "1.91.0",
+    "@copilotkit/react-core": "1.92.0",
+    "@copilotkit/runtime": "1.92.0",
     "@ag-ui/client": "1.0.5",
     "ag-ui-claude-sdk": "0.1.5",
     "claude-agent-sdk": "0.2.152",
