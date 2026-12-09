@@ -194,8 +194,10 @@ export interface DemoScript {
   /**
    * After the prompt: the thing under test. Waited for, then rested on. If
    * `required` is set and it never renders, that message is the take's defect.
+   * `isReply`: the rendered element IS the agent's answer (a page that answers by updating its own
+   * UI, e.g. shared state). Once it has rendered, a run that ends with no chat text is not a failure.
    */
-  render?: { selector: string; last?: boolean; timeoutMs?: number; beatMs?: number; required?: string };
+  render?: { selector: string; last?: boolean; timeoutMs?: number; beatMs?: number; required?: string; isReply?: boolean };
   /** Click this once `render` (or the prompt) is done, then wait for the follow-up reply. */
   click?: { selector: string; missing: string; beatMs?: number };
   /** After the prompt, before the reply finishes: rest on these, in order. */

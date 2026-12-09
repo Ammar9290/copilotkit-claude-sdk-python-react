@@ -708,9 +708,14 @@ export const runStandardAction: PageActionHandler = async (
   ).catch((e) => {
     // A page whose render step already failed has its defect; the silence is a consequence, not a second one.
     if (!rendered && demo.render?.required) return { startedAfterMs: 0, chars: 0, streamTimedOut: false };
+    // The page answered in its own UI (render.isReply) and that UI is on screen: no chat text is expected.
+    if (rendered && demo.render?.isReply && e instanceof AgentSilentError) return { startedAfterMs: 0, chars: 0, streamTimedOut: false };
     throw e;
   });
-  void checkpoint('reply', 'agent reply rendered', () => probeText(page.locator(DEFAULT_ASSISTANT_MESSAGE_SELECTOR).last()));
+  void checkpoint('reply', 'agent reply rendered', () =>
+    rendered && demo.render?.isReply
+      ? probeText(page.locator(demo.render.selector).first())
+      : probeText(page.locator(DEFAULT_ASSISTANT_MESSAGE_SELECTOR).last()));
   if (reply.streamTimedOut) {
     ctx.warn(`Reply still streaming after ${Math.round(ctx.timeouts.replyStreamMs / 1000)}s; the clip may end mid-answer.`);
   }
