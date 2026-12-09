@@ -24,3 +24,10 @@ if [ -n "${CPK_INTELLIGENCE_API_KEY:-}" ]; then
 else
   echo "::warning::secret CPK_INTELLIGENCE_API_KEY is not set; the Threads pages fail"
 fi
+
+# HARNESS (owner decision 2026-12-09): run every Claude agent on Sonnet 5.5 to cut API cost.
+# Set through the docs' own model variables (CLAUDE_MODEL / ANTHROPIC_MODEL and the subagent ones);
+# no doc code is changed. Unset these lines to go back to each page's default model.
+for f in backend/.env frontend/.env.local; do
+  printf 'CLAUDE_MODEL=claude-sonnet-5-5\nCLAUDE_SUBAGENT_MODEL=claude-sonnet-5-5\nANTHROPIC_MODEL=claude-sonnet-5-5\nANTHROPIC_SUBAGENT_MODEL=claude-sonnet-5-5\nSUBAGENTS_MODEL=claude-sonnet-5-5\n' >> "$f"
+done

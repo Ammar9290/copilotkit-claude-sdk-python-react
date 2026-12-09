@@ -14,7 +14,8 @@
   },
   "testedContext": {
     "os": "Microsoft Windows 11 Pro",
-    "packageManager": "npm 11 (Node 24.19.0), uv (Python 3.12.14)"
+    "packageManager": "npm 11 (Node 24.19.0), uv (Python 3.12.14)",
+    "claudeModel": "claude-sonnet-5-5 for every Claude agent since 2026-12-09 (owner decision, cost), set via the docs’ own CLAUDE_MODEL / ANTHROPIC_MODEL variables in ci/write-env.sh; the pages’ default models are claude-opus-4-8 (quickstart) or claude-sonnet-4-6"
   },
   "pages": [
     {
