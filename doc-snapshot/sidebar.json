@@ -1,6 +1,6 @@
 {
  "root": "claude-sdk-python",
- "savedAt": "2026-12-07",
+ "savedAt": "2026-12-14",
  "pages": [
   {
    "url": "/claude-sdk-python/quickstart",
@@ -113,6 +113,21 @@
    "group": "Basics > Threads"
   },
   {
+   "url": "/claude-sdk-python/generative-ui/tool-based",
+   "name": "Components as Tools",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/claude-sdk-python/generative-ui/tool-rendering",
+   "name": "Tool Call Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
+   "url": "/claude-sdk-python/generative-ui/state-rendering",
+   "name": "State Rendering",
+   "group": "Generative UI > Controlled"
+  },
+  {
    "url": "/claude-sdk-python/generative-ui/components",
    "name": "Components and surfaces",
    "group": "Generative UI > Declarative"
@@ -155,12 +170,12 @@
   {
    "url": "/claude-sdk-python/generative-ui/components/from-a2ui",
    "name": "Adopt from A2UI",
-   "group": "Generative UI > Declarative"
+   "group": "Generative UI > Composites"
   },
   {
    "url": "/claude-sdk-python/generative-ui/a2ui",
    "name": "A2UI",
-   "group": "Generative UI > Declarative"
+   "group": "Generative UI > Composites"
   },
   {
    "url": "/claude-sdk-python/generative-ui/json-render",
@@ -171,21 +186,6 @@
    "url": "/claude-sdk-python/generative-ui/hashbrown",
    "name": "Hashbrown",
    "group": "Generative UI > Declarative"
-  },
-  {
-   "url": "/claude-sdk-python/generative-ui/tool-based",
-   "name": "Components as Tools",
-   "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/claude-sdk-python/generative-ui/tool-rendering",
-   "name": "Tool Call Rendering",
-   "group": "Generative UI > Controlled"
-  },
-  {
-   "url": "/claude-sdk-python/generative-ui/state-rendering",
-   "name": "State Rendering",
-   "group": "Generative UI > Controlled"
   },
   {
    "url": "/claude-sdk-python/generative-ui/a2ui/dynamic-schema",
@@ -298,14 +298,19 @@
    "group": "Intelligence > Trajectories"
   },
   {
-   "url": "/claude-sdk-python/learning",
-   "name": "Overview",
-   "group": "Intelligence > Automatic Learning"
+   "url": "/claude-sdk-python/intelligence/quickstart",
+   "name": "Quickstart",
+   "group": "Intelligence > Get started"
   },
   {
-   "url": "/claude-sdk-python/intelligence/learned-skills",
-   "name": "Skill delivery",
-   "group": "Intelligence > Automatic Learning"
+   "url": "/claude-sdk-python/intelligence/intelligence-platform",
+   "name": "Architecture",
+   "group": "Intelligence > Get started"
+  },
+  {
+   "url": "/claude-sdk-python/intelligence/plans",
+   "name": "Plans",
+   "group": "Intelligence > Get started"
   },
   {
    "url": "/claude-sdk-python/intelligence/trajectories",
@@ -331,6 +336,16 @@
    "url": "/claude-sdk-python/intelligence/trajectories-reference",
    "name": "API reference",
    "group": "Intelligence > Trajectories"
+  },
+  {
+   "url": "/claude-sdk-python/learning",
+   "name": "Overview",
+   "group": "Intelligence > Automatic Learning"
+  },
+  {
+   "url": "/claude-sdk-python/intelligence/learned-skills",
+   "name": "Skill delivery",
+   "group": "Intelligence > Automatic Learning"
   },
   {
    "url": "/claude-sdk-python/backend/copilot-runtime",
@@ -381,21 +396,6 @@
    "url": "/claude-sdk-python/auth",
    "name": "Authentication",
    "group": "Backend > Runtime"
-  },
-  {
-   "url": "/claude-sdk-python/intelligence/quickstart",
-   "name": "Quickstart",
-   "group": "Intelligence > Get started"
-  },
-  {
-   "url": "/claude-sdk-python/intelligence/intelligence-platform",
-   "name": "Architecture",
-   "group": "Intelligence > Get started"
-  },
-  {
-   "url": "/claude-sdk-python/intelligence/plans",
-   "name": "Plans",
-   "group": "Intelligence > Get started"
   },
   {
    "url": "/claude-sdk-python/deploy/agentcore",

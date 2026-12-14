@@ -250,6 +250,10 @@ weeks between changes does not expire anything.
 
 ## 2026-12-02
 
+## 2026-12-14 (quickstart)
+
+- quickstart: HIGH code, install (+1 / -1)
+
 ## 2026-12-09 (inspector, learning)
 
 - inspector: LOW prose (+11 / -6)
