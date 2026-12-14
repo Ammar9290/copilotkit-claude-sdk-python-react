@@ -143,8 +143,13 @@ export function checkpoint(
   return job;
 }
 
-/** Generative-UI surfaces as CopilotKit renders them (data attribute on React, class on A2UI). */
-export const SURFACE_SELECTOR = '[data-generative-ui-surface], .a2ui-surface';
+/**
+ * Generative-UI surfaces as CopilotKit renders them (data attribute on React, class on A2UI).
+ * `[data-generative-ui-chat-surface]` (added 2026-12-14): since CopilotKit 1.92 a surface drawn
+ * inline in the chat is a card with that attribute around an `.a2ui-surface` root styled
+ * `display: contents`, which has no box, so the size filters never counted it.
+ */
+export const SURFACE_SELECTOR = '[data-generative-ui-surface], [data-generative-ui-chat-surface], .a2ui-surface';
 /** Checkpoint labels whose observation is checked for visible content (surface, surface#2, a2ui-surface ...). */
 const SURFACE_LABEL = /(^|[-_])surface(s)?($|[-_#])/i;
 
