@@ -195,6 +195,33 @@ export async function surfaceContent(
   }, selector);
 }
 
+/**
+ * Probe helper for a rendered component: its visible text, or, when it has none (an image grid, a
+ * pulsing dot), a note naming its visible media / form elements (the same set `surfaceContent`
+ * counts). Polls for up to 2.5 s, inside the checkpoint's bound, because a card that has just
+ * become visible may still be filling in. Null when nothing visible shows.
+ */
+export async function probeShown(target: Locator): Promise<string | null> {
+  const el = target.first();
+  const until = Date.now() + 2500;
+  for (;;) {
+    const text = await probeText(el);
+    if (text) return text;
+    const media = await el
+      .evaluate((root) =>
+        Array.from(root.querySelectorAll('img, svg, canvas, iframe, video, input, button, select, textarea')).filter((m) => {
+          const r = m.getBoundingClientRect();
+          const cs = getComputedStyle(m);
+          return r.width * r.height >= 100 && cs.visibility !== 'hidden' && cs.display !== 'none' && Number(cs.opacity) > 0.05;
+        }).map((m) => m.tagName.toLowerCase()),
+      )
+      .catch(() => [] as string[]);
+    if (media.length) return `(no text; shows ${media.length} visible ${[...new Set(media)].join('/')} element(s))`;
+    if (Date.now() >= until) return null;
+    await new Promise((r) => setTimeout(r, 250));
+  }
+}
+
 /** Probe helper: the visible text of the first match, or null when nothing visible matches. */
 export async function probeText(target: Locator): Promise<string | null> {
   const el = target.first();

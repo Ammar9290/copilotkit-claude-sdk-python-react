@@ -7,7 +7,7 @@ import { chance, humanType, pause, planTypo } from './overlays/human';
 import { TIMEOUTS } from './timeouts';
 import { checkExpectUi } from './expect-ui';
 import { RUN_ERROR_QUIET_MS, RUN_QUIET_MS, endedSince, startRunWatch } from './run-watch';
-import { SURFACE_SELECTOR, checkpoint, probeText } from './timeline';
+import { SURFACE_SELECTOR, checkpoint, probeShown, probeText } from './timeline';
 import {
   type ActionContext,
   type DemoCheck,
@@ -673,7 +673,8 @@ export const runStandardAction: PageActionHandler = async (
       .waitFor({ state: 'visible', timeout: demo.render.timeoutMs ?? 20000 })
       .then(() => true)
       .catch(() => false);
-    void checkpoint('render', `rendered: ${demo.render.selector}`, () => rendered && probeText(el));
+    // probeShown: a rendered component with no text (an image grid) still counts as shown.
+    void checkpoint('render', `rendered: ${demo.render.selector}`, () => rendered && probeShown(el));
     if (rendered) {
       await glideToElement(page, demo.render.selector, { last: demo.render.last, beatMs: demo.render.beatMs ?? 2000, label: 'Rendered' });
     } else if (demo.render.required) {
@@ -714,7 +715,7 @@ export const runStandardAction: PageActionHandler = async (
   });
   void checkpoint('reply', 'agent reply rendered', () =>
     rendered && demo.render?.isReply
-      ? probeText(page.locator(demo.render.selector).first())
+      ? probeShown(page.locator(demo.render.selector).first())
       : probeText(page.locator(DEFAULT_ASSISTANT_MESSAGE_SELECTOR).last()));
   if (reply.streamTimedOut) {
     ctx.warn(`Reply still streaming after ${Math.round(ctx.timeouts.replyStreamMs / 1000)}s; the clip may end mid-answer.`);
